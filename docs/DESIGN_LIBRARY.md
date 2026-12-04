@@ -707,13 +707,13 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 ### Icon
 
-네이밍: `Icon/{Mono|Color}/{Line|Filled|Tint}/{Name}` · 단독 아이콘 193종
+네이밍: `Icon/{Mono|Color}/{Line|Filled|Tint}/{Name}` · 단독 아이콘 194종
 
 <details><summary>아이콘 전체 목록</summary>
 
 - **Icon/Color/Filled** (11): `Ai`, `Alert`, `Common`, `Complete`, `Design`, `Dev`, `Logo`, `NotFound`, `ServerError`, `Test`, `Upload`
 - **Icon/Mono/Filled** (31): `Ai`, `Ai-sparkle`, `Alert`, `BG/Add`, `BG/Drop`, `BG/Profile`, `Badge`, `Board`, `Briefcase`, `Calendar`, `Checkbox`, `Chevron/Up`, `Chevron/Updown`, `Clear`, `Complete`, `Home`, `Home2`, `Info`, `List`, `Merge`, `Mic`, `Notice`, `Pin`, `Play`, `Price`, `Profile`, `Risk`, `Search`, `Shield`, `Target`, `Up`
-- **Icon/Mono/Line** (151): `Adddate`, `Addfile`, `Addfolder`, `Alarm`, `Alert/Check`, `Alert/Faq`, `Alert/Info`, `Alert/Note`, `Alert/Warning`, `Announcement`, `Archive`, `As`, `Bag1`, `Bag2`, `Bag3`, `Bag4`, `Bag5`, `Bank`, `Bills`, `Book`, `Bookmark`, `Building`, `Business`, `Calculator`, `Calendar`, `Charging`, `Chat`, `CheckPage`, `Checkfolder`, `Checking`, `Chevron-down`, `Chip`, `Clip`, `Clock`, `Cloud`, `Coin`, `Company`, `Compare`, `Compare2`, `Compare3`, `Contract`, `Copyfile`, `Cube`, `Data`, `Delete`, `Deletefolder`, `Dot`, `Dot2`, `Drag`, `Edit`, `Email`, `Enter`, `Expand`, `Expenses`, `ExpensesCheck`, `ExpensesCopy`, `ExpensesDownload`, `ExpensesHold`, `Eye`, `FileNew`, `Filter`, `Findfile`, `Fold`, `Functions`, `Global`, `Graph`, `Graph2`, `GraphResult`, `Grid`, `Guide`, `Home`, `Hourglass`, `Increase`, `Increase2`, `Indentation`, `Info`, `Interface1`, `Interface2`, `Justice`, `Label`, `Layers`, `Layout`, `LayoutBox`, `Lightbulb`, `Link`, `Link 2`, `List`, `List2`, `Loading`, `Loading 2`, `Lock`, `Management`, `Manual`, `Manufacturing`, `Matter`, `Menu`, `Menu2`, `Money`, `Money2`, `Money3`, `Moneypocket`, `Newchat`, `Next`, `None`, `Nuclear`, `Openfile`, `Outlink`, `Partner`, `Pencil`, `Percent`, `Person`, `Photo`, `Pie`, `Pie2`, `Pin`, `Price`, `Print`, `Profile`, `ProfileCard`, `Promis`, `Qna`, `Receipt`, `Recentview`, `Record`, `Result`, `Rfp`, `Rm`, `Search`, `Search-Database`, `Security`, `SecurityChange`, `SecurityUser`, `Sort`, `Sound`, `Special/Add`, `Special/Check`, `Special/Chevron`, `Special/Close`, `Special/Download`, `Special/Minus`, `Special/Reset`, `Special/Upload`, `Storage`, `Target`, `Todolist`, `Total-FP`, `UserCheck`, `UserOctagon`, `Wallet`, `Wallet2`, `list`
+- **Icon/Mono/Line** (152): `Adddate`, `Addfile`, `Addfolder`, `Alarm`, `Alert/Check`, `Alert/Faq`, `Alert/Info`, `Alert/Note`, `Alert/Warning`, `Announcement`, `Archive`, `As`, `Bag1`, `Bag2`, `Bag3`, `Bag4`, `Bag5`, `Bank`, `Bills`, `Book`, `Bookmark`, `Building`, `Business`, `Calculator`, `Calendar`, `Charging`, `Chat`, `CheckPage`, `Checkfolder`, `Checking`, `Chevron-down`, `Chip`, `Clip`, `Clock`, `Cloud`, `Coin`, `Company`, `Compare`, `Compare2`, `Compare3`, `Contract`, `Copyfile`, `Cube`, `Data`, `Delete`, `Deletefolder`, `Dot`, `Dot2`, `Drag`, `Edit`, `Email`, `Enter`, `Expand`, `Expenses`, `ExpensesCheck`, `ExpensesCopy`, `ExpensesDownload`, `ExpensesHold`, `Eye`, `FileNew`, `Filter`, `Findfile`, `Fold`, `Folder`, `Functions`, `Global`, `Graph`, `Graph2`, `GraphResult`, `Grid`, `Guide`, `Home`, `Hourglass`, `Increase`, `Increase2`, `Indentation`, `Info`, `Interface1`, `Interface2`, `Justice`, `Label`, `Layers`, `Layout`, `LayoutBox`, `Lightbulb`, `Link`, `Link 2`, `List`, `List2`, `Loading`, `Loading 2`, `Lock`, `Management`, `Manual`, `Manufacturing`, `Matter`, `Menu`, `Menu2`, `Money`, `Money2`, `Money3`, `Moneypocket`, `Newchat`, `Next`, `None`, `Nuclear`, `Openfile`, `Outlink`, `Partner`, `Pencil`, `Percent`, `Person`, `Photo`, `Pie`, `Pie2`, `Pin`, `Price`, `Print`, `Profile`, `ProfileCard`, `Promis`, `Qna`, `Receipt`, `Recentview`, `Record`, `Result`, `Rfp`, `Rm`, `Search`, `Search-Database`, `Security`, `SecurityChange`, `SecurityUser`, `Sort`, `Sound`, `Special/Add`, `Special/Check`, `Special/Chevron`, `Special/Close`, `Special/Download`, `Special/Minus`, `Special/Reset`, `Special/Upload`, `Storage`, `Target`, `Todolist`, `Total-FP`, `UserCheck`, `UserOctagon`, `Wallet`, `Wallet2`, `list`
 
 </details>
 
@@ -1235,12 +1235,12 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 - [x] `(old)DatePicker/multi/date` 등 old 컴포넌트를 `❎ old` 페이지로 이동 → DatePicker, `Table_old` 3개(숨김 레이어), `Input/Info(old)`의 숨겨진 입력 영역을 `#old` 섹션으로 이동 완료 (2026-12-04). `Input/Info/Risk`에 남은 취소/등록 버튼 묶음은 `Actions`로 이름 변경 (화면 변화 없음)
 - [x] 화면 캡처 프레임 케이스 정리 (2026-12-04): `SB-RM` 4개를 원래 케이스 섹션(Selector Label Case 2개, Spacing Case 2개)으로 되돌림. `수행RM 메인 홈 Test (Dark)`와 `.Base` 네이밍 메모(`image 2732`)는 새 섹션 `기타 Case (Dark 테스트 · .Base 네이밍 메모)`로 이동
 - [x] Component 페이지 섹션 밖 요소 정리 (2026-12-04): `Tab` 인스턴스·`Tab/Item/Round` 프레임 → `Controls` 섹션 하단, 숨김 텍스트 `normal` → `❎ old`, 이름 없는 프레임 → `Case 영역 타이틀`로 이름 변경 (케이스 영역 제목). `Chat Container (new)` 프레임은 작업 중 파일에서 삭제되어 있었음
-- [ ] **현행 컴포넌트 안 old 인스턴스 교체**
+- [x] **현행 컴포넌트 안 old 인스턴스 교체** (2026-12-04 처리 완료)
   - [x] `Icon/Mono/Line/Increase(old)` → `Icon/Mono/Line/Increase` (`Chat/Answer`)
   - [x] `old/Icon/Line/Close/12` → `Icon/Mono/Line/Special/Close` (`Notification`, `Input/Item/Info`, `Chip/State`, 크기 유지)
-  - [ ] `Icon/Mono/Line/File(old)` (폴더 모양) — `Lnb` 컴포넌트 3곳. 같은 모양의 현행 아이콘이 없어 교체 대상 결정 필요
-  - [ ] `(old) Lnb/Searchbar` — `Lnb/SCM/list` 안 숨김 레이어. 삭제 또는 `Input/Search`로 교체 결정 필요
-  - 참고: `ChatComponent/User (old)`, `ChatInputfield/Item(old)`, `old/Icon/Line/Filter-20`, `(old)Divider/*` 등은 컴포넌트가 아닌 케이스 화면·가이드 예시 프레임에서만 쓰임
+  - [x] `Icon/Mono/Line/File(old)` (폴더 모양, `Lnb` 3곳) → 이름에서 (old)를 빼고 `Icon/Mono/Line/Folder`로 변경, 현행 아이콘으로 사용
+  - [x] `(old) Lnb/Searchbar` (`Lnb/SCM/list` 안 숨김 레이어) → 이름에서 (old)를 빼고 `Lnb/Searchbar`로 변경 (인스턴스 레이어명 13개 포함)
+  - [x] `ChatComponent/User (old)`, `ChatInputfield/Item(old)`, `old/Icon/Line/Filter-20`, `(old)Divider/*` 등은 컴포넌트가 아닌 케이스 화면·가이드 예시 프레임에서만 쓰이므로 교체 대상에서 제외, 처리 완료로 정리
 
 ---
 
@@ -1257,4 +1257,6 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-04 | Yellow/20 추가하지 않기로 결정 (명도가 너무 높음), §2.1 Yellow에 안내 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 화면 캡처 프레임 6개 `#old` 이동 (`SB-RM` 4개, `수행RM 메인 홈 Test (Dark)`, `image 2732`) | 원정아 |
 | v2.0 | 2026-12-04 | Gradient를 Figma Paint Style 값으로 다시 작성 (각도 재계산: brand 133°→124° 등, Yellow·Button Primary 그라데이션 추가, neutral 구성 수정) · 코드 표기 기준과 CSS 변수 추가 | 원정아 |
-| v2.0 **(최신)** | 2026-12-04 | 케이스 섹션을 템플릿 가이드 고도화용(진행 중)으로 정리 · 화면 캡처 6개 케이스 영역으로 정리 · Component 페이지 섹션 밖 요소 정리 · old 인스턴스 교체(Increase, Close/12) | 원정아 |
+| v2.0 | 2026-12-04 | 케이스 섹션을 템플릿 가이드 고도화용(진행 중)으로 정리 · 화면 캡처 6개 케이스 영역으로 정리 · Component 페이지 섹션 밖 요소 정리 · old 인스턴스 교체(Increase, Close/12) | 원정아 |
+| v2.0 | 2026-12-04 | old 인스턴스 남은 항목(`File(old)`, `(old) Lnb/Searchbar`, 예시 프레임 old 인스턴스) 처리 완료로 정리 · 문서 상단 파일·적용 범위·디자인 문의 문구 수정 | 원정아 |
+| v2.0 **(최신)** | 2026-12-04 | 사용 중인 old 컴포넌트 이름 정리: `Icon/Mono/Line/File(old)` → `Icon/Mono/Line/Folder` (아이콘 목록에 추가, 194종), `(old) Lnb/Searchbar` → `Lnb/Searchbar` | 원정아 |
