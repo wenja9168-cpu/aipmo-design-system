@@ -737,7 +737,7 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 ## 5. 업데이트 필요 항목
 
-v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해 주세요.
+v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해 주세요. (최종 점검: 2026-12-04, Figma 파일 기준)
 
 ### 5.1 컬러
 
@@ -766,11 +766,11 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | `Fg/Label/Alternaive` | `Fg/Label/Alternative` | Color Style | ✅ 반영 |
 | `Stroke/Neutral/Netural` | `Stroke/Neutral/Neutral` | Color Style | ✅ 반영 |
 | `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style | ✅ 반영 |
-| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style |  |
-| `Accordian/*` | `Accordion/*` | Component |  |
+| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style | 일부 반영 (`T2-bold` 남음) |
+| `Accordian/*` | `Accordion/*` | Component | ✅ 반영 |
 | `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 |  |
-| `Nevigation` 섹션 | `Navigation` | Component 페이지 |  |
-| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 |  |
+| `Nevigation` 섹션 | `Navigation` | Component 페이지 | ✅ 반영 |
+| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 | 일부 반영 (Input/Search `Vlaue` 남음) |
 | `Prifix-Icon` | `Prefix-Icon` | Lnb/Menu/Management 속성 |  |
 | `MenuMedi`, `TriggerMedi` | `MenuMedium`, `TriggerMedium` | SelectBox/Item |  |
 | `Size=Xsmall` / `XSmall` / `Large` / `large` 혼용 | 소문자 통일 (`xsmall`, `small`, `medium`, `large`) | Button, Input, SelectBox 등 |  |
@@ -779,11 +779,11 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 
 ### 5.3 파일 정리
 
-- [ ] 외부 라이브러리에서 들어온 변수 컬렉션(SDS, kt cloud 등)과 미사용 변수 약 750개 정리
-- [ ] 외부에서 복사된 Text Style(약 160개, 소문자 `semiBold` 계열 포함) 정리. 로컬 퍼블리시 스타일 57개만 유지
+- [x] 외부 라이브러리에서 들어온 변수 컬렉션(SDS, kt cloud 등)과 미사용 변수 약 750개 정리 → 현재 `Library`(59), `Atomic`(161) 2개 컬렉션만 남음
+- [x] 외부에서 복사된 Text Style(약 160개, 소문자 `semiBold` 계열 포함) 정리. 로컬 퍼블리시 스타일 57개만 유지 → 현재 57개
 - [ ] `🛠️ Component` 페이지 안의 케이스 정의 섹션(Label Case, Spacing Case, Nodata Case, Skeleton Case 등)을 `🎨 Design System Guide`로 이동
-- [ ] `(old)DatePicker/multi/date` 등 old 컴포넌트를 `❎ old` 페이지로 이동
-- [ ] Component 페이지에 남아 있는 화면 캡처 프레임(`[SB-RM-*]` 등) 제거
+- [ ] `(old)DatePicker/multi/date` 등 old 컴포넌트를 `❎ old` 페이지로 이동 → DatePicker는 이동 완료, `Input/Info(old)`·`Table_old` 프레임 남음
+- [ ] Component 페이지에 남아 있는 화면 캡처 프레임(`[SB-RM-*]` 등) 제거 → `SB-RM` 4개, `수행RM 메인 홈 Test (Dark)`, `image 2732` 남음
 
 ---
 
@@ -792,4 +792,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | 버전 | 날짜 | 내용 | 작성 |
 |---|---|---|---|
 | v2.0 | 2026-11-16 | Figma 파일 기준 문서 최초 작성, 업데이트 필요 항목 정리 | 원정아 |
-| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`, `Bg/Gradient/Yellow`) | 원정아 |
+| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`, `Bg/Gradient/Yellow`) · 업데이트 필요 항목 Figma 점검 결과 반영 | 원정아 |
