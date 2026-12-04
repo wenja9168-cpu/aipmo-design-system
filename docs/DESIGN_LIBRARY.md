@@ -43,7 +43,7 @@
 아토믹 컬러는 맥락과 관계없이 고유 Hex 값을 갖는 기초 토큰입니다. 모든 Semantic 컬러는 Atomic을 참조합니다.
 
 - 네이밍: `Family/Step` (예: `Primary/500`)
-- 컬렉션: `Atomic` (모드: Light / Dark)
+- 컬렉션: `Atomic` (모드: Light 단일)
 - 기준색: `Primary/500` `#3D63FF`
 
 #### Common
@@ -337,6 +337,7 @@
 | `Bg/Table/Add` | `#FFFCF4` |  |
 | `Bg/Table/Danger` | `#FEEDED` |  |
 | `Bg/Table/Disabled` | `#000000 / 4%` |  |
+| `Bg/Table/Detected` | `#FFF1E5` | 변경감지 (`Orange/50`) |
 | `Bg/Table/Edit` | `#E6FAF5` |  |
 | `Bg/Table/Focused` | `#6684FF / 6%` | Fixed, Expand Case |
 | `Bg/Table/Selected` | `#6684FF / 8%` |  |
@@ -357,7 +358,7 @@
 | `Stroke/Button/PrimaryOut` | `#6684FF` |  |
 | `Stroke/Control/Active` | `#6684FF` | Input, Textfield, Selectbox, Checkbox |
 | `Stroke/Control/Disabled` | `#E4E7EB` | Input, Textfield, Selectbox, Checkbox |
-| `Stroke/Control/Error` | `#F55959` | Input, Textfield, Selectbox, Checkbox |
+| `Stroke/Control/Danger` | `#F55959` | Input, Textfield, Selectbox, Checkbox |
 | `Stroke/Control/Normal` | `#E4E7EB` | Input, Textfield, Selectbox, Checkbox |
 | `Stroke/Neutral/Assistive` | `#EDF0F3` | divider, container |
 | `Stroke/Neutral/Neutral` | `#E4E7EB` | neutral |
@@ -480,12 +481,12 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 | 컴포넌트 | Variant 속성 | 변형 수 | 기타 속성 |
 |---|---|---|---|
-| `Button` | `Variant=solid|outline|icon|text-link|text`<br>`Size=small|Xsmall|medium|large`<br>`Color=primary|submit|danger|alternative|assistive`<br>`Disabled=false|true`<br>`Hover=false|true` | 104 | Prefix, Prefix-Icon, Prefix-icon, Suffix, Suffix-Icon, Suffix-icon, Text |
+| `Button` | `Variant=solid|outline|icon|text-link|text`<br>`Size=small|xsmall|medium|large`<br>`Color=primary|submit|danger|alternative|assistive`<br>`Disabled=false|true`<br>`Hover=false|true` | 104 | Prefix, Prefix-Icon, Prefix-icon, Suffix, Suffix-Icon, Suffix-icon, Text |
 | `Button/Actions` | `Type=normal|alternative|compact`<br>`Split=true|false` | 4 | ㄴSub button |
 | `Button/ArrowCircle` | `State=normal|hover`<br>`Arrow=right|left` | 4 |  |
-| `Button/Header` | `Variation=outline|solid`<br>`Size=small|Xsmall`<br>`Color=owner|admin`<br>`Disabled=false|true`<br>`Hover=false|true` | 24 |  |
+| `Button/Header` | `Variation=outline|solid`<br>`Size=small|xsmall`<br>`Color=owner|admin`<br>`Disabled=false|true`<br>`Hover=false|true` | 24 |  |
 | `Button/Outlink` | `Hover=false|true`<br>`Active=false|true` | 3 |  |
-| `Button/Rounded` | `Size=Medium|large|Small|Xsmall` | 4 | Prefix-icon, Text |
+| `Button/Rounded` | `Size=medium|large|small|xsmall` | 4 | Prefix-icon, Text |
 | `Header/buttonArea` | `Property 1=Default|dropdown` | 2 | Show Icon-info, label, 버전 |
 
 ### ChatContainer
@@ -495,10 +496,10 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | `ChatContainer(new)` | `Sticky=false|true` | 2 |  |
 | `Chat/Answer` | `Type=card|table|file` | 3 |  |
 | `Chat/ActionBtn` | `Active=false|true` | 2 |  |
-| `Chat/Answer/File` | `Type=loading|sucess` | 2 |  |
+| `Chat/Answer/File` | `Type=loading|success` | 2 |  |
 | `Chat/GlassBox` | `Expand=false|true` | 2 |  |
 | `Chat/GlassBox/Item` | `Active=true|false`<br>`Error=false|true` | 3 |  |
-| `Chat/Hedging/Button` | `Size=Xsmall`<br>`Color=fuchsia|assistive`<br>`Disabled=false|true`<br>`Hover=false|true` | 6 | Prefix, Prefix-Icon, Suffix, Suffix-Icon, Text |
+| `Chat/Hedging/Button` | `Size=xsmall`<br>`Color=fuchsia|assistive`<br>`Disabled=false|true`<br>`Hover=false|true` | 6 | Prefix, Prefix-Icon, Suffix, Suffix-Icon, Text |
 | `Chat/Hedging/History` | `Answers=false|true` | 2 |  |
 | `Chat/Hedging/Icon/Chevron` | `active=up|down` | 2 |  |
 | `Chat/Hedging/List` | `Selected=false|true` | 2 | Text |
@@ -547,17 +548,17 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 | 컴포넌트 | Variant 속성 | 변형 수 | 기타 속성 |
 |---|---|---|---|
-| `Input` | `Status=normal|filled|error|read-only|disabled|active`<br>`Size=large|medium|small|Xsmall` | 24 | Placeholder, Prefix, Prefix-icon, SelectBox, Suffix, Suffix-icon, TextVlaue |
-| `Input/Multi` | `Status=normal|filled|active|read-only|disabled`<br>`Size=Large|small` | 10 |  |
+| `Input` | `Status=normal|filled|error|read-only|disabled|active`<br>`Size=large|medium|small|xsmall` | 24 | Placeholder, Prefix, Prefix-icon, SelectBox, Suffix, Suffix-icon, TextValue |
+| `Input/Multi` | `Status=normal|filled|active|read-only|disabled`<br>`Size=large|small` | 10 |  |
 | `Input/Multi/Item` | `Status=true|false`<br>`Size=large|small` | 4 | Instance, Placeholder, Value |
-| `Input/Search` | `Status=normal|active|filled`<br>`Filtering=false|true`<br>`FilterExpand=false|true` | 12 | FilterText, FilterValue, Placeholder, Show Filter, TextValue, Vlaue |
+| `Input/Search` | `Status=normal|active|filled`<br>`Filtering=false|true`<br>`FilterExpand=false|true` | 12 | FilterText, FilterValue, Placeholder, Show Filter, TextValue, Value |
 | `Input/ValidationMessage` | `Size=medium|small` | 2 | CompleteText, ErrorText, HelpText, ↪️ completetext, ↪️ error text, ↪️ helptext, ↪️ prefixIcon |
 | `LoginContainer` | `Check=false|true` | 2 | Show ValidationMessage |
-| `SelectBox` | `Size=small|medium|Xsmall`<br>`Filled=false|true`<br>`Expand=false|true` | 12 | Show Scroll |
-| `SelectBox/Item/MenuMedi` | `Active=false|true` | 2 | Value |
+| `SelectBox` | `Size=small|medium|xsmall`<br>`Filled=false|true`<br>`Expand=false|true` | 12 | Show Scroll |
+| `SelectBox/Item/MenuMedium` | `Active=false|true` | 2 | Value |
 | `SelectBox/Item/MenuSmall` | `Active=true|false` | 2 | Value |
 | `SelectBox/Item/MenuXSmall` | `Active=true|false` | 2 | Value |
-| `SelectBox/Item/TriggerMedi` | `Filled=false|true` | 2 | Placeholder, Value |
+| `SelectBox/Item/TriggerMedium` | `Filled=false|true` | 2 | Placeholder, Value |
 | `SelectBox/Item/TriggerSmall` | `Filled=false|true` | 2 | Placeholder, Prefix, Prefix-icon, Value |
 | `SelectBox/Item/TriggerXSmall` | `Filled=false|true` | 2 | Placeholder, Value |
 | `TextField` | `Status=normal|active|filled|read-only|error|disabled`<br>`Size=medium|small` | 12 | Number, Placeholder, Resize, Scroll, TextValue |
@@ -579,7 +580,7 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | `Lnb/Menu/Service` | `Status=true|false` | 2 | Prefix-icon, Title, Value |
 | `Lnb` | `Expand=false|true`<br>`Breakpoint=1920|1536|1300` | 6 |  |
 | `Lnb/Menu/Button/Icon` | `Active=normal|active|hover` | 3 | Icon |
-| `Lnb/Menu/Management` | `Active=false|true` | 2 | Prifix-Icon, Text |
+| `Lnb/Menu/Management` | `Active=false|true` | 2 | Prefix-Icon, Text |
 | `Lnb/Menu/Project` | `Selected=true|false` | 2 | Text |
 | `Lnb/SelectBox/Item` | `Active=true|false`<br>`Selected=true|false` | 3 | Prefix-10, Prefix-8, Prefix-Icon-10, Prefix-Icon-8, Show Value, Text, Trigger, Value |
 | `LNB/Todo/Card` | `Hover=false|true`<br>`Active=false|true` | 3 |  |
@@ -591,9 +592,9 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | 컴포넌트 | Variant 속성 | 변형 수 | 기타 속성 |
 |---|---|---|---|
 | `Banner` | `Type=experience|notice` | 2 |  |
-| `Accordian/CheckBox` | `Active=true|false` | 2 |  |
-| `Accordian/CostInfo` | `Expand=false|true` | 2 | Close icon, Expand icon, Show tag-set, Title, Title icon |
-| `Accordian/Faq` | `Active=true|false` | 2 |  |
+| `Accordion/CheckBox` | `Active=true|false` | 2 |  |
+| `Accordion/CostInfo` | `Expand=false|true` | 2 | Close icon, Expand icon, Show tag-set, Title, Title icon |
+| `Accordion/Faq` | `Active=true|false` | 2 |  |
 | `Card/Accordion` | `State=normal|hover|active` | 3 | Tit |
 | `Card` | `Selected=false|true` | 2 |  |
 | `Card/AI/Text` | `Color=blue|purple` | 2 |  |
@@ -616,8 +617,8 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | 컴포넌트 | Variant 속성 | 변형 수 | 기타 속성 |
 |---|---|---|---|
 | `EmptyState` | `Type=full|fit` | 2 | Description, Show Button, Show Description, Show Main Button, Show Sub Button, Show Title, Title |
-| `Card/Item/Number` | `Num=true|false` | 2 | Num-text, Text1, Text2, Value |
-| `Card/Item/Number` | `Status=black|red`<br>`Size=Small|Medium|Xsmall` | 6 | Number |
+| `Card/Item/NumberValue` | `Num=true|false` | 2 | Num-text, Text1, Text2, Value |
+| `Card/Item/Number` | `Status=black|red`<br>`Size=small|medium|xsmall` | 6 | Number |
 | `Card/Item/Text` | `Align=horizontal|vertical` | 2 | Value 1, Value 2 |
 | `Pagination/Dot` | `Index=1|2|3|4` | 4 |  |
 | `Pagination/Item/Dot` | `Active=true|false` | 2 |  |
@@ -633,10 +634,10 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | `Notification/Ai` | `Type=ai|pm`<br>`Color=primary|purple|orange` | 3 | Text |
 | `State` | `Type=green|yellow|red|orange|indigo|gray` | 6 |  |
 | `State/Navi` | `Status=incomplete|complete` | 2 | Text |
-| `Tag` | `Color=green01|green02|red01|orange01|orange02|yellow01|yellow02|red02|white|blue|red03|purple01|purple02|gray01|gray02|gray03|gray04|primary04|primary01|primary02|primary03|green|gray|blue02|blue01|indigo`<br>`Style=solid|outline` | 26 | Prefix, Prefix-icon, Suffix, Suffix-icon, Text |
-| `Tag/Status` | `Type=sucess|error|info|data|ai` | 5 | Text |
-| `Toast` | `Status=error|sucess`<br>`Mode=light|dark` | 4 | Suffix, Text |
-| `DataLoader` | `State=pending|sucess|error|loading` | 4 |  |
+| `Tag` | `Color=green-50|green-400|red-50|orange-50|orange-400|yellow-100|yellow-300|red-400|neutral-100|blue-200|red-200|purple-50|purple-400|neutral-80|neutral-150|neutral-350|neutral-600|primary-500|primary-50|primary-100|primary-400|green-200|neutral-250|blue-400|blue-50|primary-800|cyan-50`<br>`Style=solid|outline` | 27 | Prefix, Prefix-icon, Suffix, Suffix-icon, Text |
+| `Tag/Status` | `Type=success|error|info|data|ai` | 5 | Text |
+| `Toast` | `Status=error|success`<br>`Mode=light|dark` | 4 | Suffix, Text |
+| `DataLoader` | `State=pending|success|error|loading` | 4 |  |
 | `DataLoader/Icon/Filled/Status` | `Status=pending|error|complete|loading` | 4 |  |
 | `DataLoader/Item/ProgressCard` | `Type=inline|card` | 2 |  |
 | `Skeleton` | `Type=text|rectangle|circle` | 3 |  |
@@ -658,6 +659,8 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | `Tooltip/Item/Polygon/Top` | `ㄴalign=left|center|right` | 3 |  |
 | `Divider` | `Type=linear|dash`<br>`Direction=vertical|horizontal`<br>`Color=gray|dark-gray|light-gray` | 7 |  |
 | `Scroll/Btn/Arrow` | `Reverse=false|true` | 2 |  |
+
+> Tag `Color` 값은 `패밀리-단계`로 표기합니다. Solid는 배경 토큰, Outline은 테두리 토큰 기준입니다. (예: `green-50` = 배경 `Green/50`, `neutral-250` + `Style=outline` = 테두리 `Neutral/250`)
 
 ### Icon
 
@@ -756,7 +759,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 - [ ] **Yellow/20 누락**: 다른 패밀리는 20 단계가 있으나 Yellow만 40에서 끝납니다.
 - [ ] **Common/0 값 불일치**: 변수는 `#000000`, Foundation 문서의 black은 `#101828`(Neutral/900)로 표기되어 있습니다. 둘 중 하나로 통일합니다.
 - [ ] **Blue/50 값 불일치**: 변수는 `#E6F1FF`, Foundation 문서는 `#E0EDFF`입니다.
-- [ ] **Dark 모드 미정의**: `Atomic` 컬렉션의 Dark 모드 값이 Light와 모두 동일합니다. 다크 모드 계획이 없다면 모드를 정리합니다.
+- [x] **Dark 모드 미정의**: `Atomic` 컬렉션의 Dark 모드 값이 Light와 모두 동일합니다. 다크 모드 계획이 없다면 모드를 정리합니다. → Dark 모드 삭제, Light 단일 모드로 정리
 - [ ] **Gradient 스타일 값 확인**: `Bg/Gradient/Brand`, `Bg/Gradient/Ai`, `Bg/Gradient/Skeleton`, `Stroke/Brand/AI`, `Stroke/Button/Primary`는 단색 값이 없어 코드 토큰 매핑 기준이 필요합니다.
 
 ### 5.2 네이밍 오타·불일치
@@ -766,16 +769,16 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | `Fg/Label/Alternaive` | `Fg/Label/Alternative` | Color Style | ✅ 반영 |
 | `Stroke/Neutral/Netural` | `Stroke/Neutral/Neutral` | Color Style | ✅ 반영 |
 | `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style | ✅ 반영 |
-| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style | 일부 반영 (`T2-bold` 남음) |
+| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style | ✅ 반영 |
 | `Accordian/*` | `Accordion/*` | Component | ✅ 반영 |
-| `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 |  |
+| `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 | ✅ 반영 |
 | `Nevigation` 섹션 | `Navigation` | Component 페이지 | ✅ 반영 |
-| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 | 일부 반영 (Input/Search `Vlaue` 남음) |
-| `Prifix-Icon` | `Prefix-Icon` | Lnb/Menu/Management 속성 |  |
-| `MenuMedi`, `TriggerMedi` | `MenuMedium`, `TriggerMedium` | SelectBox/Item |  |
-| `Size=Xsmall` / `XSmall` / `Large` / `large` 혼용 | 소문자 통일 (`xsmall`, `small`, `medium`, `large`) | Button, Input, SelectBox 등 |  |
-| `Card/Item/Number` 세트 2개 | 하나를 `Card/Item/NumberValue` 등으로 분리 | Views > Data Display |  |
-| Tag `Color` 값 (`green01`, `green`, `primary01` 혼용) | 패밀리+단계 규칙으로 통일 | Tag |  |
+| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 | ✅ 반영 |
+| `Prifix-Icon` | `Prefix-Icon` | Lnb/Menu/Management 속성 | ✅ 반영 |
+| `MenuMedi`, `TriggerMedi` | `MenuMedium`, `TriggerMedium` | SelectBox/Item | ✅ 반영 |
+| `Size=Xsmall` / `XSmall` / `Large` / `large` 혼용 | 소문자 통일 (`xsmall`, `small`, `medium`, `large`) | Button, Input, SelectBox 등 | ✅ 반영 |
+| `Card/Item/Number` 세트 2개 | `Num=true|false` 세트를 `Card/Item/NumberValue`로 분리 | Views > Data Display | ✅ 반영 |
+| Tag `Color` 값 (`green01`, `green`, `primary01` 혼용) | 패밀리+단계 규칙으로 통일 (예: `green-50`, `neutral-250`) | Tag | ✅ 반영 |
 
 ### 5.3 파일 정리
 
@@ -792,4 +795,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | 버전 | 날짜 | 내용 | 작성 |
 |---|---|---|---|
 | v2.0 | 2026-11-16 | Figma 파일 기준 문서 최초 작성, 업데이트 필요 항목 정리 | 원정아 |
-| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`, `Bg/Gradient/Yellow`) · 업데이트 필요 항목 Figma 점검 결과 반영 | 원정아 |
+| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`, `Bg/Gradient/Yellow`) · 업데이트 필요 항목 Figma 점검 결과 반영 · Atomic Dark 모드 삭제 · 컴포넌트 네이밍 규칙 정리(success, Size 소문자, Tag 패밀리-단계, MenuMedium/TriggerMedium, Card/Item/NumberValue, Prefix-Icon, Value, Title/T2-Bold) · `Stroke/Control/Danger`, `Bg/Table/Detected`, Tag `cyan` 현행화 | 원정아 |
