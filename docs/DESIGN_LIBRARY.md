@@ -332,7 +332,7 @@
 | `Bg/Gradient/Purple` | `#F9F5FF` |  |
 | `Bg/Gradient/Red` | `#FFF7F7` |  |
 | `Bg/Gradient/Skeleton` | Gradient |  |
-| `Bg/Gradient/yellow` | `#FFF8E9` |  |
+| `Bg/Gradient/Yellow` | `#FFF8E9` |  |
 | `Bg/Popup/Header` | `#F0F3FF` |  |
 | `Bg/Table/Add` | `#FFFCF4` |  |
 | `Bg/Table/Danger` | `#FEEDED` |  |
@@ -765,7 +765,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 |---|---|---|---|
 | `Fg/Label/Alternaive` | `Fg/Label/Alternative` | Color Style | ✅ 반영 |
 | `Stroke/Neutral/Netural` | `Stroke/Neutral/Neutral` | Color Style | ✅ 반영 |
-| `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style |  |
+| `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style | ✅ 반영 |
 | `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style |  |
 | `Accordian/*` | `Accordion/*` | Component |  |
 | `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 |  |
@@ -792,4 +792,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | 버전 | 날짜 | 내용 | 작성 |
 |---|---|---|---|
 | v2.0 | 2026-11-16 | Figma 파일 기준 문서 최초 작성, 업데이트 필요 항목 정리 | 원정아 |
-| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`) | 원정아 |
+| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`, `Bg/Gradient/Yellow`) | 원정아 |
