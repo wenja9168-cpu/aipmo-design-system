@@ -648,6 +648,33 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 - **Icon/Mono/Line** (151): `Adddate`, `Addfile`, `Addfolder`, `Alarm`, `Alert/Check`, `Alert/Faq`, `Alert/Info`, `Alert/Note`, `Alert/Warning`, `Announcement`, `Archive`, `As`, `Bag1`, `Bag2`, `Bag3`, `Bag4`, `Bag5`, `Bank`, `Bills`, `Book`, `Bookmark`, `Building`, `Business`, `Calculator`, `Calendar`, `Charging`, `Chat`, `CheckPage`, `Checkfolder`, `Checking`, `Chevron-down`, `Chip`, `Clip`, `Clock`, `Cloud`, `Coin`, `Company`, `Compare`, `Compare2`, `Compare3`, `Contract`, `Copyfile`, `Cube`, `Data`, `Delete`, `Deletefolder`, `Dot`, `Dot2`, `Drag`, `Edit`, `Email`, `Enter`, `Expand`, `Expenses`, `ExpensesCheck`, `ExpensesCopy`, `ExpensesDownload`, `ExpensesHold`, `Eye`, `FileNew`, `Filter`, `Findfile`, `Fold`, `Functions`, `Global`, `Graph`, `Graph2`, `GraphResult`, `Grid`, `Guide`, `Home`, `Hourglass`, `Increase`, `Increase2`, `Indentation`, `Info`, `Interface1`, `Interface2`, `Justice`, `Label`, `Layers`, `Layout`, `LayoutBox`, `Lightbulb`, `Link`, `Link 2`, `List`, `List2`, `Loading`, `Loading 2`, `Lock`, `Management`, `Manual`, `Manufacturing`, `Matter`, `Menu`, `Menu2`, `Money`, `Money2`, `Money3`, `Moneypocket`, `Newchat`, `Next`, `None`, `Nuclear`, `Openfile`, `Outlink`, `Partner`, `Pencil`, `Percent`, `Person`, `Photo`, `Pie`, `Pie2`, `Pin`, `Price`, `Print`, `Profile`, `ProfileCard`, `Promis`, `Qna`, `Receipt`, `Recentview`, `Record`, `Result`, `Rfp`, `Rm`, `Search`, `Search-Database`, `Security`, `SecurityChange`, `SecurityUser`, `Sort`, `Sound`, `Special/Add`, `Special/Check`, `Special/Chevron`, `Special/Close`, `Special/Download`, `Special/Minus`, `Special/Reset`, `Special/Upload`, `Storage`, `Target`, `Todolist`, `Total-FP`, `UserCheck`, `UserOctagon`, `Wallet`, `Wallet2`, `list`
 
 </details>
+
+#### 아이콘 구현 규칙 (AI·개발 공통)
+
+> 바이브 코딩 등 AI로 화면을 구현할 때 아이콘을 임의로 바꾸거나 새로 그리지 않습니다. 디자인에서 전달한 SVG 원본만 사용합니다.
+
+**임의 변경 금지**
+- 아이콘은 디자인에서 전달한 SVG 파일(예: `/src/assets/icons`)만 사용합니다.
+- 아이콘 라이브러리(lucide, heroicons, material, font-awesome 등)의 비슷한 아이콘으로 대체하지 않습니다.
+- SVG path를 직접 그리거나 수정하지 않습니다.
+- 필요한 아이콘이 없으면 임의로 만들지 않고, 작업을 멈춘 뒤 아이콘명과 사용 위치를 디자인에 요청합니다.
+
+**스펙**
+
+| 항목 | 기준 |
+|---|---|
+| 사이즈 | 8 / 10 / 12 / 16 / 24px만 사용 |
+| 선 두께 | 0.76px (stroke-width 임의 변경 금지) |
+| 선 끝 | Round (`stroke-linecap="round"`, `stroke-linejoin="round"`) |
+| 색상 | Mono는 `currentColor`로 부모 텍스트 색을 따름 · Color는 SVG 원본 색상 유지 |
+| viewBox·여백 | 원본 그대로 유지. 크기는 width/height로만 조정 |
+
+**네이밍·구현**
+- 시안의 아이콘 레이어명(`Icon/Type/Style/(Case)/Name`)과 파일명을 1:1로 맞춥니다. 예: `mono-line-chevron.svg`, `color-filled-send.svg`
+- 공통 `<Icon name="" size={16} />` 컴포넌트로만 렌더링하고, size는 8 | 10 | 12 | 16 | 24로 제한합니다.
+- `<img>`로 직접 넣거나 인라인 SVG를 복사해 넣지 않습니다.
+- 구현 후 사용한 아이콘 목록(파일명, 사이즈)을 정리해 공유합니다.
+
 ---
 
 ## 4. Design System Guide
@@ -733,3 +760,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | 버전 | 날짜 | 내용 | 작성 |
 |---|---|---|---|
 | v2.0 | 2026-11-16 | Figma 파일 기준 문서 최초 작성, 업데이트 필요 항목 정리 | 원정아 |
+| v2.0 | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) | 원정아 |
