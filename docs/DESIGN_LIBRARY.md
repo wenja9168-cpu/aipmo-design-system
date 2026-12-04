@@ -279,7 +279,7 @@
 | `Fg/Chart/Purple` | `#E5D1FF` |  |
 | `Fg/Chart/Red` | `#F55959` |  |
 | `Fg/Chart/Yellow` | `#FFD481` |  |
-| `Fg/Label/Alternaive` | `#5F6675` |  |
+| `Fg/Label/Alternative` | `#5F6675` |  |
 | `Fg/Label/Assistive01` | `#7C8390` |  |
 | `Fg/Label/Assistive02` | `#808FAD` |  |
 | `Fg/Label/Assistive03` | `#9AA1AD` | disabled |
@@ -360,7 +360,7 @@
 | `Stroke/Control/Error` | `#F55959` | Input, Textfield, Selectbox, Checkbox |
 | `Stroke/Control/Normal` | `#E4E7EB` | Input, Textfield, Selectbox, Checkbox |
 | `Stroke/Neutral/Assistive` | `#EDF0F3` | divider, container |
-| `Stroke/Neutral/Netural` | `#E4E7EB` | netural |
+| `Stroke/Neutral/Neutral` | `#E4E7EB` | neutral |
 | `Stroke/Neutral/Normal` | `#DCE0E5` | divider |
 | `Stroke/Table/Normal` | `#EDF0F3` |  |
 | `Stroke/Table/Total` | `#E4E7EB` |  |
@@ -761,21 +761,21 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 
 ### 5.2 네이밍 오타·불일치
 
-| 현재 | 수정안 | 위치 |
-|---|---|---|
-| `Fg/Label/Alternaive` | `Fg/Label/Alternative` | Color Style |
-| `Stroke/Neutral/Netural` | `Stroke/Neutral/Neutral` (또는 용도명) | Color Style |
-| `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style |
-| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style |
-| `Accordian/*` | `Accordion/*` | Component |
-| `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 |
-| `Nevigation` 섹션 | `Navigation` | Component 페이지 |
-| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 |
-| `Prifix-Icon` | `Prefix-Icon` | Lnb/Menu/Management 속성 |
-| `MenuMedi`, `TriggerMedi` | `MenuMedium`, `TriggerMedium` | SelectBox/Item |
-| `Size=Xsmall` / `XSmall` / `Large` / `large` 혼용 | 소문자 통일 (`xsmall`, `small`, `medium`, `large`) | Button, Input, SelectBox 등 |
-| `Card/Item/Number` 세트 2개 | 하나를 `Card/Item/NumberValue` 등으로 분리 | Views > Data Display |
-| Tag `Color` 값 (`green01`, `green`, `primary01` 혼용) | 패밀리+단계 규칙으로 통일 | Tag |
+| 현재 | 수정안 | 위치 | 상태 |
+|---|---|---|---|
+| `Fg/Label/Alternaive` | `Fg/Label/Alternative` | Color Style | ✅ 반영 |
+| `Stroke/Neutral/Netural` | `Stroke/Neutral/Neutral` | Color Style | ✅ 반영 |
+| `Bg/Gradient/yellow` | `Bg/Gradient/Yellow` | Color Style |  |
+| `Title/T2-bold`, `Title/T2-semiBold` | `Title/T2-Bold`, `Title/T2-Semibold` | Text Style |  |
+| `Accordian/*` | `Accordion/*` | Component |  |
+| `sucess` (Toast, Tag/Status, DataLoader, Chat/Answer/File) | `success` | Variant 값 |  |
+| `Nevigation` 섹션 | `Navigation` | Component 페이지 |  |
+| `TextVlaue`, `Vlaue` | `TextValue`, `Value` | Input, Input/Search 속성 |  |
+| `Prifix-Icon` | `Prefix-Icon` | Lnb/Menu/Management 속성 |  |
+| `MenuMedi`, `TriggerMedi` | `MenuMedium`, `TriggerMedium` | SelectBox/Item |  |
+| `Size=Xsmall` / `XSmall` / `Large` / `large` 혼용 | 소문자 통일 (`xsmall`, `small`, `medium`, `large`) | Button, Input, SelectBox 등 |  |
+| `Card/Item/Number` 세트 2개 | 하나를 `Card/Item/NumberValue` 등으로 분리 | Views > Data Display |  |
+| Tag `Color` 값 (`green01`, `green`, `primary01` 혼용) | 패밀리+단계 규칙으로 통일 | Tag |  |
 
 ### 5.3 파일 정리
 
@@ -792,4 +792,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | 버전 | 날짜 | 내용 | 작성 |
 |---|---|---|---|
 | v2.0 | 2026-11-16 | Figma 파일 기준 문서 최초 작성, 업데이트 필요 항목 정리 | 원정아 |
-| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) | 원정아 |
+| v2.0 **(최신)** | 2026-12-04 | 아이콘 구현 규칙 추가 (AI 임의 변경 금지, 구현 스펙) · Color Atomic에 Cyan 패밀리 추가 · sha01 값 변경(`0 10 40 0 4%`) · Popup 사용 기준 추가(Radius 20R, Shadow 미적용, 하단 2버튼만 사용·1버튼 대신 X 닫기) · 네이밍 오타 수정(`Fg/Label/Alternative`, `Stroke/Neutral/Neutral`) | 원정아 |
