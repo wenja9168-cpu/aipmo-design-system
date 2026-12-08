@@ -1,0 +1,83 @@
+# Component Contract · Modal (Popup: Modal / Alert)
+
+> 기준: [docs/DESIGN_LIBRARY.md](../../docs/DESIGN_LIBRARY.md) §4.6 Feedback › Popup · §2.4 Shape · §2.5 Shadow · §2.6 Spacing · §3 Component › `Button/Actions` (최종 수정 2026-12-04)
+> 값이 이 문서와 다르면 `DESIGN_LIBRARY.md`를 따릅니다. `[확인 필요]`는 임의로 채우지 않습니다.
+
+## 1. 어디서 가져오는가
+
+| 구분 | 이름 |
+|---|---|
+| Figma 컴포넌트 | Popup(Modal / Alert) `[확인 필요: §3 Component 표에 컴포넌트명 미기재]` |
+| 하단 버튼 | `Button/Actions` (`Type=normal|alternative|compact`, `Split=true|false`) |
+| HTML 클래스 | `.Popup--{variant}-{width}` `[확인 필요: 퍼블리싱 클래스 규칙 확정]` |
+
+## 2. 속성
+
+| 항목 | 허용값 | 비고 |
+|---|---|---|
+| Variant | `modal` · `alert` | |
+| Width | XSmall **378** · Small **480** · Medium **640** · Large **800** · XLarge **1200** · Full **1600** | 이 6종 외 폭 금지 |
+| 구성 | Header · Content · Subtitle `[생략가능]` · Close 버튼 · Action 버튼 | |
+| Radius | `Radius/20R` | |
+| Shadow | **없음** | 배경 구분은 딤 |
+| 딤 | `Bg/Common/Dimmed` (#000000 / 40%) | |
+| Header 배경 | `Bg/Popup/Header` | |
+| 콘텐츠 간격 | 밀접 8px · 독립 · 강조 16px · Divider 상 · 하 12px | §2.6 |
+| 하단 Action | **2버튼만** · `Button/Actions` 배치 Split 1:2 · Split 1:1 · Compact | 1버튼 금지 |
+| 닫기 | 우측 상단 X | 확정 액션이 없으면 하단 버튼 영역 없이 X로만 닫음 |
+
+## 3. 언제 쓰는가
+
+| Variant | 용도 |
+|---|---|
+| Modal | 입력 폼 · 테이블 · 상세 콘텐츠 등 복잡한 내용 |
+| Alert | 즉각 의사결정이 필요한 단순 확인. 문구 **2줄 이내** |
+
+- 하단 2버튼의 Color는 [button.md](button.md)를 따릅니다. 확정은 `primary` 또는 `submit`, 되돌릴 수 없는 행동은 `danger`, 취소는 `alternative`.
+- 조회 전용 팝업(확정 액션 없음)은 하단 버튼 없이 X로만 닫습니다.
+
+## 4. 올바른 사용
+
+```html
+<div class="Dimmed">  <!-- Bg/Common/Dimmed -->
+  <div class="Popup--modal-medium" role="dialog" aria-modal="true" aria-labelledby="popTitle">
+    <header class="Popup__header">  <!-- Bg/Popup/Header -->
+      <h2 id="popTitle">사업기회 통합</h2>
+      <button class="Button--icon-assistive-small" aria-label="닫기">…</button>
+    </header>
+    <div class="Popup__content">…</div>
+    <footer class="ButtonActions" data-split="1:2">  <!-- Figma Button/Actions -->
+      <button class="Button--outline-alternative-large">취소</button>
+      <button class="Button--solid-primary-large">통합</button>
+    </footer>
+  </div>
+</div>
+```
+
+## 5. 이렇게 쓰지 않는다
+
+| 반례 | 이유 | 대신 |
+|---|---|---|
+| 팝업에 그림자 적용 | Shadow 미적용 규칙 (§2.5) | `Bg/Common/Dimmed` 딤 |
+| Radius 12 · 16 등 | 기준 불일치 | `Radius/20R` |
+| 하단 [확인] 버튼 1개 | 1버튼 사용 금지 (§4.6) | 2버튼, 또는 X로만 닫기 |
+| 본문 중앙 정렬 | §4.6 Don't | 좌측 정렬 |
+| 내용이 늘어 버튼이 화면 밖으로 | §4.6 Don't | 콘텐츠 높이 제한 + 헤더 · 하단 버튼 고정 |
+| Alert에 3줄 이상 문구 · 입력 폼 | 용도 불일치 | Modal |
+| 6종 외 임의 폭 (예: 560) | 규격 외 | 378 · 480 · 640 · 800 · 1200 · 1600 |
+
+## 6. 접근성
+
+- `role="dialog"` + `aria-modal="true"` + 제목 연결(`aria-labelledby`).
+- 열릴 때 첫 포커스는 팝업 안으로 이동하고, Tab 포커스가 팝업 밖으로 나가지 않게 합니다.
+- Esc로 닫힘 `[확인 필요: 되돌릴 수 없는 작업 팝업의 Esc 허용 여부]`. 닫히면 포커스를 연 버튼으로 돌려줍니다.
+- X 버튼은 `aria-label="닫기"`.
+
+## 7. 확인 체크리스트
+
+- [ ] Modal / Alert 용도가 맞는가 (Alert 2줄 이내)
+- [ ] Width가 6종 중 하나인가
+- [ ] Radius 20R, Shadow 없음, 딤 `Bg/Common/Dimmed`인가
+- [ ] 하단 버튼이 2개인가 (또는 버튼 없이 X)
+- [ ] 본문이 좌측 정렬이고, 길면 스크롤 + 헤더 · 버튼 고정인가
+- [ ] `role="dialog"`와 포커스 이동이 처리됐는가
