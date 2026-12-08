@@ -1,0 +1,143 @@
+---
+name: AiPMO Design
+version: 2.0
+description: SKAX AiPMO 2.0 — B2B 엔터프라이즈 AI 프로젝트 관리 플랫폼의 디자인 판단 기준
+source: docs/DESIGN_LIBRARY.md (최종 수정 2026-12-04)
+tokens: design-system/tokens/tokens.css
+colors:
+  fg-label-strong: "#101828"
+  fg-label-normal: "#2B313D"
+  fg-label-neutral: "#444B59"
+  fg-label-alternative: "#5F6675"
+  fg-label-assistive01: "#7C8390"
+  fg-label-assistive03: "#9AA1AD"
+  fg-label-inverse: "#FFFFFF"
+  fg-primary-normal: "#3D63FF"
+  fg-primary-strong: "#2136BF"
+  fg-status-error: "#F22F2F"
+  fg-status-success: "#05B088"
+  fg-status-warning: "#FFB72D"
+  bg-common-normal: "#F9FAFC"
+  bg-common-neutral: "#F7F8FA"
+  bg-common-dimmed: "rgba(0,0,0,0.4)"
+  bg-popup-header: "#F0F3FF"
+  bg-button-submit: "#0B135E"
+  bg-button-danger: "#F22F2F"
+  bg-button-disabled: "#EDF0F3"
+  bg-control-normal: "#FFFFFF"
+  bg-control-disabled: "#F5F7F9"
+  bg-table-selected: "rgba(102,132,255,0.08)"
+  bg-table-total: "#E6F1FF"
+  stroke-brand-primary: "#E0E7FF"
+  stroke-neutral-normal: "#DCE0E5"
+  stroke-control-normal: "#E4E7EB"
+  stroke-control-active: "#6684FF"
+  stroke-control-danger: "#F55959"
+  stroke-table-normal: "#EDF0F3"
+typography:
+  font-family: "Pretendard Variable"
+  T1: { size: 20px, line-height: 1.3 }
+  T3: { size: 16px, line-height: 1.3 }
+  T4: { size: 14px, line-height: 1.3 }
+  B3: { size: 14px, line-height: 1.5 }
+  B4: { size: 13px, line-height: 1.5 }
+  C1: { size: 12px, line-height: 1.5 }
+spacing: [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80]
+rounded:
+  radius-4: 4px     # 태그, 체크박스, 인풋
+  radius-6: 6px     # 버튼, 툴팁
+  radius-8: 8px     # 컨테이너, 인풋 Large
+  radius-12: 12px   # 컨테이너 (Large)
+  radius-20: 20px   # Modal 팝업
+  radius-24: 24px   # Result Container
+  radius-full: 9999px
+---
+
+# DESIGN.md · AiPMO 판단 기준
+
+> 이 문서는 **언제 · 왜** 쓰는지를 적는 판단 기준입니다. 전체 토큰 값은 `design-system/tokens/tokens.css`, 원본은 `docs/DESIGN_LIBRARY.md`, 컴포넌트 속성은 `design-system/components/*.md`를 따릅니다.
+>
+> 근거 표기: 표시 없음 = `DESIGN_LIBRARY.md` 확정 규칙 · **[관찰]** = 화면 리뷰에서 합의한 규칙 (다른 화면에 확산 전 검증) · **[확인 필요]** = 사람이 결정할 항목 (AI가 임의로 채우지 않음)
+
+## Overview
+
+AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크를 판단하는 업무 도구입니다. 화면의 주인공은 **데이터**이며, 디자인은 데이터를 왜곡 없이 빠르게 읽히게 하는 데 씁니다.
+
+- 인상: 정돈되고 밀도 높은, 신뢰할 수 있는 엔터프라이즈 도구. 장식보다 위계와 정렬로 말합니다.
+- 바탕은 `bg-common-normal`과 흰 컨테이너. Primary는 **주요 액션 · 선택 · 진행 상태에만** 씁니다.
+- AI가 만든 내용은 AI 표현(`Bg/Gradient/Brand` · `Chat` · `Ai`, ChatContainer)으로 구분하고, 일반 업무 UI에는 그라데이션을 쓰지 않습니다.
+
+## Colors
+
+- 역할이 정해진 곳(텍스트 · 배경 · 외곽선 · 버튼 · 테이블 상태)은 **Semantic 우선**, 맞는 Semantic이 없으면 **Atomic**(예: Tag `green-50`, 차트). 토큰에 없는 hex는 쓰지 않습니다.
+- 텍스트 위계: 제목 `fg-label-strong` → 본문 `fg-label-normal` → 보조 `fg-label-alternative` → 비활성 `fg-label-assistive03`.
+- `fg-status-success` · `fg-status-warning`은 흰 배경 대비가 부족해 **아이콘 · 배지 전용**입니다. Cyan 텍스트는 700 이상, Yellow는 40 단계부터 운영합니다.
+- 위험 · 초과 금액은 `fg-status-error`, 강조 수치(합계 등)는 `fg-primary-normal`. **[관찰]**
+- Light 단일 테마입니다.
+
+## Typography
+
+- 업무 화면 본문은 B3(14) · B4(13), 표 셀은 B4가 기본입니다.
+- 컨테이너 타이틀: Out `Title/T1-Bold` · In `Title/T3-Bold` · Item/Table `Title/T4-Bold`.
+- 상위 타이틀일수록 크게 (Page > Contents > Popup). 하위 타이틀을 상위보다 크게 만들지 않습니다.
+- 금액은 천 단위 콤마, 우측 정렬. 헤더도 같은 방향으로 맞춥니다. 단위(원 · VAT 별도)는 헤더마다 반복하지 않고 영역 단위로 한 번 표기합니다. **[관찰]**
+
+## Layout & Spacing
+
+- 해상도가 줄면 크기가 아니라 **여백과 배치**를 바꿉니다. 1300 미만은 최소 너비 + 가로 스크롤.
+- 패널마다 개별 그리드. 컨테이너 간 16, 내부 밀접 12 / 구분 16, Divider 14.
+- 데이터가 없는 영역은 비워두지 않고 EmptyState로 원인과 다음 행동을 알려줍니다.
+
+## Elevation & Depth
+
+- 그림자는 떠 있는 요소에만: `sha01` 콘텐츠 UI(Card · SelectBox · DatePicker), `sha02` Tooltip, `sha05` PMO Result Container, `sha06` Drag Container.
+- **Modal에는 그림자를 쓰지 않고** `bg-common-dimmed` 딤으로 구분합니다.
+- 단순 구분은 그림자 대신 Stroke.
+
+## Shapes
+
+- 한 컴포넌트 안에서 반경을 섞지 않습니다. 용도는 frontmatter `rounded` 주석을 따릅니다.
+
+## Components
+
+정확한 속성은 계약 문서를 따르고, 여기서는 **고르는 기준**만 적습니다.
+
+- **Button** ([button.md](design-system/components/button.md))
+  - 한 영역에 Primary 1개. 확정은 Submit, 되돌릴 수 없는 행동은 Danger, 동등한 선택지는 Alternative, 보조는 Assistive/Text.
+  - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
+  - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
+- **DataTable** ([data-table.md](design-system/components/data-table.md))
+  - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
+  - 행의 **속성**(대표 · 기본값 등)은 선택 컨트롤로 표현하지 않습니다. 테이블 밖 SelectBox로 고르고 행에는 Badge로 표시합니다. **[관찰]**
+  - 체크박스는 여러 건을 대상으로 하는 작업(편집 · 삭제)에만 씁니다. 1건만 가능한 행동을 체크 선택에 연결하지 않습니다. **[관찰]**
+  - 합계 행은 `bg-table-total` 배경과 기본 텍스트 색. 링크처럼 보이는 Primary 텍스트를 쓰지 않습니다. **[관찰]**
+  - 한 셀의 Badge는 1개 원칙. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다. **[관찰]**
+- **Modal** ([modal.md](design-system/components/modal.md))
+  - 2줄 이내 확인은 Alert, 그 이상은 Modal. 하단은 2버튼.
+  - 되돌릴 수 없는 행동의 확정 버튼은 "확인"이 아니라 **행동 이름**(통합 · 삭제)으로 쓰고, 경고 문구를 본문 첫 줄에 둡니다. 실행 전 대상과 결과(건수 · 합계)를 요약해 보여줍니다. **[관찰]**
+- **SelectBox**: 필터 · 뷰 전환은 Inline, 폼 입력은 Block. 선택지 이름이 길거나 비슷하면 보조 정보(번호 · 기간)를 함께 보여줍니다. **[관찰]**
+- **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
+- **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
+
+## Do's and Don'ts
+
+| Do | Don't |
+|---|---|
+| 토큰(Semantic 우선, 없으면 Atomic)으로 색 · 간격 · 반경 지정 | hex나 임의 px 직접 입력 |
+| 있는 컴포넌트를 먼저 찾아 씀 | 같은 역할의 컴포넌트를 새로 만들거나 Detach |
+| 디자인이 전달한 SVG 원본 아이콘 사용 | 아이콘 라이브러리로 대체 · 새로 그리기 |
+| 되돌릴 수 없는 행동 전에 대상과 결과를 요약 | "확인" 한 단어로 되돌릴 수 없는 작업 실행 |
+| 빈 상태 · 권한 없음 · 긴 텍스트 · 로딩을 함께 설계 | 기본 상태 한 장만 만들고 넘김 |
+| 규칙에 없는 결정은 구현 전에 보고 | 규칙의 빈틈을 일반적인 패턴으로 임의로 채움 |
+
+## 확인 필요 (결정 대기)
+
+| 항목 | 내용 | 영향 |
+|---|---|---|
+| HTML 클래스 규칙 | 계약 문서의 `.Button--{variant}-{color}-{size}` 형식 확정 여부 | 모든 계약 문서 · 퍼블리싱 |
+| Modal Figma 컴포넌트명 | `DESIGN_LIBRARY.md` §3 Component 표에 Popup/Modal 미기재 | modal.md |
+| Button 기본값 | `Variant` · `Size` 기본값 | button.md |
+| 되돌릴 수 없는 작업 팝업의 Esc 닫기 | 허용 여부 | modal.md |
+| 텍스트 토큰 이름 체계 | `Fg/Label/Normal · Alternative · Assistive01~03` 유지 vs 순서가 드러나는 이름으로 변경 | Figma 변수 · tokens.css 전체 |
+| 금액 표기 단위 | 원 단위 유지 vs 백만원 단위 (화면 유형별) | DataTable · Card |
+| [관찰] 규칙의 SCM 적용 | AiPMO에서 합의한 [관찰] 규칙을 SCM에도 적용할지 | SCM |
