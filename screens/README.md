@@ -34,6 +34,10 @@
    - 외부 경로(`./img/a.png`, `../tokens.css`)나 네트워크(CDN 폰트 · 스크립트 · 이미지)로 불러오지 않습니다. 파일 하나만 옮기거나 메일로 보내도 같은 화면이 보여야 합니다.
    - 저장 · 전달 전에 `python3 scripts/check_inline.py <html>`로 검사합니다 (외부 참조 0건). `sync_screens.py` · `build_screen.py`도 같은 검사를 하고, 외부 참조가 있으면 실패합니다.
    - 다운로드 폴더 등으로 전달하는 파일도 저장된 `index.html`을 그대로 복사합니다 (따로 만들지 않음).
+5. **고객 컨펌용 내보내기**: 「컨펌용 / 컨펌 보내기용으로 내보내줘」 요청이 오면 따로 묻지 않고 인라인 단일 파일로 내보냅니다 (2026-12-11).
+   - `python3 scripts/export_confirm.py` — 모든 저장 화면, 또는 `python3 scripts/export_confirm.py "<화면 이름 일부>"` — 지정 화면.
+   - 결과: `~/Downloads/AiPMO_컨펌_YYMMDD/[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `_컨펌목록.md`(화면 · Figma 노드 · 상태 확인 파라미터).
+   - 내보내기 전에 인라인 검사를 하고, 외부 참조가 있으면 내보내지 않습니다. 내보낸 뒤 인터넷을 막은 상태로 열어 폰트 · 오류를 확인합니다.
 
 ## 이어 붙이기 (전체 프로토타입)
 
