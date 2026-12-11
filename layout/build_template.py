@@ -145,6 +145,12 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .chat-body::-webkit-scrollbar-track,.chat-body::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}
 .chat-body::-webkit-scrollbar-thumb{background:var(--neutral-150);background-clip:padding-box;border:0 solid transparent;border-right-width:var(--size-8);border-radius:var(--radius-full, var(--size-64))}
 .chat-body::-webkit-scrollbar-button{display:none}
+/* Result Container 스크롤바 = Chat 스크롤바와 같은 스타일 (2026-12-12): Thumb Neutral/150 · 4 · Full R, 오른쪽 끝에서 8.
+   트랙(드래그 영역)의 라인 · Fill 컬러는 쓰지 않음 (투명) */
+.ResultContainer::-webkit-scrollbar{width:calc(var(--size-4) + var(--size-8))}
+.ResultContainer::-webkit-scrollbar-track,.ResultContainer::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}
+.ResultContainer::-webkit-scrollbar-thumb{background:var(--neutral-150);background-clip:padding-box;border:0 solid transparent;border-right-width:var(--size-8);border-radius:var(--radius-full, var(--size-64))}
+.ResultContainer::-webkit-scrollbar-button{display:none}
 
 /* ===== Chat 답변 표 (Figma 1912:587662 · Table/Cell text-only) — 헤더 행 24 · 바디 행 28 · 셀 좌우 8 ===== */
 .ctbl .r:not(.h) > div,.ctbl .r:not(.h) > div:nth-child(2){min-height:var(--size-28);padding-top:0;padding-bottom:0}

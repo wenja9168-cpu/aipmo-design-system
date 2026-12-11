@@ -108,6 +108,7 @@
   - Active=true(hover·포커스·누름): Common/100 · `--sha06`. 포커스 아웃라인은 쓰지 않는다.
 - Chat 입력(Chat/Inputfield · Figma 1989:567455): 패딩 16·16·8·16, 입력칸 아래 Badge/AI/Text 「AI가 작성한 내용은 채팅으로 수정할 수 있습니다.」 (AI 아이콘 8 · Caption/C3 Medium · Primary/400, 왼쪽 12).
 - Chat 스크롤(Scroll · Figma 1989:567455): 막대 4 · Neutral/150 · 완전 둥글게, 트랙 라인 없음, Chat 오른쪽 끝에서 8 안쪽 (WebKit/Chromium 스크롤바 스타일).
+- Result Container 스크롤: Chat 스크롤과 같은 스타일 (막대 4 · Neutral/150 · 완전 둥글게, 오른쪽 끝에서 8 안쪽). 트랙(드래그 영역)의 라인 · Fill 컬러 없음 (2026-12-12).
 - 예외값 추가: Chat 버튼 Active=false 그림자 rgba 2개 — 대응 토큰 없음(제안 대상). Figma Chat 오른쪽 여백 10 vs 템플릿 8(app padding) — 미반영.
 
 ## 단일 파일 (인라인)
