@@ -453,9 +453,9 @@
 
 | Token | 값 | 용도 |
 |---|---|---|
-| `Radius/4R` | 4 | 태그, 체크박스, 인풋 등 (XSmall) |
-| `Radius/6R` | 6 | 버튼, 툴팁 (Small) |
-| `Radius/8R` | 8 | 컨테이너, 인풋 Large (Medium) |
+| `Radius/4R` | 4 | 태그, 체크박스, 인풋, 버튼 xsmall 등 (XSmall) |
+| `Radius/6R` | 6 | 버튼 small, 툴팁 (Small) |
+| `Radius/8R` | 8 | 컨테이너, 인풋 Large, 버튼 large · medium (Medium) |
 | `Radius/12R` | 12 | 컨테이너 (Large) |
 | `Radius/16R` | 16 | |
 | `Radius/20R` | 20 | Modal 팝업 |
@@ -899,7 +899,15 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 - 구성: Container · Label · Prefix Icon `[생략가능]` · Suffix Icon `[생략가능]`
 - Variant: solid / outline / icon (텍스트 없이 의미가 명확할 때) / text-link / text
-- Size: large 48 · medium 40 · small 28 · xsmall 24 (Radius `Radius/6R`)
+- Size · Radius (Figma Button 564:2231 바인딩 기준)
+
+| Size | 높이 | Radius |
+|---|---|---|
+| large | 48 | `Radius/8R` |
+| medium | 40 | `Radius/8R` |
+| small | 28 | `Radius/6R` |
+| xsmall | 24 | `Radius/4R` |
+
 - 상태: Normal · Hover · Disabled
 
 | Do | Don't |
@@ -1259,6 +1267,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-04 | Brand 그라데이션 정지점 0% · 61% · 100%로 통일 · old 프레임 `#old` 이동 완료 (`Table_old` 3개, `Input/Info(old)` 입력 영역), `Input/Info/Risk` 버튼 묶음 `Actions`로 이름 변경 | 원정아 |
 | v2.0 | 2026-12-04 | Yellow/20 추가하지 않기로 결정 (명도가 너무 높음), §2.1 Yellow에 안내 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 화면 캡처 프레임 6개 `#old` 이동 (`SB-RM` 4개, `수행RM 메인 홈 Test (Dark)`, `image 2732`) | 원정아 |
+| v2.0 | 2026-12-11 | Button Size별 Radius 정의 — large · medium `Radius/8R` · small `Radius/6R` · xsmall `Radius/4R` (Figma Button 564:2231 바인딩 기준, 기존 문서는 전 사이즈 6R로 표기) · §2.4 Radius 용도 갱신 | 원정아 |
 | v2.0 | 2026-12-04 | Gradient를 Figma Paint Style 값으로 다시 작성 (각도 재계산: brand 133°→124° 등, Yellow·Button Primary 그라데이션 추가, neutral 구성 수정) · 코드 표기 기준과 CSS 변수 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 케이스 섹션을 템플릿 가이드 고도화용(진행 중)으로 정리 · 화면 캡처 6개 케이스 영역으로 정리 · Component 페이지 섹션 밖 요소 정리 · old 인스턴스 교체(Increase, Close/12) | 원정아 |
 | v2.0 | 2026-12-04 | old 인스턴스 남은 항목(`File(old)`, `(old) Lnb/Searchbar`, 예시 프레임 old 인스턴스) 처리 완료로 정리 · 문서 상단 파일·적용 범위·디자인 문의 문구 수정 | 원정아 |

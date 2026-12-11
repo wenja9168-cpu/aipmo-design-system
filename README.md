@@ -5,7 +5,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 | 항목 | 내용 |
 |---|---|
 | 기준 문서 | [docs/DESIGN_LIBRARY.md](docs/DESIGN_LIBRARY.md) **(최신 기준)** |
-| 최종 수정 | 2026-12-04 |
+| 최종 수정 | 2026-12-11 |
 | Figma 파일 | Design Library(v2.0) |
 | 적용 범위 | AiPMO 2.0 리뉴얼 |
 
@@ -47,6 +47,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 
 **Button**
 - 한 영역에 **Primary 버튼은 1개**.
+- Radius는 Size별로 고정: large · medium **8R** · small **6R** · xsmall **4R**.
 - 색은 용도대로만: Primary 주요 액션 · Submit 긍정적 확정 · Danger 되돌릴 수 없는 액션 · Alternative 동등한 선택지 · Assistive/Text 보조.
 
 **선택 컨트롤**
