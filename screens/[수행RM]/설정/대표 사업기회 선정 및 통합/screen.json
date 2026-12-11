@@ -31,7 +31,7 @@
   ],
   "links": [],
   "created": "2026-12-11",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "history": [
     {
       "date": "2026-12-10",
@@ -40,6 +40,10 @@
     {
       "date": "2026-12-11",
       "note": "인라인 단일 파일로 변환 (Pretendard Variable CDN → @font-face data URI, 규칙 4) 후 screens 저장"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 9e26bc6 변경분 반영 (LNB · Chat 해상도별: LNB 1536·1300 패딩·간격·사업기회 관리 세로 목록, Chat 답변 여백 16 · 사용자 메시지 여백 토큰, 답변 그라데이션 #0066FF·#23ACFA, Chat 카드 항목명 위쪽 정렬, 답변 표 1300 순서 열 hug) — standalone이라 템플릿 diff를 직접 적용 (사용자 요청)"
     }
   ]
 }

@@ -21,7 +21,7 @@
     }
   },
   "source": "AiPMO_수행RM_대표사업기회통합_보고 HTML 기획서 #slide-12",
-  "layout_commit": "13c5c80",
+  "layout_commit": "9e26bc6",
   "build": {
     "title": "수행RM › 설정_PM Monthly 직책자 Dashboard 설정_washed_261211",
     "slot_label": "설정 › PM Monthly / 직책자 Dashboard 설정",
@@ -36,7 +36,7 @@
     "?chat=open"
   ],
   "created": "2026-12-11",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "history": [
     {
       "date": "2026-12-11",
@@ -93,6 +93,10 @@
     {
       "date": "2026-12-11",
       "note": "제출 목록 짝수 행(2번째 행부터 한 줄씩) 배경 Neutral/5 (src/patch_1211n.py · Figma 1975:174384 Table/Cell Neutral/5 켬, Blue/50 끔)"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "layout_commit 13c5c80 → 9e26bc6 (LNB · Chat 해상도별 디자인 반영 템플릿으로 다시 빌드, 사용자 요청)"
     }
   ],
   "links": []
