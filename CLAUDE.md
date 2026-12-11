@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/index.md 와 @DESIGN.md 를 먼저 읽고, 화면에 필요한 컴포넌트 계약(`design-system/components/*.md`)만 추가로 읽는다.
+UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/index.md 와 @DESIGN.md 를 먼저 읽고, 화면에 필요한 컴포넌트 계약(`design-system/components/<가이드>/*.md`)만 추가로 읽는다.
 
 읽은 다음, 구현을 시작하기 전에 멈추고 아래를 보고한다.
 - 이번 화면의 핵심 행동

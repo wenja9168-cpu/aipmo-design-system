@@ -1,6 +1,6 @@
 # Component Contract · DataTable
 
-> 기준: [docs/DESIGN_LIBRARY.md](../../docs/DESIGN_LIBRARY.md) §3 Component › Views(`Table/Cell` 등) · §4.5 DataDisplay › DataTable · §4.7 AI 비정형 데이터 테이블 (최종 수정 2026-12-04)
+> 기준: [docs/DESIGN_LIBRARY.md](../../../docs/DESIGN_LIBRARY.md) §3 Component › Views(`Table/Cell` 등) · §4.5 DataDisplay › DataTable · §4.7 AI 비정형 데이터 테이블 (최종 수정 2026-12-04)
 > 값이 이 문서와 다르면 `DESIGN_LIBRARY.md`를 따릅니다. `[확인 필요]`는 임의로 채우지 않습니다.
 
 ## 1. 어디서 가져오는가
@@ -118,3 +118,18 @@
 - [ ] 행 상태 배경이 `Bg/Table/*` 토큰인가
 - [ ] 하단 Pagination이 Number인가
 - [ ] AI 서술형 셀에 고정 높이가 없고 4가지 상태 UI가 있는가
+
+<!-- figma-sync:start -->
+## Figma 컴포넌트 매핑 (자동 생성)
+
+> `scripts/sync_components.py`가 Figma Design Library(v2.0) 추출본(`design-system/figma/components.json`, 2026-12-11)으로 만든 구역입니다. 직접 고치지 말고 Figma를 고친 뒤 다시 추출합니다.
+> 🔒 = 단독으로 쓰지 않는 내부 부품(Item · .Base). 화면에는 상위 컴포넌트 인스턴스를 씁니다.
+
+| 컴포넌트 | 변형 | 속성 (Variant · 그 밖의 속성) | Figma |
+|---|---|---|---|
+| `DragDrop/Table` | 2 | `Active`: `true` · `false`<br>`Show Selected`(표시) | [12943:92845](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12943-92845) |
+| `Table/Cell` | 14 | `Type`: `dropdown` · `icon` · `button` · `check` · `text-dropdown` · `input` · `text-link` · `radio` · `bullet` · `single-line` · `data` · `multi-line` · `textfield` · `multi-input`<br>`Divider`(표시), `ㄴ Left`(표시), `ㄴ Right`(표시), `Header`(표시), `Icon`(아이콘 교체), `Bottom divider`(표시), `Text`(표시), `Selected`(표시), `Disabled`(표시) | [767:6567](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=767-6567) |
+| 🔒 `Table/Item/Status` | 4 | `Status`: `normal` · `danger` · `disabled`<br>`Header`: `true` · `false`<br>`Divider`(표시), `Text`(문구), `Description`(표시), `Tag`(표시), `Selected`(표시), `ㄴ Right`(표시), `ㄴ Left`(표시), `ㄴ Top`(표시), `Tag Set`(표시), `Bottom divider`(표시) | [767:6253](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=767-6253) |
+| 🔒 `Table/Item/text` | 10 | `Type`: `regular` · `medium` · `semibold`<br>`Focus`: `true` · `false`<br>`Header`: `true` · `false`<br>`Show Suffix`(표시), `Text`(문구), `Suffix-icon`(아이콘 교체), `Show Prefix`(표시), `Prefix-icon`(아이콘 교체) | [767:6274](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=767-6274) |
+| `CellFloating` | 2 | `Active`: `false` · `true`<br>`Show divider`(표시), `ㄴleft`(표시), `ㄴright`(표시), `Selected`(표시) | [12718:180391](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12718-180391) |
+<!-- figma-sync:end -->

@@ -1,6 +1,6 @@
 # Component Contract · Modal (Popup: Modal / Alert)
 
-> 기준: [docs/DESIGN_LIBRARY.md](../../docs/DESIGN_LIBRARY.md) §4.6 Feedback › Popup · §2.4 Shape · §2.5 Shadow · §2.6 Spacing · §3 Component › `Button/Actions` (최종 수정 2026-12-04)
+> 기준: [docs/DESIGN_LIBRARY.md](../../../docs/DESIGN_LIBRARY.md) §4.6 Feedback › Popup · §2.4 Shape · §2.5 Shadow · §2.6 Spacing · §3 Component › `Button/Actions` (최종 수정 2026-12-04)
 > 값이 이 문서와 다르면 `DESIGN_LIBRARY.md`를 따릅니다. `[확인 필요]`는 임의로 채우지 않습니다.
 
 ## 1. 어디서 가져오는가
@@ -33,7 +33,7 @@
 | Modal | 입력 폼 · 테이블 · 상세 콘텐츠 등 복잡한 내용 |
 | Alert | 즉각 의사결정이 필요한 단순 확인. 문구 **2줄 이내** |
 
-- 하단 2버튼의 Color는 [button.md](button.md)를 따릅니다. 확정은 `primary` 또는 `submit`, 되돌릴 수 없는 행동은 `danger`, 취소는 `alternative`.
+- 하단 2버튼의 Color는 [button.md](../controls/button.md)를 따릅니다. 확정은 `primary` 또는 `submit`, 되돌릴 수 없는 행동은 `danger`, 취소는 `alternative`.
 - 조회 전용 팝업(확정 액션 없음)은 하단 버튼 없이 X로만 닫습니다.
 
 ## 4. 올바른 사용
@@ -81,3 +81,19 @@
 - [ ] 하단 버튼이 2개인가 (또는 버튼 없이 X)
 - [ ] 본문이 좌측 정렬이고, 길면 스크롤 + 헤더 · 버튼 고정인가
 - [ ] `role="dialog"`와 포커스 이동이 처리됐는가
+
+<!-- figma-sync:start -->
+## Figma 컴포넌트 매핑 (자동 생성)
+
+> `scripts/sync_components.py`가 Figma Design Library(v2.0) 추출본(`design-system/figma/components.json`, 2026-12-11)으로 만든 구역입니다. 직접 고치지 말고 Figma를 고친 뒤 다시 추출합니다.
+> 🔒 = 단독으로 쓰지 않는 내부 부품(Item · .Base). 화면에는 상위 컴포넌트 인스턴스를 씁니다.
+
+| 컴포넌트 | 변형 | 속성 (Variant · 그 밖의 속성) | Figma |
+|---|---|---|---|
+| `Alert` | 1 | `Show Close`(표시), `Show Btn`(표시), `Title`(문구), `Text`(문구), `Show Tit`(표시) | [949:4071](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=949-4071) |
+| 🔒 `Popup/Header` | 1 | `Text`(문구), `Sub-txt`(표시) | [8928:114080](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8928-114080) |
+| 🔒 `Popup/Bottom` | 1 | — | [8928:114091](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8928-114091) |
+| 🔒 `Popup/Layout` | 1 | — | [8928:114508](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8928-114508) |
+| 🔒 `.Base/Popup/SummaryBar` | 1 | `Text 1`(표시), `Text 2`(표시), `Text 3`(표시), `Text 4`(표시), `Text 5`(표시), `ㄴShow Devider 1`(표시), `ㄴShow Devider 2`(표시), `ㄴShow Devider 3`(표시), `ㄴShow Devider 4`(표시) | [12488:224709](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12488-224709) |
+| 🔒 `.Base/Popup/SummaryItem` | 1 | `Title`(문구), `Value`(문구) | [12488:224725](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12488-224725) |
+<!-- figma-sync:end -->

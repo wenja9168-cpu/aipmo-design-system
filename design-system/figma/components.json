@@ -1,0 +1,3144 @@
+{
+ "file": "QdSoU2FW4XqAOUNUerpOLv",
+ "page": "463:4306",
+ "extracted": "2026-12-11",
+ "comps": [
+  {
+   "name": "Logo/AXgentixWire/PMO",
+   "id": "463:4457",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Expand=true|false",
+    "Type=black|default|white"
+   ],
+   "description": "",
+   "section": "Logo"
+  },
+  {
+   "name": "Button",
+   "id": "564:2231",
+   "key": null,
+   "variants": 104,
+   "props": [
+    "Prefix-Icon :bool",
+    "Suffix-Icon :bool",
+    "Text:text",
+    "Prefix:swap",
+    "Suffix:swap",
+    "Prefix-icon:bool",
+    "Suffix-icon:bool",
+    "Variant=outline|solid|icon|text-link|text",
+    "Size=large|medium|small|xsmall",
+    "Color=primary|assistive|alternative|submit|danger",
+    "Disabled=true|false",
+    "Hover=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/Header",
+   "id": "2215:2818",
+   "key": null,
+   "variants": 24,
+   "props": [
+    "Variation=outline|solid",
+    "Size=small|xsmall",
+    "Color=owner|admin",
+    "Disabled=false|true",
+    "Hover=false|true"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/Actions",
+   "id": "949:1106",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "ㄴSub button:bool",
+    "Type=normal|alternative|compact",
+    "Split=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/Rounded",
+   "id": "11514:224326",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Text:text",
+    "Prefix-icon:bool",
+    "Size=large|medium|small|xsmall"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/ArrowCircle",
+   "id": "667:5263",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "State=normal|hover",
+    "Arrow=left|right"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Header/ButtonArea",
+   "id": "12882:225669",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "label:text",
+    "Show Icon-info:bool",
+    "버전:text",
+    "Property 1=Default|dropdown"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/Outlink",
+   "id": "12942:236702",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Hover=true|false",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Button/Back",
+   "id": "13763:85425",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Badge/Status",
+   "id": "12887:244219",
+   "key": null,
+   "variants": 5,
+   "props": [
+    "Icon:swap",
+    "Color=red|blue|green|normal|purple"
+   ],
+   "description": "",
+   "section": "Icons"
+  },
+  {
+   "name": "Tab",
+   "id": "667:4479",
+   "key": null,
+   "variants": 5,
+   "props": [
+    "Type=round|divider|square|underline-S|underline-M"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Tab/Item/Round",
+   "id": "667:4389",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Number:bool",
+    "Num:text",
+    "Show prefix:bool",
+    "Show suffix:bool",
+    "Prefix-icon:swap",
+    "Suffix-icon:swap",
+    "Show Bullet:bool",
+    "Status=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tab/Item/Underline",
+   "id": "667:4394",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Tag:bool",
+    "Text:text",
+    "Status=true|false",
+    "Size=medium|small"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tab/Item/Square",
+   "id": "2076:6036",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Icon-check:bool",
+    "Text:text",
+    "Prefix-Icon:bool",
+    "Suffix-Icon:bool",
+    "ㄴPrefix-icon:swap",
+    "ㄴSuffix-Icon:swap",
+    "Selected=true|false",
+    "Disabled=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tab/Item/Divider",
+   "id": "2732:13433",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Divider:bool",
+    "Show number:bool",
+    "Text:text",
+    "Num:text",
+    "Status=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "DatePicker",
+   "id": "2627:7445",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Type=single|multi",
+    "View=calendar|grid"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "DatePicker/Item/Day",
+   "id": "1541:1328",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Num:text",
+    "Dotpoint:bool",
+    "Disabled=true|false",
+    "Selected=true|false",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "ToggleSwitch",
+   "id": "1001:662",
+   "key": null,
+   "variants": 8,
+   "props": [
+    "Size=medium|large",
+    "Status=true|false",
+    "Disabled=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "SegmentSwitch",
+   "id": "1166:4414",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Label 2:text",
+    "Label 1:text",
+    "Status=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Radio",
+   "id": "1661:2164",
+   "key": null,
+   "variants": 12,
+   "props": [
+    "Size=small|medium|large",
+    "Status=selected|unselected|disabled|disabled-selected"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "CheckBox",
+   "id": "724:5174",
+   "key": null,
+   "variants": 21,
+   "props": [
+    "Selected:bool",
+    "Type=normal|primary|alternative",
+    "Size=large|medium|small",
+    "Disabled=true|false",
+    "Indeterminate=true|false"
+   ],
+   "description": "",
+   "section": ""
+  },
+  {
+   "name": "Header/Item/Tab",
+   "id": "12887:244406",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Bottom Divider:bool",
+    "Right Divider:bool",
+    "Status=true|false"
+   ],
+   "description": "",
+   "section": "Header Tab"
+  },
+  {
+   "name": "Header/Item/Tab/Text",
+   "id": "12887:244420",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "ㄴIcon:swap",
+    "text-on:text",
+    "text-off:text",
+    "Show Icon:bool",
+    "Status=true|false"
+   ],
+   "description": "",
+   "section": "Header Tab"
+  },
+  {
+   "name": "Header/Tab",
+   "id": "12887:244443",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "SummaryBtn:bool",
+    "Count=1|2|3|4"
+   ],
+   "description": "",
+   "section": "Header Tab"
+  },
+  {
+   "name": "Header/ActionBtn (new)",
+   "id": "12887:245354",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Header Tab"
+  },
+  {
+   "name": "Header/Tit",
+   "id": "12887:245306",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Chat Btn:bool"
+   ],
+   "description": "",
+   "section": "Header Tab"
+  },
+  {
+   "name": ".Base/Stepper/Item/NumCircle",
+   "id": "12887:246009",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Num-text:text",
+    "Disabled=true|false"
+   ],
+   "description": "",
+   "section": "Stepper (new)"
+  },
+  {
+   "name": "Stepper(large)",
+   "id": "12887:246016",
+   "key": null,
+   "variants": 9,
+   "props": [
+    "Type=2.0|1.5",
+    "Step=1|4|3",
+    "State=영업|입찰|계약|수행",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Stepper (new)"
+  },
+  {
+   "name": "Stepper(small)",
+   "id": "12887:246091",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Type=수행|영업|입찰|계약"
+   ],
+   "description": "",
+   "section": "Stepper (new)"
+  },
+  {
+   "name": "Stepper/Item/Small",
+   "id": "12887:246129",
+   "key": null,
+   "variants": 10,
+   "props": [
+    "Position=first|middle|end",
+    "Step=1|2|3|4",
+    "Expand=false|true",
+    "Pending=true|false"
+   ],
+   "description": "",
+   "section": "Stepper (new)"
+  },
+  {
+   "name": "Stepper/Item/Large",
+   "id": "12887:246246",
+   "key": null,
+   "variants": 13,
+   "props": [
+    "Position=first|middle|end",
+    "Step=1|2|3|4",
+    "Expand=false|true",
+    "Pending=true|false",
+    "Disabled=true|false"
+   ],
+   "description": "",
+   "section": "Stepper (new)"
+  },
+  {
+   "name": "DragDrop/Table",
+   "id": "12943:92845",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Show Selected:bool",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Controls"
+  },
+  {
+   "name": "Tooltip",
+   "id": "1674:3314",
+   "key": null,
+   "variants": 12,
+   "props": [
+    "Text:text",
+    "Color=white|blue|black",
+    "Direction=top|bottom|left|right"
+   ],
+   "description": "",
+   "section": "Tooltip"
+  },
+  {
+   "name": "Tooltip/Item/Polygon/Left",
+   "id": "1642:2362",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "ㄴalign=bottom|top|middle"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tooltip/Item/Polygon/Bottom",
+   "id": "1660:2124",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "ㄴalign=left|center|right"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tooltip/Item/Polygon/Top",
+   "id": "1674:2749",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "ㄴalign=center|left|right"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Tooltip/Item/Polygon/Right",
+   "id": "1674:2750",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "ㄴalign=bottom|middle|top"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "TopNavigation",
+   "id": "2386:4556",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text:text"
+   ],
+   "description": "",
+   "section": "TopNavigation"
+  },
+  {
+   "name": "TopNavigation/Item/Graphcolor",
+   "id": "2386:4729",
+   "key": null,
+   "variants": 7,
+   "props": [
+    "Color=primary|blue|light blue|purple|yellow|orange|BR"
+   ],
+   "description": "",
+   "section": "TopNavigation"
+  },
+  {
+   "name": "Item/Depthbar",
+   "id": "5934:11379",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "1 Depth:bool",
+    "2 Depth:bool",
+    "3 Depth:bool"
+   ],
+   "description": "",
+   "section": "Depthbar"
+  },
+  {
+   "name": "Item/Depthbar/Text",
+   "id": "5934:11392",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Status=normal|selected"
+   ],
+   "description": "",
+   "section": "Depthbar"
+  },
+  {
+   "name": "Table/Cell",
+   "id": "767:6567",
+   "key": null,
+   "variants": 14,
+   "props": [
+    "Divider:bool",
+    "ㄴ Left:bool",
+    "ㄴ Right:bool",
+    "Header:bool",
+    "Icon:swap",
+    "Bottom divider:bool",
+    "Text:bool",
+    "Selected:bool",
+    "Disabled:bool",
+    "Type=dropdown|icon|button|check|text-dropdown|input|text-link|radio|bullet|single-line|data|multi-line|textfield|multi-input"
+   ],
+   "description": "",
+   "section": "Table"
+  },
+  {
+   "name": "Table/Item/Status",
+   "id": "767:6253",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Divider:bool",
+    "Text:text",
+    "Description:bool",
+    "Tag:bool",
+    "Selected:bool",
+    "ㄴ Right:bool",
+    "ㄴ Left:bool",
+    "ㄴ Top:bool",
+    "Tag Set:bool",
+    "Bottom divider:bool",
+    "Status=normal|danger|disabled",
+    "Header=true|false"
+   ],
+   "description": "",
+   "section": "Table"
+  },
+  {
+   "name": "Table/Item/text",
+   "id": "767:6274",
+   "key": null,
+   "variants": 10,
+   "props": [
+    "Show Suffix:bool",
+    "Text:text",
+    "Suffix-icon:swap",
+    "Show Prefix:bool",
+    "Prefix-icon:swap",
+    "Type=regular|medium|semibold",
+    "Focus=true|false",
+    "Header=true|false"
+   ],
+   "description": "",
+   "section": "Table"
+  },
+  {
+   "name": "CellFloating",
+   "id": "12718:180391",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Show divider:bool",
+    "ㄴleft:bool",
+    "ㄴright:bool",
+    "Selected:bool",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "Table"
+  },
+  {
+   "name": "List",
+   "id": "4930:11762",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Text/History",
+   "id": "5812:38959",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Name:text",
+    "Time:text",
+    "Text:text",
+    "Show Divider:bool",
+    "Show text:bool"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Text/SearchData",
+   "id": "6006:11199",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Title:text",
+    "Value:text"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Bullet",
+   "id": "7199:16695",
+   "key": null,
+   "variants": 5,
+   "props": [
+    "Size=small|medium|large",
+    "type=dot|asterisk"
+   ],
+   "description": "✅ 텍스트 앞뒤에 붙는 작은 표시 요소입니다.• dot large는 New 표시에만 사용합니다. 강조나 장식 용도로 쓰지 않습니다.• asterisk는 필수 항목 라벨에만 사용하고, 색은 Red로 고정합니다.• 텍스",
+   "section": "Text"
+  },
+  {
+   "name": "Text/Date",
+   "id": "12178:225526",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Year 1:text",
+    "Month 1:text",
+    "Day 1:text",
+    "Year 2:text",
+    "Month 2:text",
+    "Day 2:text",
+    "Date 2:bool",
+    "Size=small|medium"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Treemenu",
+   "id": "12882:225374",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "ArrowBtn:bool",
+    "Title:text",
+    "Level=1|2|3|4"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Bullet/Dia",
+   "id": "12887:243803",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Bullet/Summary",
+   "id": "12887:243806",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Text/Tit",
+   "id": "12887:243826",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Size=large|medium"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Text/Description",
+   "id": "13341:244149",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Sub-text 01:bool",
+    "ㄴ Sub-text 01:text",
+    "Divider:bool",
+    "Sub-text 02:bool",
+    "ㄴ Sub-text 02:text",
+    "Show bullet:bool",
+    "Type=regular|medium"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Text/SubTit",
+   "id": "13369:265927",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Size=medium|small"
+   ],
+   "description": "",
+   "section": "Text"
+  },
+  {
+   "name": "Gradient",
+   "id": "6267:26023",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Gradient"
+  },
+  {
+   "name": "Divider",
+   "id": "667:5276",
+   "key": null,
+   "variants": 7,
+   "props": [
+    "Type=linear|dash",
+    "Direction=vertical|horizontal",
+    "Color=gray|light-gray|dark-gray"
+   ],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "Drag",
+   "id": "2155:2746",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "Scroll",
+   "id": "676:8539",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "Scroll/Btn/Arrow",
+   "id": "8650:113405",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Reverse=true|false"
+   ],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "cursor tooltip",
+   "id": "898:487",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Show tooltip:bool",
+    "Text:text"
+   ],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "drag",
+   "id": "11697:79547",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Utilities"
+  },
+  {
+   "name": "EmptyState",
+   "id": "6446:22521",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Description:text",
+    "Title:text",
+    "Show Title:bool",
+    "Show Button:bool",
+    "Show Description:bool",
+    "Show Sub Button:bool",
+    "Show Main Button:bool",
+    "Type=full|fit"
+   ],
+   "description": "",
+   "section": "Data Display"
+  },
+  {
+   "name": "Pagination/Number",
+   "id": "1673:2214",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Pagination"
+  },
+  {
+   "name": "Pagination/Item/Number",
+   "id": "1673:2221",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Num:text",
+    "Active=true|false",
+    "Disabled=true|false"
+   ],
+   "description": "",
+   "section": "Pagination"
+  },
+  {
+   "name": "Pagination/Dot",
+   "id": "667:4879",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Index=1|2|3|4"
+   ],
+   "description": "",
+   "section": "Pagination"
+  },
+  {
+   "name": "Pagination/Item/Dot",
+   "id": "667:4468",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Pagination"
+  },
+  {
+   "name": "Card/Item/Description/Value",
+   "id": "6622:21254",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Title:text",
+    "Value:text"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Outline",
+   "id": "3411:68197",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Tit:text",
+    "Suffix-Icon:bool",
+    "Description:bool",
+    "Text:text"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Item/NumberValue",
+   "id": "3411:69511",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text1:text",
+    "Text2:text",
+    "Value:bool",
+    "Num-text:text",
+    "Num=false|true"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Item/Text",
+   "id": "6622:21647",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Value 1:bool",
+    "Value 2:bool",
+    "Align=horizontal|vertical"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Item/Number",
+   "id": "11477:359382",
+   "key": null,
+   "variants": 6,
+   "props": [
+    "Number:text",
+    "Status=red|black",
+    "Size=small|medium|xsmall"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "DataLoader",
+   "id": "9804:17592",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "State=success|error|loading|pending"
+   ],
+   "description": "",
+   "section": "Loading"
+  },
+  {
+   "name": "DataLoader/Icon/Filled/Status",
+   "id": "9804:17781",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Status=error|pending|complete|loading"
+   ],
+   "description": "",
+   "section": "Loading"
+  },
+  {
+   "name": "DataLoader/Item/ProgressCard",
+   "id": "9804:17816",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Type=inline|card"
+   ],
+   "description": "",
+   "section": "Loading"
+  },
+  {
+   "name": "Skeleton",
+   "id": "7050:16520",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Type=text|rectangle|circle"
+   ],
+   "description": "",
+   "section": "Loading"
+  },
+  {
+   "name": "Notification/Inline",
+   "id": "849:381",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Text:text",
+    "Status=danger|info|warning|complete"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Toast",
+   "id": "9804:17511",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Text:text",
+    "Suffix:bool",
+    "Status=error|success",
+    "Mode=light|dark"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Tag",
+   "id": "694:4472",
+   "key": null,
+   "variants": 28,
+   "props": [
+    "Text:text",
+    "Prefix-icon:bool",
+    "Suffix-icon:bool",
+    "Suffix:swap",
+    "Prefix:swap",
+    "Color=green-50|green-400|red-50|orange-50|orange-400|yellow-100|yellow-300|red-400|neutral-100|blue-200|red-200|purple-50|purple-400|neutral-80|neutral-150|neutral-350|neutral-600|primary-500|primary-50|primary-100|primary-400|green-200|neutral-250|blue-400|blue-50|primary-800|cyan-50|cyan-500",
+    "Style=outline|solid"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Badge",
+   "id": "744:495",
+   "key": null,
+   "variants": 10,
+   "props": [
+    "Prefix-Icon:bool",
+    "Suffix-Icon:bool",
+    "Text:text",
+    "Prefix:swap",
+    "Suffix:swap",
+    "Size=large|small",
+    "Style=solid",
+    "Color=blue|purple|orange|red|yellow"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Badge/AI",
+   "id": "2933:7556",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Size=large|small"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "State",
+   "id": "694:4498",
+   "key": null,
+   "variants": 6,
+   "props": [
+    "Type=red|yellow|green|gray|orange|indigo"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Chip",
+   "id": "1185:1160",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text:text",
+    "Icon:swap",
+    "Prefix-Icon:bool",
+    "Clear:bool",
+    "Checkbox:bool"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "State/Navi",
+   "id": "12217:91353",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Status=incomplete|complete"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Tag/Description",
+   "id": "12887:243687",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Tag/Percentage",
+   "id": "12887:243692",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Notification/Ai",
+   "id": "12887:243695",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Text:text",
+    "Type=pm|ai",
+    "Color=primary|purple|orange"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Label/Promis",
+   "id": "12887:250340",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Chip/Annotation",
+   "id": "12887:243783",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Icon:swap",
+    "Number:bool",
+    "Text:text"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Chip/Email",
+   "id": "12887:243809",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Name:text",
+    "Email:text",
+    "Type=manage|member"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "dot",
+   "id": "12887:243893",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Badge/Small",
+   "id": "12887:243874",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Number:text",
+    "Text:text",
+    "Status=active|disabled"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Tag/Status",
+   "id": "12887:244187",
+   "key": null,
+   "variants": 5,
+   "props": [
+    "Text:text",
+    "Type=success|error|info|data|ai"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Tag/Date",
+   "id": "12887:243894",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text:text",
+    "Date:text",
+    "ㄴIcon:swap",
+    "Show Icon:bool"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Badge/AiSummary",
+   "id": "12912:82144",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Text:text",
+    "Prefix-Icon:swap",
+    "Color=purple|orange|primary"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "CheckList",
+   "id": "13663:85353",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Tit:text",
+    "Body:text",
+    "Show State/Navi:bool",
+    "Variant=complete|danger|pending"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Notification/Stack",
+   "id": "13663:85412",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Status=warning|complete"
+   ],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Badge/AI/Text",
+   "id": "13444:84232",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Feedback"
+  },
+  {
+   "name": "Alert",
+   "id": "949:4071",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Show Close:bool",
+    "Show Btn:bool",
+    "Title:text",
+    "Text:text",
+    "Show Tit:bool"
+   ],
+   "description": "",
+   "section": "Modal/Alert"
+  },
+  {
+   "name": "Popup/Header",
+   "id": "8928:114080",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text:text",
+    "Sub-txt:bool"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Popup/Bottom",
+   "id": "8928:114091",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Popup/Layout",
+   "id": "8928:114508",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": ".Base/Popup/SummaryBar",
+   "id": "12488:224709",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text 1:bool",
+    "Text 2:bool",
+    "Text 3:bool",
+    "Text 4:bool",
+    "Text 5:bool",
+    "ㄴShow Devider 1:bool",
+    "ㄴShow Devider 2:bool",
+    "ㄴShow Devider 3:bool",
+    "ㄴShow Devider 4:bool"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": ".Base/Popup/SummaryItem",
+   "id": "12488:224725",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Title:text",
+    "Value:text"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "LNB/Todo/Process",
+   "id": "12887:234300",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "Todo/List/Item",
+   "id": "12887:233247",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Prefix-icon:swap",
+    "Badge:bool",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "Todo/List/Item/Text",
+   "id": "12887:233264",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Bullet:bool",
+    "Text:text",
+    "Type=body|tit|subtit"
+   ],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "LNB/Todo/Card",
+   "id": "12887:233277",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Hover=true|false",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "LNB/Todo/Card/Detail",
+   "id": "12887:234258",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "Todo/BottomInfo",
+   "id": "12887:234286",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Todo"
+  },
+  {
+   "name": "Lnb",
+   "id": "672:5540",
+   "key": null,
+   "variants": 6,
+   "props": [
+    "Expand=true|false",
+    "Breakpoint=1920|1300|1536"
+   ],
+   "description": "",
+   "section": "LNB/RM"
+  },
+  {
+   "name": "Lnb/SelectBox/Item",
+   "id": "5800:38818",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Text:text",
+    "Trigger:bool",
+    "Prefix-Icon-10:swap",
+    "Prefix-10:bool",
+    "Prefix-8:bool",
+    "Prefix-Icon-8:swap",
+    "Value:text",
+    "Show Value:bool",
+    "Active=false|true",
+    "Selected=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Lnb/Menu/Project",
+   "id": "3054:28143",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Selected=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Lnb/Menu/Button/Icon",
+   "id": "9262:66704",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Icon:swap",
+    "Active=hover|active|normal"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Lnb/SelectBox",
+   "id": "5800:38795",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Lnb/Menu/Management",
+   "id": "6648:152966",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Prefix-Icon:swap",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Lnb/SCM/list",
+   "id": "4984:90149",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "사업단계:bool",
+    "사업단계 Text:text",
+    "Title:bool",
+    "Title Text:text",
+    "icon:bool",
+    "list1:bool",
+    "Text1:text",
+    "list2:bool",
+    "Text2:text",
+    "list3:bool",
+    "Text3:text",
+    "list4:bool",
+    "Text4:text",
+    "Text5:text",
+    "list6:bool",
+    "list5:bool",
+    "Text6:text",
+    "list7:bool",
+    "Text7:text",
+    "list8:bool",
+    "Text8:text",
+    "담당:bool",
+    "담당자:text",
+    "list_set1:bool"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Input",
+   "id": "1407:1233",
+   "key": null,
+   "variants": 24,
+   "props": [
+    "Prefix-icon:bool",
+    "Prefix:swap",
+    "SelectBox:bool",
+    "Placeholder:text",
+    "TextValue:text",
+    "Suffix-icon:bool",
+    "Suffix:swap",
+    "Status=normal|active|filled|read-only|error|disabled",
+    "Size=large|medium|small|xsmall"
+   ],
+   "description": "",
+   "section": "Input"
+  },
+  {
+   "name": "Input/Multi",
+   "id": "1664:2399",
+   "key": null,
+   "variants": 11,
+   "props": [
+    "Status=normal|filled|active|read-only|disabled|detected",
+    "Size=large|small"
+   ],
+   "description": "",
+   "section": "Input"
+  },
+  {
+   "name": "Input/Search",
+   "id": "1568:9882",
+   "key": null,
+   "variants": 12,
+   "props": [
+    "TextValue:text",
+    "FilterText:text",
+    "FilterValue:text",
+    "Placeholder:text",
+    "Value:text",
+    "Show Filter:bool",
+    "Status=normal|active|filled",
+    "Filtering=false|true",
+    "FilterExpand=true|false"
+   ],
+   "description": "",
+   "section": "Input"
+  },
+  {
+   "name": "Input/Multi/Item",
+   "id": "1614:2268",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Value:text",
+    "Placeholder:text",
+    "Instance:swap",
+    "Show bullet:bool",
+    "Status=true|false",
+    "Size=small|large"
+   ],
+   "description": "",
+   "section": "Input"
+  },
+  {
+   "name": "Input/ValidationMessage",
+   "id": "12615:168553",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "↪️ error text:bool",
+    "↪️ helptext:bool",
+    "↪️ completetext:bool",
+    "CompleteText:text",
+    "ErrorText:text",
+    "HelpText:text",
+    "↪️ prefixIcon:bool",
+    "Size=small|medium"
+   ],
+   "description": "",
+   "section": "Input"
+  },
+  {
+   "name": "TextField",
+   "id": "6459:11238",
+   "key": null,
+   "variants": 12,
+   "props": [
+    "Scroll:bool",
+    "Resize:bool",
+    "Placeholder:text",
+    "TextValue:text",
+    "Number:bool",
+    "Status=normal|active|filled|read-only|error|disabled",
+    "Size=medium|small"
+   ],
+   "description": "",
+   "section": "TextField"
+  },
+  {
+   "name": "TextField/Icon/Mono/Line/Resize",
+   "id": "6459:11229",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "TextField/Item/Num",
+   "id": "6459:11231",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Status=normal|active|error"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox",
+   "id": "2753:9063",
+   "key": null,
+   "variants": 12,
+   "props": [
+    "Show Scroll:bool",
+    "Size=xsmall|small|medium",
+    "Filled=true|false",
+    "Expand=false|true"
+   ],
+   "description": "",
+   "section": "SelectBox"
+  },
+  {
+   "name": "SelectBox/Item/TriggerSmall",
+   "id": "2753:8126",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Placeholder:text",
+    "Value:text",
+    "Prefix-icon:bool",
+    "Prefix:swap",
+    "Filled=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox/Item/TriggerMedium",
+   "id": "2753:10553",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Placeholder:text",
+    "Value:text",
+    "Filled=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox/Item/MenuSmall",
+   "id": "2753:10294",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Value:text",
+    "SuffixIcon:bool",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox/Item/MenuXSmall",
+   "id": "6640:11984",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Value:text",
+    "SuffixIcon:bool",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox/Item/MenuMedium",
+   "id": "2753:10564",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Value:text",
+    "Instance:swap",
+    "SuffixIcon:bool",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "SelectBox/Item/TriggerXSmall",
+   "id": "6640:12008",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Placeholder:text",
+    "Value:text",
+    "Filled=false|true"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "LoginContainer",
+   "id": "12882:225296",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Show ValidationMessage:bool",
+    "Check=false|true"
+   ],
+   "description": "",
+   "section": "LoginContainer"
+  },
+  {
+   "name": "ChatContainer(new)",
+   "id": "7716:108722",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Sticky=false|true"
+   ],
+   "description": "",
+   "section": "ChatContainer"
+  },
+  {
+   "name": "Chat/GlassBox",
+   "id": "7705:93922",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Expand=false|true"
+   ],
+   "description": "",
+   "section": "Glassbox"
+  },
+  {
+   "name": "Chat/GlassBox/Item",
+   "id": "7705:104073",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Active=true|false",
+    "Error=true|false"
+   ],
+   "description": "",
+   "section": "Glassbox"
+  },
+  {
+   "name": "Chat/Ai/Text",
+   "id": "7705:94394",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Glassbox"
+  },
+  {
+   "name": "Chat/Inputfield",
+   "id": "8421:65432",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Expand=false|true",
+    "Hedging=true|false"
+   ],
+   "description": "",
+   "section": "Inputfield"
+  },
+  {
+   "name": "Chat/Inputfield/Item",
+   "id": "11069:224028",
+   "key": null,
+   "variants": 6,
+   "props": [
+    "Placeholder:text",
+    "TextValue:text",
+    "TextValue2:text",
+    "Show Scroll:bool",
+    "Hedging=false|true",
+    "Filled=true|false",
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Icon/Color/Filled/Chat",
+   "id": "6871:46270",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Status=normal|filled|active",
+    "Type=pause|send"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Answer",
+   "id": "7691:90553",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Type=card|table|file"
+   ],
+   "description": "",
+   "section": "Chat Content"
+  },
+  {
+   "name": "Chat/Answer/File",
+   "id": "7705:94861",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Type=loading|success"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Answer/Card",
+   "id": "7926:28137",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Bubble",
+   "id": "7617:118735",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Chat text:text"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Item/Badge",
+   "id": "8379:53228",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Prefix:swap",
+    "Prefix-icon:bool",
+    "Suffix-icon:bool",
+    "Suffix:swap"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/ActionBtn",
+   "id": "7657:163774",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Chat/Hedging/History",
+   "id": "12882:225566",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Answers=false|true"
+   ],
+   "description": "",
+   "section": "Hedging"
+  },
+  {
+   "name": "Chat/Hedging/List",
+   "id": "8421:31611",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Selected=false|true"
+   ],
+   "description": "",
+   "section": "Hedging"
+  },
+  {
+   "name": "Chat/Hedging/Button",
+   "id": "694:4502",
+   "key": null,
+   "variants": 6,
+   "props": [
+    "Text:text",
+    "Prefix-Icon :bool",
+    "Suffix-Icon :bool",
+    "Prefix:swap",
+    "Suffix:swap",
+    "Size=xsmall",
+    "Color=assistive|fuchsia",
+    "Disabled=true|false",
+    "Hover=true|false"
+   ],
+   "description": "",
+   "section": "Hedging"
+  },
+  {
+   "name": "Chat/Hedging/Icon/Chevron",
+   "id": "7655:17218",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "active=up|down"
+   ],
+   "description": "",
+   "section": "Hedging"
+  },
+  {
+   "name": "Banner",
+   "id": "12882:225527",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Type=experience|notice"
+   ],
+   "description": "",
+   "section": "Template"
+  },
+  {
+   "name": "ContainerArea",
+   "id": "12887:234320",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Template"
+  },
+  {
+   "name": "Floating/Download",
+   "id": "12882:225911",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": "Floating/Bar",
+   "id": "12882:225720",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Value:text",
+    "Prefix-Icon:swap",
+    "Show Title:bool",
+    "Prefix icon:bool",
+    "Title:text",
+    "Validation:text",
+    "Type=CheckBox|Btn"
+   ],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": "Floating/Reference",
+   "id": "12882:225977",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Type=data|empty-fit"
+   ],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": "FloatingGuide/ActionBtn",
+   "id": "12887:230644",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Active=true|false",
+    "Focused=true|false"
+   ],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": "FloatingGuide/Popup",
+   "id": "12887:230705",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Expand=true|false",
+    "Status=detail|full"
+   ],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": ".Base/FloatingGuide/Item/List",
+   "id": "12887:231754",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Active=false|true"
+   ],
+   "description": "",
+   "section": "FloatingGuide"
+  },
+  {
+   "name": "Floating/Item/List",
+   "id": "12882:227174",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Floating/Item/Header",
+   "id": "12882:225947",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Title:text"
+   ],
+   "description": "",
+   "section": "🔒Item"
+  },
+  {
+   "name": "Input/Info/Risk",
+   "id": "12882:228617",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Filter Area"
+  },
+  {
+   "name": "Input/Info/InputPlan",
+   "id": "12882:228733",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Filter Area"
+  },
+  {
+   "name": "Input/Item/Info",
+   "id": "12882:225317",
+   "key": null,
+   "variants": 4,
+   "props": [
+    "Placeholder:text",
+    "Button:bool",
+    "Text:text",
+    "Suffix:swap",
+    "Suffix-icon:bool",
+    "Status=normal|disabled|filled|read-only"
+   ],
+   "description": "",
+   "section": "Filter Area"
+  },
+  {
+   "name": "Info/Card/Neutral",
+   "id": "12882:227127",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Info/Card"
+  },
+  {
+   "name": "Info/Card",
+   "id": "13393:255706",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Color=orange|primary"
+   ],
+   "description": "",
+   "section": "Info/Card"
+  },
+  {
+   "name": "FileUpload",
+   "id": "12882:225355",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Active=false|true",
+    "Direction=vertical|horizontal|normal"
+   ],
+   "description": "",
+   "section": "FileUpload"
+  },
+  {
+   "name": "FileUpload/Item/List",
+   "id": "12882:225784",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Status=normal|disabled"
+   ],
+   "description": "",
+   "section": "FileUpload"
+  },
+  {
+   "name": "Card/Accordion",
+   "id": "12887:235908",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Tit:text",
+    "State=normal|hover|active"
+   ],
+   "description": "",
+   "section": "Accordion"
+  },
+  {
+   "name": "Accordion/Faq",
+   "id": "12887:238577",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Accordion"
+  },
+  {
+   "name": "Accordion/CheckBox",
+   "id": "12887:238938",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Active=true|false"
+   ],
+   "description": "",
+   "section": "Accordion"
+  },
+  {
+   "name": "Accordion/CostInfo",
+   "id": "12887:239865",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Show tag-set:bool",
+    "Expand icon:swap",
+    "Close icon:swap",
+    "Title icon:swap",
+    "Title:text",
+    "Expand=true|false"
+   ],
+   "description": "",
+   "section": "Accordion"
+  },
+  {
+   "name": "Card/Main",
+   "id": "12887:246994",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Container",
+   "id": "12887:242414",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "value:text",
+    "Title:text",
+    "ㄴ Subtitle 1:text",
+    "ㄴ Subtitle 2:text",
+    "ㄴ Subtitle 3:text",
+    "ㄴ Subtitle 4:text",
+    "ㄴ Sub-value 1:text",
+    "Sub-title 1:bool",
+    "Sub-title 2:bool",
+    "ㄴ Sub-value 2:text",
+    "ㄴ Sub-value 3:text",
+    "ㄴ Sub-value 4:text",
+    "Selected=false|true"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Container/List",
+   "id": "12887:242493",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Text:text",
+    "Selected=false|true"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Container/Skill",
+   "id": "12887:242504",
+   "key": null,
+   "variants": 3,
+   "props": [
+    "Status=normal|error|active"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card",
+   "id": "12887:242616",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Selected=true|false"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Main/Btn",
+   "id": "12887:242657",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Hover=true|false"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/AI/Result",
+   "id": "12887:248404",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/AI/Text",
+   "id": "12887:243717",
+   "key": null,
+   "variants": 2,
+   "props": [
+    "Color=purple|blue"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Card/Report",
+   "id": "12887:244055",
+   "key": null,
+   "variants": 1,
+   "props": [
+    "Text:text"
+   ],
+   "description": "",
+   "section": "Card"
+  },
+  {
+   "name": "Total",
+   "id": "12887:244366",
+   "key": null,
+   "variants": 1,
+   "props": [],
+   "description": "",
+   "section": "Card"
+  }
+ ],
+ "icons": [
+  [
+   "Icon/Mono/Line/None",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Search",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Filter",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Dot",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Clip",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Money",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Percent",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Total-FP",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Calendar",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Company",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Promis",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Rfp",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Chevron-down",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Menu",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Todolist",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Qna",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Newchat",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Rm",
+   null
+  ],
+  [
+   "Icon/Mono/Line/list",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Announcement",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Business",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Filter",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Copyfile",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Expenses",
+   null
+  ],
+  [
+   "Icon/Mono/Line/ExpensesHold",
+   null
+  ],
+  [
+   "Icon/Mono/Line/ExpensesCopy",
+   null
+  ],
+  [
+   "Icon/Mono/Line/ExpensesCheck",
+   null
+  ],
+  [
+   "Icon/Mono/Line/UserCheck",
+   null
+  ],
+  [
+   "Icon/Mono/Line/ExpensesDownload",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Addfile",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Guide",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Loading",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Price",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Home",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Fold",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Expand",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Management",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Loading 2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Email",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Edit",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Contract",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Photo",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Findfile",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Archive",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Book",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Enter",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Nuclear",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Indentation",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Lock",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Drag",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Grid",
+   null
+  ],
+  [
+   "Icon/Mono/Line/LayoutBox",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Matter",
+   null
+  ],
+  [
+   "Icon/Mono/Line/As",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Pin",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alarm",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Data",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Increase",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Graph2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Increase2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Compare",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Compare2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Compare3",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Calculator",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Result",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Graph",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Pie",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bag1",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bag2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bag3",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bag4",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Openfile",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Checkfolder",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Addfolder",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Deletefolder",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Adddate",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Interface1",
+   null
+  ],
+  [
+   "Icon/Mono/Line/CheckPage",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Wallet",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bank",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Moneypocket",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Money2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Money3",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Coin",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bills",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Receipt",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Cube",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Justice",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Interface2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/FileNew",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Layout",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Label",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Pie2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/List",
+   null
+  ],
+  [
+   "Icon/Mono/Line/List2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Lightbulb",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Storage",
+   null
+  ],
+  [
+   "Icon/Mono/Line/GraphResult",
+   null
+  ],
+  [
+   "Icon/Mono/Line/SecurityUser",
+   null
+  ],
+  [
+   "Icon/Mono/Line/UserOctagon",
+   null
+  ],
+  [
+   "Icon/Mono/Line/SecurityChange",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Eye",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Sound",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Global",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Hourglass",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Security",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Charging",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Manual",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Info",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Functions",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Profile",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Person",
+   null
+  ],
+  [
+   "Icon/Mono/Line/ProfileCard",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Clock",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Recentview",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Target",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Checking",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Menu2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bag5",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Wallet2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Chat",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Dot2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Delete",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Pencil",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Partner",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Next",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Search-Database",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Record",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Print",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Link",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Link 2",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Bookmark",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Layers",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Chip",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Building",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Cloud",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Manufacturing",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Sort",
+   null
+  ],
+  [
+   "Icon/Mono/Line/AiBox",
+   null
+  ],
+  [
+   "Icon/Mono/Line/AiPencil",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Chevron/Up",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Chevron/Updown",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/AiSparkle",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Ai",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Complete",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Clear",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Alert",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Risk",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Profile",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Info",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Shield",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Pin",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Search",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Target",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Board",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Home",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Home2",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Play",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Mic",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Checkbox",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Price",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Up",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/List",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Briefcase",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Merge",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Calendar",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Badge",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Notice",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/AiCircle",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/AiChat",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Graph",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/Pending",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/BG/Profile",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/BG/Drop",
+   null
+  ],
+  [
+   "Icon/Mono/Filled/BG/Add",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alert/Warning",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alert/Info",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alert/Note",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alert/Check",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Alert/Faq",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Download",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Upload",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Check",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Add",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Minus",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Close",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Reset",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Special/Chevron",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Outlink",
+   null
+  ],
+  [
+   "Icon/Mono/Line/Chevron",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Logo",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Ai",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Upload",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Alert",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Complete",
+   null
+  ],
+  [
+   "Icon/Color/Filled/ServerError",
+   null
+  ],
+  [
+   "Icon/Color/Filled/NotFound",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Design",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Dev",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Test",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Common",
+   null
+  ],
+  [
+   "Icon/Color/Tint/CardPoint",
+   null
+  ],
+  [
+   "Icon/Color/Tint/Data",
+   null
+  ],
+  [
+   "Icon/Color/Filled/EmptyState",
+   null
+  ],
+  [
+   "Icon/Color/Filled/Todo",
+   null
+  ],
+  [
+   "Icon/Badge",
+   null
+  ],
+  [
+   "Icon/Marker",
+   null
+  ],
+  [
+   "Icon/Item",
+   null
+  ]
+ ]
+}
