@@ -1,0 +1,20 @@
+# Component Contract · Icon
+
+> 기준: README §2 아이콘 · [docs/DESIGN_LIBRARY.md](../../../docs/DESIGN_LIBRARY.md) §3 아이콘 구현 규칙
+
+- 디자인에서 전달한 SVG 원본만 씁니다. 다른 아이콘 라이브러리로 대체하거나 path를 수정하지 않습니다.
+- 사이즈 8 / 10 / 12 / 16 / 24 · 선 두께 0.76 · Round cap · Mono는 `currentColor`.
+
+<!-- figma-sync:start -->
+## 아이콘 목록 (자동 생성)
+
+> Figma Design Library(v2.0) 🛠️ Component 페이지의 아이콘 208개 (2026-12-11 추출). 여기에 없는 아이콘은 만들지 말고 디자인에 요청합니다.
+
+| 묶음 | 개수 | 이름 |
+|---|---|---|
+| `Icon/Mono/Line` | 155 | `None` · `Search` · `Filter` · `Dot` · `Clip` · `Money` · `Percent` · `Total-FP` · `Calendar` · `Company` · `Promis` · `Rfp` · `Chevron-down` · `Menu` · `Todolist` · `Qna` · `Newchat` · `Rm` · `list` · `Announcement` · `Business` · `Filter` · `Copyfile` · `Expenses` · `ExpensesHold` · `ExpensesCopy` · `ExpensesCheck` · `UserCheck` · `ExpensesDownload` · `Addfile` · `Guide` · `Loading` · `Price` · `Home` · `Fold` · `Expand` · `Management` · `Loading 2` · `Email` · `Edit` · `Contract` · `Photo` · `Findfile` · `Archive` · `Book` · `Enter` · `Nuclear` · `Indentation` · `Lock` · `Drag` · `Grid` · `LayoutBox` · `Matter` · `As` · `Pin` · `Alarm` · `Data` · `Increase` · `Graph2` · `Increase2` · `Compare` · `Compare2` · `Compare3` · `Calculator` · `Result` · `Graph` · `Pie` · `Bag1` · `Bag2` · `Bag3` · `Bag4` · `Openfile` · `Checkfolder` · `Addfolder` · `Deletefolder` · `Adddate` · `Interface1` · `CheckPage` · `Wallet` · `Bank` · `Moneypocket` · `Money2` · `Money3` · `Coin` · `Bills` · `Receipt` · `Cube` · `Justice` · `Interface2` · `FileNew` · `Layout` · `Label` · `Pie2` · `List` · `List2` · `Lightbulb` · `Storage` · `GraphResult` · `SecurityUser` · `UserOctagon` · `SecurityChange` · `Eye` · `Sound` · `Global` · `Hourglass` · `Security` · `Charging` · `Manual` · `Info` · `Functions` · `Profile` · `Person` · `ProfileCard` · `Clock` · `Recentview` · `Target` · `Checking` · `Menu2` · `Bag5` · `Wallet2` · `Chat` · `Dot2` · `Delete` · `Pencil` · `Partner` · `Next` · `Search-Database` · `Record` · `Print` · `Link` · `Link 2` · `Bookmark` · `Layers` · `Chip` · `Building` · `Cloud` · `Manufacturing` · `Sort` · `AiBox` · `AiPencil` · `Warning` · `Info` · `Note` · `Check` · `Faq` · `Download` · `Upload` · `Check` · `Add` · `Minus` · `Close` · `Reset` · `Chevron` · `Outlink` · `Chevron` |
+| `Icon/Mono/Filled` | 35 | `Up` · `Updown` · `AiSparkle` · `Ai` · `Complete` · `Clear` · `Alert` · `Risk` · `Profile` · `Info` · `Shield` · `Pin` · `Search` · `Target` · `Board` · `Home` · `Home2` · `Play` · `Mic` · `Checkbox` · `Price` · `Up` · `List` · `Briefcase` · `Merge` · `Calendar` · `Badge` · `Notice` · `AiCircle` · `AiChat` · `Graph` · `Pending` · `Profile` · `Drop` · `Add` |
+| `Icon/Color/Filled` | 13 | `Logo` · `Ai` · `Upload` · `Alert` · `Complete` · `ServerError` · `NotFound` · `Design` · `Dev` · `Test` · `Common` · `EmptyState` · `Todo` |
+| `Icon/Color/Tint` | 2 | `CardPoint` · `Data` |
+| `Icon` | 3 | `Badge` · `Marker` · `Item` |
+<!-- figma-sync:end -->

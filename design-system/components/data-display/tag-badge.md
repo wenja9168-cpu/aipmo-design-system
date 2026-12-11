@@ -1,0 +1,44 @@
+# Component Contract · Tag · Badge · State · Chip
+
+> 기준: [docs/DESIGN_LIBRARY.md](../../../docs/DESIGN_LIBRARY.md) · Figma Design Library(v2.0) › 🛠️ Component
+> 값이 이 문서와 다르면 `DESIGN_LIBRARY.md`를 따릅니다. `[확인 필요]`는 아직 정해지지 않은 항목이며 임의로 채우지 않습니다.
+
+## 1. 언제 쓰는가
+
+`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+
+## 2. 규칙
+
+`[확인 필요]`
+
+## 3. HTML
+
+`[확인 필요: 퍼블리싱 클래스 규칙 확정]` — DESIGN.md 확인 필요 표 「HTML 클래스 규칙」
+
+<!-- figma-sync:start -->
+## Figma 컴포넌트 매핑 (자동 생성)
+
+> `scripts/sync_components.py`가 Figma Design Library(v2.0) 추출본(`design-system/figma/components.json`, 2026-12-11)으로 만든 구역입니다. 직접 고치지 말고 Figma를 고친 뒤 다시 추출합니다.
+> 🔒 = 단독으로 쓰지 않는 내부 부품(Item · .Base). 화면에는 상위 컴포넌트 인스턴스를 씁니다.
+
+| 컴포넌트 | 변형 | 속성 (Variant · 그 밖의 속성) | Figma |
+|---|---|---|---|
+| `Badge/Status` | 5 | `Color`: `red` · `blue` · `green` · `normal` · `purple`<br>`Icon`(아이콘 교체) | [12887:244219](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244219) |
+| `Tag` | 28 | `Color`: `green-50` · `green-400` · `red-50` · `orange-50` · `orange-400` · `yellow-100` · `yellow-300` · `red-400` · `neutral-100` · `blue-200` · `red-200` · `purple-50` · `purple-400` · `neutral-80` · `neutral-150` · `neutral-350` · `neutral-600` · `primary-500` · `primary-50` · `primary-100` · `primary-400` · `green-200` · `neutral-250` · `blue-400` · `blue-50` · `primary-800` · `cyan-50` · `cyan-500`<br>`Style`: `outline` · `solid`<br>`Text`(문구), `Prefix-icon`(표시), `Suffix-icon`(표시), `Suffix`(아이콘 교체), `Prefix`(아이콘 교체) | [694:4472](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=694-4472) |
+| `Badge` | 10 | `Size`: `large` · `small`<br>`Style`: `solid`<br>`Color`: `blue` · `purple` · `orange` · `red` · `yellow`<br>`Prefix-Icon`(표시), `Suffix-Icon`(표시), `Text`(문구), `Prefix`(아이콘 교체), `Suffix`(아이콘 교체) | [744:495](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=744-495) |
+| `Badge/AI` | 2 | `Size`: `large` · `small` | [2933:7556](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2933-7556) |
+| `State` | 6 | `Type`: `red` · `yellow` · `green` · `gray` · `orange` · `indigo` | [694:4498](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=694-4498) |
+| `Chip` | 1 | `Text`(문구), `Icon`(아이콘 교체), `Prefix-Icon`(표시), `Clear`(표시), `Checkbox`(표시) | [1185:1160](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1185-1160) |
+| `State/Navi` | 2 | `Status`: `incomplete` · `complete`<br>`Text`(문구) | [12217:91353](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12217-91353) |
+| `Tag/Description` | 1 | — | [12887:243687](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243687) |
+| `Tag/Percentage` | 1 | — | [12887:243692](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243692) |
+| `Label/Promis` | 1 | — | [12887:250340](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-250340) |
+| `Chip/Annotation` | 1 | `Icon`(아이콘 교체), `Number`(표시), `Text`(문구) | [12887:243783](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243783) |
+| `Chip/Email` | 2 | `Type`: `manage` · `member`<br>`Name`(문구), `Email`(문구) | [12887:243809](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243809) |
+| `dot` | 1 | — | [12887:243893](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243893) |
+| `Badge/Small` | 2 | `Status`: `active` · `disabled`<br>`Number`(문구), `Text`(문구) | [12887:243874](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243874) |
+| `Tag/Status` | 5 | `Type`: `success` · `error` · `info` · `data` · `ai`<br>`Text`(문구) | [12887:244187](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244187) |
+| `Tag/Date` | 1 | `Text`(문구), `Date`(문구), `ㄴIcon`(아이콘 교체), `Show Icon`(표시) | [12887:243894](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243894) |
+| `Badge/AiSummary` | 3 | `Color`: `purple` · `orange` · `primary`<br>`Text`(문구), `Prefix-Icon`(아이콘 교체) | [12912:82144](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12912-82144) |
+| `Badge/AI/Text` | 1 | — | [13444:84232](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13444-84232) |
+<!-- figma-sync:end -->

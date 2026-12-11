@@ -1,6 +1,6 @@
 # Figma 컴포넌트 동기화
 
-Figma Design Library(v2.0)의 모든 컴포넌트를 `design-system/components/*.md`에 매핑하고 갱신하는 절차입니다.
+Figma Design Library(v2.0)의 모든 컴포넌트를 `design-system/components/<가이드>/*.md`(가이드별 폴더: foundation · layout · chat · controls · navigation · data-display · feedback · template)에 매핑하고 갱신하는 절차입니다.
 
 ## 갱신 순서
 
@@ -21,3 +21,7 @@ Figma Design Library(v2.0)의 모든 컴포넌트를 `design-system/components/*
 - 가이드 관리 순서(Figma → `DESIGN_LIBRARY.md` → 변경 이력 → `tokens.css` → README · DESIGN · 계약 문서)는 그대로입니다. 이 동기화는 계약 문서의 **Figma 사실 구역**만 맞춥니다.
 - `[확인 필요]` 항목(사용 규칙 · HTML 클래스 규칙 등)은 자동으로 채우지 않습니다.
 - 아이콘은 목록만 동기화합니다. SVG는 Figma 원본에서만 가져옵니다.
+
+## 가이드별 묶음
+
+새 컴포넌트 묶음(문서)을 추가할 때는 `scripts/sync_components.py`의 `FAMILIES`에 문서를, `GROUP_OF`에 가이드 폴더를 함께 지정합니다. 묶음 기준은 `docs/DESIGN_LIBRARY.md` §4 Design System Guide이고, 가이드에 없는 것은 Figma 🛠️Component 페이지의 섹션(Logo · Icons · Template 등)을 따릅니다. 애매하면 임의로 정하지 않고 보고합니다.

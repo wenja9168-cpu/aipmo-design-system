@@ -102,17 +102,17 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 
 정확한 속성은 계약 문서를 따르고, 여기서는 **고르는 기준**만 적습니다.
 
-- **Button** ([button.md](design-system/components/button.md))
+- **Button** ([button.md](design-system/components/controls/button.md))
   - 한 영역에 Primary 1개. 확정은 Submit, 되돌릴 수 없는 행동은 Danger, 동등한 선택지는 Alternative, 보조는 Assistive/Text.
   - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
   - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
-- **DataTable** ([data-table.md](design-system/components/data-table.md))
+- **DataTable** ([data-table.md](design-system/components/data-display/data-table.md))
   - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
   - 행의 **속성**(대표 · 기본값 등)은 선택 컨트롤로 표현하지 않습니다. 테이블 밖 SelectBox로 고르고 행에는 Badge로 표시합니다. **[관찰]**
   - 체크박스는 여러 건을 대상으로 하는 작업(편집 · 삭제)에만 씁니다. 1건만 가능한 행동을 체크 선택에 연결하지 않습니다. **[관찰]**
   - 합계 행은 `bg-table-total` 배경과 기본 텍스트 색. 링크처럼 보이는 Primary 텍스트를 쓰지 않습니다. **[관찰]**
   - 한 셀의 Badge는 1개 원칙. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다. **[관찰]**
-- **Modal** ([modal.md](design-system/components/modal.md))
+- **Modal** ([modal.md](design-system/components/feedback/modal.md))
   - 2줄 이내 확인은 Alert, 그 이상은 Modal. 하단은 2버튼.
   - 되돌릴 수 없는 행동의 확정 버튼은 "확인"이 아니라 **행동 이름**(통합 · 삭제)으로 쓰고, 경고 문구를 본문 첫 줄에 둡니다. 실행 전 대상과 결과(건수 · 합계)를 요약해 보여줍니다. **[관찰]**
 - **SelectBox**: 필터 · 뷰 전환은 Inline, 폼 입력은 Block. 선택지 이름이 길거나 비슷하면 보조 정보(번호 · 기간)를 함께 보여줍니다. **[관찰]**
