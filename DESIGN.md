@@ -46,7 +46,7 @@ spacing: [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80]
 rounded:
   radius-4: 4px     # 태그, 체크박스, 인풋, 버튼 xsmall
   radius-6: 6px     # 버튼 small, 툴팁
-  radius-8: 8px     # 컨테이너, 인풋 Large
+  radius-8: 8px     # 컨테이너, 인풋 Large, 버튼 large · medium
   radius-12: 12px   # 컨테이너 (Large)
   radius-20: 20px   # Modal 팝업
   radius-24: 24px   # Result Container
@@ -106,6 +106,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 한 영역에 Primary 1개. 확정은 Submit, 되돌릴 수 없는 행동은 Danger, 동등한 선택지는 Alternative, 보조는 Assistive/Text.
   - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
   - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
+  - Radius는 Size로 정해집니다: large · medium `8R` · small `6R` · xsmall `4R`. 같은 영역의 버튼은 같은 Size로 맞춥니다.
 - **DataTable** ([data-table.md](design-system/components/data-display/data-table.md))
   - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
   - 행의 **속성**(대표 · 기본값 등)은 선택 컨트롤로 표현하지 않습니다. 테이블 밖 SelectBox로 고르고 행에는 Badge로 표시합니다. **[관찰]**
@@ -149,6 +150,5 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 | 텍스트 토큰 이름 체계 | `Fg/Label/Normal · Alternative · Assistive01~03` 유지 vs 순서가 드러나는 이름으로 변경 | Figma 변수 · tokens.css 전체 |
 | 금액 표기 단위 | 원 단위 유지 vs 백만원 단위 (화면 유형별) | DataTable · Card |
 | [관찰] 규칙의 SCM 적용 | AiPMO에서 합의한 [관찰] 규칙을 SCM에도 적용할지 | SCM |
-| Button large · medium Radius | Figma Button(564:2231)은 large · medium `Radius/8R` 바인딩, `DESIGN_LIBRARY.md` §4.3에는 표기 없음 (xsmall `4R` · small `6R`은 2026-12-11 확정) | button.md · large · medium 버튼 |
 | 14px 아이콘 | README §2 허용 사이즈는 8 / 10 / 12 / 16 / 24인데, 라이브러리 원본 일부(`Icon/Mono/Line/Alert/Check`, 카드 제목 아이콘 등)가 14px | icons.md · Notification · 카드 제목 |
 | 확정(조회) 상태 SelectBox | 화면 기준 SelectBox를 조회 상태에서 선택 가능하게 둘지 — [관찰]로 우선 적용 (단계・점검항목 설정) | SelectBox · 설정 화면 |
