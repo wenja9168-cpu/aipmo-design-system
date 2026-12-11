@@ -89,6 +89,10 @@
     {
       "date": "2026-12-11",
       "note": "사용자 지시: 월간보고 모달 섹션 순서 월간보고 항목 > 첨부 파일 > 상세 내용 (src/patch_1211m.py · Figma 1972:149678 은 상세 내용이 위)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "제출 목록 짝수 행(2번째 행부터 한 줄씩) 배경 Neutral/5 (src/patch_1211n.py · Figma 1975:174384 Table/Cell Neutral/5 켬, Blue/50 끔)"
     }
   ],
   "links": []

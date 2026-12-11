@@ -53,6 +53,12 @@ for m in metas:
     kb = os.path.getsize(dst) // 1024
     rows.append(f'| {m["name"]} | {name} | {kb:,} KB | {m.get("updated", "")} | {", ".join(m.get("test_params", [])) or "-"} | [{m["figma"]["node"]}]({m["figma"]["url"]}) |')
     print(f'✓ {name} ({kb:,} KB · 인라인 단일 파일)')
+# 일부 화면만 내보낸 경우: 같은 날 목록에 있던 다른 화면 행은 유지 (파일 이름 열 기준으로 교체)
+prev = os.path.join(repo_out if to_repo else out, '_컨펌목록.md')
+if args and os.path.exists(prev):
+    new_files = {r.split(' | ')[1] for r in rows}
+    old = [l for l in open(prev, encoding='utf-8').read().splitlines() if l.startswith('| [') and l.split(' | ')[1] not in new_files]
+    rows = sorted(old + rows, key=lambda r: r.split(' | ')[1])
 LIST = (
     f'# AiPMO 고객 컨펌 화면 ({today})\n\n모든 파일은 인라인 단일 파일입니다 (폰트 · 아이콘 · 이미지 · CSS · JS 포함, 인터넷 없이 브라우저로 바로 열림).\n\n'
     '| Figma 이름 | 파일 | 크기 | 갱신 | 상태 확인 (주소 뒤에 붙이기) | Figma |\n|---|---|---|---|---|---|\n' + '\n'.join(rows) + '\n')

@@ -285,3 +285,6 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 
 /* patch_1211k — 안내 문장 줄높이 20 (Figma Text 20 · Bullet y9) */
 #mrBox .Container__titrow > .List .List__li{min-height:var(--size-20)}
+
+/* patch_1211n — 제출 목록 짝수 행 배경 Neutral/5 (Figma Table/Cell fill · 2번째 행부터) */
+#mrBody tbody tr:nth-child(even) > .Table-Cell{background:var(--neutral-5)}
