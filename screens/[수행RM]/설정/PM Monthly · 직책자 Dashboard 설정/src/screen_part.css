@@ -239,3 +239,8 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 #mrBody tbody .Table-Cell{height:var(--size-36);padding-bottom:calc(var(--spacing-8) - var(--stroke-width))}
 /* patch_1211d — 월간보고 모달 상단 표 첫 행 top-divider (Figma 1972:149776) */
 .Popup--modal-medium .DataTable--kv tr:first-child > .Table-Cell{border-top:var(--stroke-width) solid var(--neutral-100);padding-top:calc(var(--spacing-8) - var(--stroke-width))}
+
+/* patch_1211e — Filter 간격 (Figma 1975:174365 · Filter g14 · Year g8 · 연도 글자 Hug) */
+.Filter{gap:var(--spacing-14)}
+.Filter .Year{gap:var(--spacing-8)}
+.Filter .Year b{min-width:0}
