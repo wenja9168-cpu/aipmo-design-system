@@ -334,6 +334,7 @@
   --scale-chat-padding-answer: var(--spacing-56);
   --scale-chat-padding-question: var(--spacing-80);
   --scale-chat-large: 718px;
+  --scale-radius-container: var(--radius-24);
   --scale-lnb-fold: 60px;
   --scale-gutter-gutter-large: var(--spacing-16);
   --scale-gutter-gutter-medium: var(--spacing-12);
@@ -351,6 +352,7 @@
     --scale-chat-padding-answer: var(--spacing-16);
     --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 640px;
+    --scale-radius-container: var(--radius-16);
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
     --scale-gutter-gutter-medium: var(--spacing-8);
@@ -369,6 +371,7 @@
     --scale-chat-padding-answer: var(--spacing-16);
     --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 540px;
+    --scale-radius-container: var(--radius-16);
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
     --scale-gutter-gutter-medium: var(--spacing-8);
@@ -410,7 +413,7 @@ button svg,.Logo-AXgentixWire-PMO svg{flex:none;display:block}
 .Header-Item-Tab.is-on{background:var(--bg-control-normal);color:var(--fg-label-strong);font-weight:600;box-shadow:var(--sha01)}
 
 /* Result Container (§4.1) */
-.ResultContainer{flex:1;min-height:0;overflow:auto;margin-top:var(--spacing-10);background:var(--bg-control-normal);border:var(--stroke-width) solid var(--stroke-brand-primary);border-radius:var(--radius-24);box-shadow:var(--sha05);padding:var(--spacing-16) var(--scale-result-margin) var(--scale-result-margin);display:flex;flex-direction:column;gap:var(--spacing-16)}
+.ResultContainer{flex:1;min-height:0;overflow:auto;margin-top:var(--spacing-10);background:var(--bg-control-normal);border:var(--stroke-width) solid var(--stroke-brand-primary);border-radius:var(--scale-radius-container);box-shadow:var(--sha05);padding:var(--spacing-16) var(--scale-result-margin) var(--scale-result-margin);display:flex;flex-direction:column;gap:var(--spacing-16)}
 .PageHeader{display:flex;align-items:center;gap:var(--spacing-4)}
 .Tab--underline-M{display:flex;gap:var(--spacing-16);border-bottom:var(--stroke-width) solid var(--stroke-neutral-normal)}
 .Tab-Item-Underline{height:var(--size-40);padding:0 var(--spacing-2);font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--fg-label-assistive01);border-bottom:var(--size-2) solid transparent;margin-bottom:calc(var(--stroke-width) * -1)}
@@ -764,6 +767,15 @@ body.is-empty #rowsEmpty{display:table-row-group}
   .ctbl{display:grid;grid-template-columns:max-content minmax(0,1fr) 60px}
   .ctbl .r{grid-column:1 / -1;grid-template-columns:subgrid}
 }
+
+/* ===== 레이아웃 템플릿 68e59b4 · 1b70bd6 반영 (2026-12-12) ===== */
+/* 반경 Scale/radius/container 24 · 16 · 16: 1536 · 1300은 같은 24R이 상대적으로 더 둥글게 보여 16R로 보정 — Result Container(위) · Chat Container */
+.chat{border-radius:var(--scale-radius-container)}
+/* Result Container 스크롤바 = Chat 스크롤바와 같은 스타일: Thumb Neutral/150 · 4 · Full R, 오른쪽 끝에서 8 · 트랙 라인 · Fill 없음 */
+.ResultContainer::-webkit-scrollbar{width:calc(var(--size-4) + var(--size-8))}
+.ResultContainer::-webkit-scrollbar-track,.ResultContainer::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}
+.ResultContainer::-webkit-scrollbar-thumb{background:var(--neutral-150);background-clip:padding-box;border:0 solid transparent;border-right-width:var(--size-8);border-radius:var(--radius-full, var(--size-64))}
+.ResultContainer::-webkit-scrollbar-button{display:none}
 </style>
 </head>
 <body>

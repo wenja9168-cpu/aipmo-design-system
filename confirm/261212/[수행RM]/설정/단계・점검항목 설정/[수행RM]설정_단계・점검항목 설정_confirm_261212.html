@@ -333,6 +333,7 @@
   --scale-chat-padding-answer: var(--spacing-56);
   --scale-chat-padding-question: var(--spacing-80);
   --scale-chat-large: 718px;
+  --scale-radius-container: var(--radius-24);
   --scale-lnb-fold: 60px;
   --scale-gutter-gutter-large: var(--spacing-16);
   --scale-gutter-gutter-medium: var(--spacing-12);
@@ -350,6 +351,7 @@
     --scale-chat-padding-answer: var(--spacing-16);
     --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 640px;
+    --scale-radius-container: var(--radius-16);
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
     --scale-gutter-gutter-medium: var(--spacing-8);
@@ -368,6 +370,7 @@
     --scale-chat-padding-answer: var(--spacing-16);
     --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 540px;
+    --scale-radius-container: var(--radius-16);
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
     --scale-gutter-gutter-medium: var(--spacing-8);
@@ -573,10 +576,11 @@ img{display:block}
 
 /* ===== Header/Tab (Figma Layout 2:82418 · Header/Tab Count=1 / Header/Item/Tab Status true·false) ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* Container (Header/Tab + Result Container) — Figma: radius 24 · Shadow sha05 (그림자는 이 바깥 박스에만) */
-.result-con{flex:1;min-height:0;margin-top:var(--spacing-10);display:flex;flex-direction:column;border-radius:var(--radius-24);box-shadow:var(--sha05)}
+/* Container (Header/Tab + Result Container) — Shadow sha05 (그림자는 이 바깥 박스에만)
+   반경 Scale/radius/container 24 · 16 · 16 (2026-12-12): 해상도가 줄면 컨테이너가 작아져 같은 24R이 상대적으로 더 둥글게 보이므로, 1920과 같은 모양으로 보이게 1536 · 1300은 16R로 줄임 */
+.result-con{flex:1;min-height:0;margin-top:var(--spacing-10);display:flex;flex-direction:column;border-radius:var(--scale-radius-container);box-shadow:var(--sha05)}
 .Header-Tab{position:relative;flex:none;height:var(--size-36);display:flex;align-items:stretch;z-index:1;overflow:hidden;
-  border-radius:var(--radius-24) var(--radius-24) 0 0;
+  border-radius:var(--scale-radius-container) var(--scale-radius-container) 0 0;
   background:linear-gradient(rgba(178,122,255,.01),rgba(178,122,255,.01)),rgba(240,243,255,.2)}   /* Figma: 자체 Shadow 숨김 · 클립 */
 /* 2.5px 그라데이션 테두리 (흰색 → 40%) · 하단 없음 — Figma: 바깥 stroke가 Divider·탭 위에 그려짐 (z-index 최상단) */
 .Header-Tab::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2.5px 2.5px 0;pointer-events:none;
@@ -617,7 +621,7 @@ img{display:block}
 /* ===== Result Container (Figma 2:82425 · padding 16/24/24/24 · gap 16 · 하단 24R · Shadow sha03) ===== */
 .ResultContainer{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--spacing-16);
   padding:calc(var(--spacing-16) - 2.5px) calc(var(--spacing-24) - 2.5px) calc(var(--spacing-24) - 2.5px);
-  border:2.5px solid transparent;border-radius:0 0 var(--radius-24) var(--radius-24);
+  border:2.5px solid transparent;border-radius:0 0 var(--scale-radius-container) var(--scale-radius-container);
   background:linear-gradient(var(--common-100),var(--common-100)) padding-box,linear-gradient(180deg,var(--common-100),var(--transparent-white-40)) border-box}   /* Figma: 2.5 그라데이션 stroke · 자체 Shadow 숨김 */
 
 /* ===== Layout (Figma 2:82418 · 2:85012 · 2:83684) — 배경 #F7F9FF + Neutral 4% · padding 8 · gap 8 ===== */
@@ -626,15 +630,17 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 /* Sticky: 화면 높이 고정 · Result Container 내부 스크롤 · Chat 고정 (기본 동작) */
 /* Full: Result Container가 내용 높이만큼 늘어나고 페이지 전체가 스크롤 · LNB/Drag/Chat은 화면 높이(1080 기준) */
 .app[data-layout="full"]{height:auto;min-height:100vh;align-items:flex-start}
-.app[data-layout="full"] .lnb{position:sticky;top:var(--spacing-8);height:calc(100vh - var(--spacing-16))}
+/* Full (2026-12-12): Result Container만 내용 높이만큼 늘어나 페이지가 스크롤됨
+   LNB · Drag · Chat은 화면에 고정 (화면 높이 · sticky). LNB 하단은 화면 끝에 맞춤, Chat 대화는 Chat 안에서 직접 스크롤 */
+.app[data-layout="full"] .lnb,.app[data-layout="full"] .dragbar,.app[data-layout="full"] .chat{position:sticky;top:var(--spacing-8);height:calc(100vh - var(--spacing-16))}
 .app[data-layout="full"] .result{min-height:calc(100vh - var(--spacing-16))}
 .app[data-layout="full"] .result-con{flex:1 0 auto;overflow:hidden}
 .app[data-layout="full"] .ResultContainer{flex:1 0 auto;overflow:visible}
-.app[data-layout="full"] .dragbar,.app[data-layout="full"] .chat{height:calc(100vh - var(--spacing-16))}   /* ChatContainer Sticky=false: 페이지와 함께 스크롤 */
 .app[data-layout="sticky"] .result-con{overflow:hidden}
 /* Header/Tab 미노출 케이스 — Stepper 단계 = 수행 (README · 2026-12-11) · Chat 버튼·Drag·Chat은 유지 */
 .app[data-htab="off"] .Header-Tab{display:none}
-.app[data-htab="off"] .ResultContainer{border-radius:var(--radius-24)}
+.app[data-htab="off"] .ResultContainer{border-radius:var(--scale-radius-container)}
+.chat{border-radius:var(--scale-radius-container)}   /* Chat Container도 같은 반경 (Scale/radius/container) */
 /* Chat Collapse — 닫힌 bar area (Figma 1971:148218 Drag Container · Drag 6×120 · Common/100 · Stroke 1 · 24R · sha06) */
 .app.chat-off .dragbar{display:flex;cursor:pointer}
 .app.chat-off .result{margin-right:0}
@@ -655,6 +661,12 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .chat-body::-webkit-scrollbar-track,.chat-body::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}
 .chat-body::-webkit-scrollbar-thumb{background:var(--neutral-150);background-clip:padding-box;border:0 solid transparent;border-right-width:var(--size-8);border-radius:var(--radius-full, var(--size-64))}
 .chat-body::-webkit-scrollbar-button{display:none}
+/* Result Container 스크롤바 = Chat 스크롤바와 같은 스타일 (2026-12-12): Thumb Neutral/150 · 4 · Full R, 오른쪽 끝에서 8.
+   트랙(드래그 영역)의 라인 · Fill 컬러는 쓰지 않음 (투명) */
+.ResultContainer::-webkit-scrollbar{width:calc(var(--size-4) + var(--size-8))}
+.ResultContainer::-webkit-scrollbar-track,.ResultContainer::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}
+.ResultContainer::-webkit-scrollbar-thumb{background:var(--neutral-150);background-clip:padding-box;border:0 solid transparent;border-right-width:var(--size-8);border-radius:var(--radius-full, var(--size-64))}
+.ResultContainer::-webkit-scrollbar-button{display:none}
 
 /* ===== Chat 답변 표 (Figma 1912:587662 · Table/Cell text-only) — 헤더 행 24 · 바디 행 28 · 셀 좌우 8 ===== */
 .ctbl .r:not(.h) > div,.ctbl .r:not(.h) > div:nth-child(2){min-height:var(--size-28);padding-top:0;padding-bottom:0}
@@ -1906,7 +1918,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 </script>
 <script>
 /* ---------- 레이아웃 케이스 ----------
-   ?layout=full|sticky  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
+   ?layout=sticky(기본)|full  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
    window.AiPMOLayout.setLayout('full') / setStepper('bid') / setChat(true) / setHeaderTab('on'|'off')
    수행(exec) 단계는 Header/Tab 자동 미노출 · ?htab=on|off 로 강제
    수행RM 화면(처음 연 단계 = 수행)은 Stepper 전체(영업·입찰·계약·수행) disabled — 눌리지 않음 */
@@ -1946,7 +1958,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     if (off) { rc.removeAttribute('role'); rc.removeAttribute('aria-labelledby'); if (!rc.hasAttribute('aria-label')) rc.setAttribute('aria-label', rc.dataset.label || '화면'); }
     else { const t = document.querySelector('.Header-Item-Tab.is-on'); rc.setAttribute('role', 'tabpanel'); if (t) rc.setAttribute('aria-labelledby', t.id); }
     window.dispatchEvent(new Event('resize')); };
-  const setLayout = m => { app.dataset.layout = (m === 'sticky') ? 'sticky' : 'full'; window.dispatchEvent(new Event('resize')); };
+  const setLayout = m => { app.dataset.layout = (m === 'full') ? 'full' : 'sticky'; window.dispatchEvent(new Event('resize')); };
   /* 수행RM 화면(처음 연 단계가 수행)이면 Stepper 고정 · 사전RM 케이스(?stepper=sales|bid|contract)는 단계 전환 가능 */
   const LOCK = (new URLSearchParams(location.search).get('stepper') || 'exec') === 'exec';
   const setStepper = c => { const a = CASES.indexOf(c); if (a < 0) return; st.dataset.stepper = c;
@@ -1963,7 +1975,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   st.addEventListener('click', e => { const b = e.target.closest('.Stepper-item'); if (b && !b.disabled && b.dataset.state !== 'active') setStepper(b.dataset.step); });
   window.AiPMOLayout = {setLayout, setStepper, setChat, setHeaderTab};
   const q = new URLSearchParams(location.search);
-  setLayout(q.get('layout') || 'full');
+  setLayout(q.get('layout') || 'sticky');   /* 기본 Sticky (2026-12-12): 헤더 고정 · Result Container 안만 스크롤 */
   setStepper(q.get('stepper') || 'exec');
   if (q.get('chat') === 'open') setChat(true);
   const t = document.getElementById('htab' + q.get('tab')); if (t) t.click();
