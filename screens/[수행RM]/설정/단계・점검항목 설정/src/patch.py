@@ -1,7 +1,7 @@
 """2026-12-11 수정 요청 반영 — wash.py 다음에 실행 (screen_part.* 를 고친다)
 
 1. 단계 기준일 DatePicker 입력: 글자 세로 가운데 (1배율 화면에서 글자가 아이콘보다 1.5px 위로 뜸)
-2. 단계/기간 설정 > 확정 탭: 프로젝트 유형 SelectBox 표시 (Figma 89:499894 — 확정에서도 SelectBox small)
+2. 단계/기간 설정 > 확정 탭: 프로젝트 유형 SelectBox 표시 · 작동 (Figma 89:499894 — 확정에서도 SelectBox small)
 3. 설정 탭 4단계 (Figma 1989:568461 — 대표 사업기회 선정 및 통합 추가)
 4. 주요 일정 관리 반영 완료 Notification: 아이콘을 라이브러리 Icon/Mono/Line/Alert/Check 원본으로 (Figma 841:501440 · Notification/Stack Status=complete)
 5. Monthly 원본 메일 팝업: 하단 우측 [닫기] 제거 → 우측 상단 X 로만 닫음 (README §5 확정 액션 없으면 X)
@@ -25,6 +25,10 @@ css = sub(css, '.ptype.ro .mini-select{display:none}', '')
 css = sub(css, '.ptype.ro .ro-tx{display:inline-block}', '')
 css += ("/* [수정 12/11] 확정 탭도 Figma 89:499894 처럼 SelectBox(small) 표시 · 선택은 잠금 */\n"
         ".ptype.ro button.mini-select:disabled .ico10{opacity:1}\n")
+
+# 2-1) [수정 12/11 추가 요청] 확정 탭에서도 프로젝트 유형 SelectBox 작동 (유형 전환 시 확정 · 조회 모드 유지)
+js = sub(js, "pb.disabled = fx; if (fx && $('#ptype').ptypeClose) $('#ptype').ptypeClose();", "pb.disabled = false;   // 확정 탭에서도 유형 선택 가능")
+js = sub(js, "// 확정: 프로젝트 유형 변경 불가 → 텍스트 표시", "// 확정: 프로젝트 유형 SelectBox 유지 · 선택 가능")
 
 # 3) 설정 탭 4단계
 html = sub(html, '<span>PM Monthly / 직책자 Dashboard 설정</span></div>',

@@ -2191,8 +2191,8 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
       el.querySelectorAll('.btnset .btn:not(#histBtn):not(.vedit)').forEach(b => b.disabled = on);
     });
     [['#tabEditing','edit'],['#tabFixed','fixed']].forEach(([id,k]) => { const t = $(id); t.classList.toggle('on', st.viewTab===k); t.setAttribute('aria-selected', st.viewTab===k); });
-    const fx = st.viewTab === 'fixed', pb = $('#ptypeBtn');   // 확정: 프로젝트 유형 변경 불가 → 텍스트 표시
-    pb.disabled = fx; if (fx && $('#ptype').ptypeClose) $('#ptype').ptypeClose();
+    const fx = st.viewTab === 'fixed', pb = $('#ptypeBtn');   // 확정: 프로젝트 유형 SelectBox 유지 · 선택 가능
+    pb.disabled = false;   // 확정 탭에서도 유형 선택 가능
     $('#ptype').classList.toggle('ro', fx); $('#ptypeRo').textContent = $('#ptypeTx').textContent.trim();
     if (typeof monPaint === 'function') monPaint();
     if (v) { lockIn($('#tbl')); lockIn($('#tbl2')); }
