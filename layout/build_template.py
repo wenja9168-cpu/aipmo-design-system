@@ -172,7 +172,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .Stepper-item{position:absolute;top:0;height:var(--size-36);display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;
   font-family:inherit;white-space:nowrap;border-radius:var(--radius-full);-webkit-tap-highlight-color:transparent}
 .Stepper-item[data-state="active"]{cursor:default}
-/* 수행(exec) 단계 화면: 나머지 단계는 눌리지 않음 (disabled · 모양·색은 그대로) — 2026-12-11 */
+/* 수행RM 화면: Stepper 전체 disabled (모양·색은 그대로) — 2026-12-11 */
 .Stepper-item:disabled{cursor:default}
 .Stepper-item:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 .Stepper-item__tit{display:inline-flex;align-items:center}
@@ -205,7 +205,7 @@ CASE_JS = r'''<script>
    ?layout=full|sticky  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
    window.AiPMOLayout.setLayout('full') / setStepper('bid') / setChat(true) / setHeaderTab('on'|'off')
    수행(exec) 단계는 Header/Tab 자동 미노출 · ?htab=on|off 로 강제
-   수행(exec) 단계는 나머지 단계(영업·입찰·계약) disabled — 눌러도 단계가 바뀌지 않음 */
+   수행RM 화면(처음 연 단계 = 수행)은 Stepper 전체(영업·입찰·계약·수행) disabled — 눌리지 않음 */
 (() => {
   const app = document.querySelector('.app'), st = document.querySelector('.Stepper-large');
   const CASES = ['sales','bid','contract','exec'];
@@ -251,7 +251,8 @@ CASE_JS = r'''<script>
     const layer = shapes[a].parentNode; for (let i = N - 1; i >= 0; i--) if (i !== a) layer.appendChild(shapes[i]); layer.appendChild(shapes[a]);
     items.forEach((b, i) => { const s = i < a ? 'done' : i === a ? 'active' : 'pending'; b.dataset.state = s; shapes[i].dataset.state = s;
       if (i === a) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      b.disabled = LOCK && i !== a; });   /* 수행RM 화면: 다른 단계로 이동 불가 */
+      b.disabled = LOCK; });   /* 수행RM 화면: Stepper 전체 눌리지 않음 (수행 포함) */
+    if (LOCK) st.setAttribute('aria-disabled', 'true');
     st.setAttribute('aria-label', '사업 단계: ' + items[a].textContent.replace(/\s+/g, ' ').trim());
     animateTo(layout(a)); };
   const setChat = open => { const off = app.classList.contains('chat-off'); if (open === off) document.getElementById(open ? 'chatOpen' : 'chatClose').click(); };

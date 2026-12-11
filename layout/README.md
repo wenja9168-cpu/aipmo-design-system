@@ -63,7 +63,7 @@
 - 기준 Figma: 수행RM > 설정_PM Monthly / 직책자 Dashboard 설정 `18:491015` (Header/Tab · Divider hidden, Header/Tit 아래 Result Container 바로 배치).
 - **템플릿이 자동 처리한다** (`build_template.py` · 2026-12-11 반영): Stepper가 `exec`(수행)이면 `.app[data-htab="off"]` → Header/Tab 숨김 · Result Container 24R · `role="tabpanel"`/`aria-labelledby` 제거 후 `aria-label` 부여(`data-label` 또는 기본 '화면'). 화면 작업에서 따로 CSS를 넣지 않는다.
   - 화면 이름을 읽히게 하려면 Result Container에 `aria-label="[화면명]"`(또는 `data-label`)을 단다.
-  - 강제 전환: `?htab=on|off`, 화면에서는 `AiPMOLayout.setHeaderTab('on'|'off')`. 수행 단계에서는 Stepper의 나머지 단계(영업 · 입찰 · 계약)가 `disabled`라 눌러도 단계가 바뀌지 않는다 (2026-12-11 · 모양 · 색은 그대로). 사전RM 케이스는 `?stepper=sales|bid|contract`로 열고, 이때는 단계를 눌러 전환할 수 있다.
+  - 강제 전환: `?htab=on|off`, 화면에서는 `AiPMOLayout.setHeaderTab('on'|'off')`. **수행RM 화면(처음 연 단계 = 수행)은 Stepper가 눌리지 않는다**: 영업 · 입찰 · 계약 · 수행 모든 단계 버튼이 `disabled` (2026-12-11 · 모양 · 색은 그대로, 커서 기본). 사전RM 케이스는 `?stepper=sales|bid|contract`로 열고, 이때는 단계를 눌러 전환할 수 있다.
   - 영업·입찰·계약 단계 화면은 기존대로 Header/Tab을 표시한다.
 - 적용 예: `work_251211_slide12/설정_PMMonthly_washed.html`
 - Container(Header/Tab + Result Container) Shadow는 바깥 Container 하나에만 `--sha05` (Figma: Header/Tab·Result Container 자체 Shadow는 숨김). Header/Tab 배경 rgba(240,243,255,.2)+rgba(178,122,255,.01), 탭 폭 홈 56 · 나머지 92.
