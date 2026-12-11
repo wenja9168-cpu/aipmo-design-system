@@ -56,6 +56,9 @@ def build(folder):
 
 if __name__ == '__main__':
     folder = sys.argv[1].rstrip('/')
+    _m = json.load(open(os.path.join(folder, 'screen.json'), encoding='utf-8'))
+    if _m.get('build', {}).get('mode') == 'standalone':
+        sys.exit('standalone 화면입니다 (src 소스 없이 완성 HTML로 저장). 다시 빌드하지 않습니다. index.html 을 직접 고치고 check_inline.py 로 검사하세요.')
     meta, out = build(folder)
     if '--write' in sys.argv:
         if meta.get('frozen') and '--confirmed' not in sys.argv:
