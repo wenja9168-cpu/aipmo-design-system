@@ -52,6 +52,10 @@
     {
       "date": "2026-12-11",
       "note": "사용자 요청: 수행RM 화면은 Stepper가 눌리지 않게 — layout_commit a8a04b3 → 13c5c80 (Stepper 전체 disabled 변경만 포함)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Figma 맞춤 (src/patch_1211d.py) — Result Container 여백 16/24/24 + stroke(Figma 18:491015 stroke 포함 레이아웃) → 제출 목록 표 1735 (160·160·160·1025·230), 행 높이 36(divider 포함 · 표 388), 월간보고 모달 상단 표 첫 행 top-divider (Figma 1972:149776)"
     }
   ],
   "links": []
