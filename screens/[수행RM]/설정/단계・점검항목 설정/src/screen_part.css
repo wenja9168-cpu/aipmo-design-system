@@ -1,0 +1,709 @@
+
+
+
+  /* Result Container */
+
+  .body{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+  .scroll{flex:1;min-height:0}
+  
+  
+  
+  
+  
+  
+  .ptitle{display:flex;align-items:center;gap:var(--size-4);height:26px}
+  .ptitle .bk{width:var(--size-20);height:var(--size-20);flex:none;position:relative;overflow:hidden;border:0;background:none;padding:0;cursor:pointer}   /* Figma 89:500221 icon_line_24 · icon_arrow var(--size-12) 좌측 정렬 */
+  .ptitle .bk img{position:absolute;left:0;top:calc(50% + .5px);transform:translateY(-50%);width:var(--size-12);height:var(--size-12);display:block}
+  .ptitle .bk:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px;border-radius:var(--radius-4)}
+  .ptitle h3{margin:0;font-size:var(--font-size-t2);font-weight:700;color:var(--neutral-800)}
+  .ptabs{display:flex;border-bottom:var(--stroke-width) solid var(--neutral-200);margin-top:var(--size-8)}
+  .ptabs span{padding:var(--size-8) var(--size-8) var(--size-12);font-size:var(--font-size-b3);font-weight:600;line-height:1.3;color:var(--neutral-400);white-space:nowrap}
+  .ptabs span.on{color:var(--primary-500);border-bottom:var(--size-2) solid var(--primary-500);margin-bottom:-1px}
+
+  .card{border:var(--stroke-width) solid var(--primary-100);border-radius:var(--radius-12);padding:17px;margin-top:var(--size-8)}
+  .card-title{display:flex;align-items:center;gap:var(--size-4);height:25px;margin-bottom:var(--size-8)}
+  .card-title .ttl{font-size:var(--font-size-t3);font-weight:700;line-height:21px;color:var(--neutral-800);display:flex;align-items:center;gap:var(--size-2)}
+  .card-title .ic{width:var(--size-20);height:var(--size-20);flex:none;display:flex;align-items:center;justify-content:center}.card-title .ic img{width:var(--size-14);height:var(--size-14);display:block}
+  .card-title .vd{width:1px;height:var(--size-10);background:var(--neutral-200);margin:0 var(--size-4)}
+  .card-title .lbl{font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-700);margin-left:var(--size-4)}
+  .mini-select{width:90px;flex:none;height:25px;line-height:17px;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);padding:0 var(--size-8);display:inline-flex;align-items:center;gap:var(--size-6);font-size:var(--font-size-c2);font-weight:500;white-space:nowrap;justify-content:space-between}
+  .toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--size-6) var(--size-8);min-height:var(--size-28);margin-bottom:var(--size-8)}
+  .rtabs{display:flex;flex-wrap:wrap;gap:var(--size-4);min-width:0}
+  .rtabs > span{height:var(--size-28);padding:var(--size-4) var(--size-10);border-radius:var(--radius-24);font-size:var(--font-size-c1);font-weight:500;display:inline-flex;align-items:center;gap:var(--size-4);background:var(--primary-50);color:var(--neutral-400);white-space:nowrap;cursor:pointer}
+  .rtabs span b{font-weight:600;color:var(--primary-400)}
+  .rtabs > span.on{background:var(--primary-400);color:var(--common-100)}
+  .rtabs span.on b{color:var(--common-100)}
+  .btnset{display:flex;align-items:center;gap:var(--size-4);margin-left:auto}
+  .btn{height:var(--size-24);padding:0 var(--size-8);border-radius:var(--radius-4);border:var(--stroke-width) solid var(--neutral-200);background:var(--common-100);color:var(--neutral-700);font-size:var(--font-size-c2);font-weight:600;white-space:nowrap}
+  .btn:hover{background:var(--neutral-20)}
+  .btn.primary{border-color:rgba(102,132,255,.2);color:var(--common-100);background:linear-gradient(154.8deg,rgba(255,255,255,.2) 18%,rgba(51,133,255,.2) 50%,rgba(0,92,255,.2) 77%),var(--primary-500)}
+  .btn.primary:hover{filter:brightness(.95)}
+  .info{background:var(--neutral-20);border-radius:var(--radius-8);padding:var(--size-6) var(--size-12);margin-bottom:var(--size-8)}
+  .info li{list-style:none;display:flex;gap:var(--size-4);font-size:var(--font-size-c1);color:var(--neutral-700)}
+  .info li img{margin-top:9px;flex:none}
+  .info ul{margin:0;padding:0}
+  .info p .em{font-weight:500;color:var(--neutral-800)}
+  .info p .em-red{font-weight:500;color:var(--red-500)}   /* Figma 89:500448: 공통 항목 안내 Medium Red */
+  .info p.sub{color:var(--neutral-600)}
+  .info p.sub .em2{font-weight:500;color:var(--neutral-700)}   /* Figma 89:500448: 강조 문구 var(--size-12) Medium var(--neutral-800) */
+
+  /* ===== 단계/기간 table ===== */
+  /* 단계/기간 표 열 (헤더·행 공통): Figma DragDrop/Table 171:591673 셀 너비 그대로 — 28·36·36·단계명 1fr·기준일 316(요청으로 Figma 224→316)·매핑 260·공통 120·점검항목 110 */
+  .tr{display:grid;grid-template-columns:var(--size-28) var(--size-36) var(--size-36) minmax(0,1fr) 240px 240px 120px 140px;align-items:stretch;min-height:var(--size-36);box-shadow:inset 0 -1px 0 var(--neutral-100);position:relative}
+  /* 좁은 화면 예외: 표 폭 < 1026px(고정열 906 + 단계명 최소 120)이면 기준일(최소 224)·고정열을 최소값까지 축소해 표가 카드 밖으로 넘치지 않게 */
+  #tbl{container-type:inline-size}
+  @container (max-width:1025px){ .tr{grid-template-columns:var(--size-28) var(--size-36) var(--size-36) minmax(100px,1fr) minmax(224px,240px) minmax(120px,240px) minmax(var(--size-64),120px) minmax(var(--size-64),140px)} }   /* Figma 18:491505: 28/36/36/1fr/240/240/120/140 */
+  .tr.head{box-shadow:none}   /* Figma 34:738374: 구분선이 셀 위에 겹침(행 var(--size-36) 유지) → 입력칸 상하 var(--size-4) */
+  .tr.head .c,.tr2.head .c{padding:0 var(--size-4);white-space:nowrap}
+  .tr.head{min-height:var(--size-28);background:linear-gradient(90deg,var(--transparent-purple-300-2),var(--transparent-purple-300-2)),linear-gradient(90deg,var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--neutral-20);font-size:var(--font-size-c1);font-weight:500;color:var(--neutral-700);border-bottom:var(--stroke-width) solid var(--neutral-150)}
+  .c{display:flex;align-items:center;justify-content:center;padding:0 var(--size-8);min-width:0}
+  .tr:not(.head){cursor:pointer}
+  .tr.sel{}   /* 행 클릭(선택)은 색 표시 없음 — 배경색은 체크박스 체크(.chk) 시에만 */
+  .tr.open{z-index:5}
+  .cb.on,.cb.mixed{background:var(--common-100);border-color:var(--neutral-150)}
+  .cb.mixed::after{content:"";width:var(--size-8);height:var(--size-2);border-radius:1px;background:var(--neutral-600)}
+  [data-cb1],[data-cb1all],[data-cb2],[data-cb2all]{cursor:pointer}
+  [data-cb1]:hover,[data-cb1all]:hover,[data-cb2]:hover,[data-cb2all]:hover{border-color:var(--primary-400)}
+  .cb:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  .tr.chk{background:var(--transparent-primary-400-8)}
+  .tr.det{background:var(--orange-50)}
+  .inp.dates.det:not(.active){border-color:var(--red-400)}   /* Figma 18:491928: Detected 단계 기준일 Input 레드 아웃라인 (주요 일정 관리와 동일) */   /* Monthly 감지 행: Detected 음영 (Figma 18:491505 · 주요 일정 관리와 동일 var(--orange-50)) */
+  .dates .it.det .dinp{flex:none;width:calc(var(--n,10) * .92ch)}
+  @supports (field-sizing:content){ .dates .it.det .dinp{field-sizing:content;width:auto;min-width:1ch} }
+  .dates .it .ndot{flex:none;align-self:flex-start;width:5px;height:5px;margin:var(--size-2) auto 0 -2px;border-radius:50%;background:var(--red-400)}   /* 날짜 뒤 gap 2 · Bullet 5×5 var(--red-400) */
+  .tr2.chk:not(.dis){background:var(--transparent-primary-400-6)}
+  #tbl{position:relative}
+  .tr [data-handle]{cursor:grab;touch-action:none}
+  .tr [data-handle]:hover .drag{background-image:radial-gradient(circle,var(--primary-400) 1px,transparent 1.3px)}
+  .tr.drag-src{opacity:.35}
+  .tr.drag-ghost{position:absolute;left:0;z-index:30;pointer-events:none;border-radius:var(--radius-6);border-bottom:0;outline:1.5px solid var(--primary-400);outline-offset:-1.5px;background:linear-gradient(90deg,var(--transparent-primary-400-8),var(--transparent-primary-400-8)),var(--common-100);box-shadow:0 var(--size-2) var(--size-10) rgba(15,23,42,.1),0 var(--size-8) 30px rgba(15,23,42,.06)}
+  .drop-line{position:absolute;left:0;right:0;height:var(--size-2);background:var(--primary-500);border-radius:var(--size-2);z-index:29;pointer-events:none}
+  body.is-dragging,body.is-dragging *{cursor:grabbing!important}
+  .cb.on img{display:block}
+  .cb img{display:none}
+  /* 매핑 화살표 (Figma 185:621390 · suffix-icon var(--size-8), 좌향) */
+  .rtabs .arw{display:block;transform:scaleX(-1);flex:none;color:var(--primary-400)}
+  .rtabs > span.on .arw{color:var(--transparent-white-80)}
+  .rtabs .nm{color:var(--primary-400);font-weight:500}
+  .rtabs .mp{color:var(--neutral-400);font-weight:600}
+  .rtabs > span.on .nm{color:var(--common-100)}
+  .rtabs > span.on .mp{color:var(--transparent-white-80)}
+  .rtabs .empty{color:var(--neutral-400);font-size:var(--font-size-c1);padding:var(--size-4) 0}
+  /* ===== 활성 Input / TextArea ===== */
+  input.inp,textarea.ta{font-family:inherit;outline:none;cursor:text;transition:border-color .15s,box-shadow .15s}
+  input.inp{display:block;margin:0}
+  textarea.ta{display:block;margin:0;resize:none;overflow:auto}
+  input.inp::placeholder,textarea.ta::placeholder{color:var(--neutral-400);font-weight:400;opacity:1}
+  input.inp:hover:not(:disabled),textarea.ta:hover:not(:disabled){border-color:var(--neutral-250)}
+  input.inp:focus,textarea.ta:focus{border-color:var(--primary-400);box-shadow:0 0 0 var(--size-2) rgba(102,132,255,.12)}
+  input.inp:disabled,textarea.ta:disabled{background:var(--neutral-20);color:var(--neutral-400);cursor:not-allowed}
+  /* ===== 미매핑 (Figma 185:619004) ===== */
+  .rtabs > span.um{background:var(--orange-50);color:var(--orange-500);gap:var(--size-4)}
+  .rtabs > span.um b{color:var(--orange-500);font-weight:600}
+  .rtabs > span.um:hover{background:#ffeadb}
+  .rtabs > span.um.on{background:var(--orange-100)}
+  .rtabs > span.um img{flex:none}
+  .noti{display:flex;align-items:center;gap:var(--size-4);background:var(--orange-40);border:var(--stroke-width) solid var(--orange-200);border-radius:var(--radius-8);padding:var(--size-4) var(--size-10);margin-bottom:var(--size-8)}
+  .noti img{flex:none}
+  .noti p{flex:1;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--orange-800)}
+  .tr2.um{background:var(--transparent-black-4);cursor:default}
+  .tr2.um .txt{color:var(--neutral-400);font-weight:400}
+  .tr2.um .cb{background:var(--common-100)}
+  .tr2.um .toggle{background:var(--neutral-300);cursor:not-allowed}
+  .grp-empty{padding:var(--size-16);text-align:center;color:var(--neutral-400);font-size:var(--font-size-c1);border-bottom:var(--stroke-width) solid var(--neutral-100)}
+
+  .drag{width:var(--size-8);height:var(--size-12);background-image:radial-gradient(circle,var(--neutral-400) 1px,transparent 1.3px);background-size:var(--size-4) var(--size-4)}
+  .cb{width:var(--size-18);height:var(--size-18);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-4);background:var(--common-100);flex:none;display:flex;align-items:center;justify-content:center}
+  .cb.dis{background:var(--neutral-20);cursor:not-allowed}
+  .no{font-size:var(--font-size-b4)}
+  .inp{height:var(--size-28);width:100%;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);background:var(--common-100);display:flex;align-items:center;padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;color:var(--neutral-700);gap:var(--size-6);overflow:hidden}
+  .inp.ph{color:var(--neutral-400);font-weight:400}
+  .inp .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dates{justify-content:space-between;padding:5px 9px;gap:var(--size-12)}
+  .dates .it{display:flex;align-items:center;gap:var(--size-8);flex:1}
+  .dates .it span{flex:1}
+  /* ===== 단계 기준일 DatePicker (Figma 41:751708) ===== */
+  .dcell{position:relative}
+  .inp.dates{transition:border-color .15s,box-shadow .15s,background .15s}
+  .inp.dates:hover{border-color:var(--neutral-250)}
+  .inp.dates.active{border-color:var(--primary-500);background:var(--primary-20);box-shadow:0 0 0 var(--size-2) rgba(102,132,255,.12)}
+  .inp.dates{gap:var(--size-10);padding:5px 9px;justify-content:center}   /* Figma 34:738003 Input/Multi */
+  .dates .it{min-width:0;gap:var(--size-4)}
+  .dates .dinp{flex:1;min-width:0;width:100%;border:0;background:none;padding:0;margin:0;outline:none;font:inherit;font-size:var(--font-size-c2);font-weight:500;color:var(--neutral-700);cursor:text;text-align:left}   /* Figma 34:738374: 날짜는 항목 시작점 정렬 */
+  .dates .dinp::placeholder{color:var(--neutral-400);font-weight:400}
+  .dates .it:hover .dinp,.dates .it.on .dinp{color:var(--primary-500)}
+  .dates .it.on .dinp{font-weight:600}
+  .dates .it.err .dinp{color:var(--red-500)}
+  .dates .cal{flex:none;width:var(--size-10);height:var(--size-10);border:0;background:none;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:3px;cursor:pointer}
+  .dates .cal:hover{background:var(--primary-50)}
+  .dates .cal{position:relative}
+  .dates .cal::after{content:"";position:absolute;inset:-5px}   /* var(--size-10) 아이콘의 클릭 영역 확장 */
+  .dates .cal:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  .inp.dates:has(.it.err){border-color:var(--red-500);box-shadow:0 0 0 var(--size-2) rgba(242,47,47,.12)}
+  .dp-f{cursor:text}
+  .dp-f .pfinp{width:100%;border:0;background:none;padding:0;margin:0;outline:none;font-family:inherit}
+  .dp-f .pfinp::placeholder{color:var(--neutral-400);font-weight:500}
+  .dp{position:absolute;left:var(--size-8);top:calc(50% + var(--size-16));z-index:40;width:276px;box-sizing:border-box;background:var(--common-100);border-radius:var(--radius-12);padding:var(--size-12);display:flex;flex-direction:column;gap:var(--size-6);cursor:default;
+    box-shadow:0 var(--size-6) var(--size-16) rgba(15,23,42,.04),0 var(--size-2) var(--size-10) rgba(15,23,42,.1),0 var(--size-8) 30px rgba(15,23,42,.06)}
+  .dp-body{display:flex;flex-direction:column;align-items:center;gap:var(--size-8)}
+  .dp-fields{display:flex;align-items:center;gap:var(--size-6);width:100%}   /* Figma 41:751708: 113 + 6 + 14 + 6 + 113 = 252 */
+  .dp-fields img{flex:none}
+  .dp-f{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:var(--size-4) var(--size-8);border:var(--stroke-width) solid var(--neutral-200);border-radius:var(--radius-6);background:var(--common-100);font-family:inherit;text-align:left;cursor:pointer;white-space:nowrap}
+  .dp-f .lb{font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:#808fad}
+  .dp-f .v{font-size:var(--font-size-b3);font-weight:600;line-height:1.3;color:var(--neutral-800)}
+  .dp-f:hover:not(.on){border-color:var(--neutral-250)}
+  .dp-f.on{background:var(--primary-20);border-color:var(--primary-500)}
+  .dp-f.on .lb{color:var(--primary-500)}
+  .dp-div{height:1px;width:100%;background:var(--neutral-100)}
+  .dp-cal{position:relative;display:flex;flex-direction:column;align-items:center;padding:0}
+  .dp-tt{display:flex;align-items:center;justify-content:center;gap:var(--size-16);padding:var(--size-4) 0;width:252px}
+  .dp-ym{display:flex;align-items:center;gap:var(--size-12)}
+  .dp-sel{display:flex;align-items:center;gap:var(--size-2);border:0;background:none;padding:0 var(--size-2);border-radius:var(--radius-4);font-family:inherit;font-size:var(--font-size-t3);font-weight:600;line-height:1.3;color:var(--neutral-900);cursor:pointer}
+  .dp-sel:hover,.dp-sel.on{background:var(--primary-50)}
+  .dp-nav{width:var(--size-16);height:var(--size-16);border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-4);cursor:pointer;flex:none}
+  .dp-nav:hover{background:var(--neutral-150)}
+  .dp-nav .l{transform:rotate(-90deg)}
+  .dp-nav .r{transform:rotate(90deg)}
+  .dp-grid{display:grid;grid-template-columns:repeat(7,var(--size-36));width:252px}
+  .dp-wd{height:var(--size-36);display:flex;align-items:center;justify-content:center;font-size:var(--font-size-c1);font-weight:500;color:#808fad}
+  .dp-d{position:relative;width:var(--size-36);height:var(--size-36);border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-800);cursor:pointer}
+  .dp-d span{position:relative;z-index:1}
+  .dp-d.empty{cursor:default}
+  .dp-d.we span{opacity:.6}
+  .dp-d:not(.empty):not(.sel):hover::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--neutral-20)}
+  .dp-d.in{background:var(--primary-20)}
+  .dp-d.sel{background:var(--primary-20);border-radius:50%}
+  .dp-d.sel.rs{background:linear-gradient(90deg,transparent 50%,var(--primary-20) 50%);border-radius:0}
+  .dp-d.sel.re{background:linear-gradient(90deg,var(--primary-20) 50%,transparent 50%);border-radius:0}
+  .dp-d.sel::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--primary-100)}
+  .dp-d.sel span{color:var(--primary-500);font-weight:600;opacity:1}
+  .dp-d.big{width:var(--size-48);height:var(--size-48)}
+  .dp-d.big.sel::before,.dp-d.big:not(.sel):hover::before{width:var(--size-40);height:var(--size-40);margin:-20px 0 0 -20px}
+  .dp-pop{position:absolute;z-index:2;width:232px;background:var(--common-100);border-radius:var(--radius-12);padding:var(--size-8);display:flex;flex-direction:column;align-items:center;gap:var(--size-6);box-shadow:0 var(--size-2) var(--size-10) rgba(15,23,42,.1),0 var(--size-8) 30px rgba(15,23,42,.06)}
+  .dp-pop .dp-tt{width:auto}
+  .dp-pop .t{font-size:var(--font-size-t3);font-weight:600;line-height:1.3;color:var(--neutral-900)}
+  .dp-pg{display:grid;grid-template-columns:repeat(4,var(--size-48))}
+  .dp-act{display:flex;justify-content:flex-end;gap:var(--size-6)}
+  .btn.dp-btn{height:var(--size-28);width:var(--size-48);padding:0;border-radius:var(--radius-6);font-size:var(--font-size-c1)}
+  .toggle{width:var(--size-28);height:var(--size-16);padding:var(--size-2);border-radius:var(--radius-24);background:var(--neutral-250);display:flex;align-items:center;border:0;transition:background .15s;flex:none}
+  .toggle i{width:var(--size-12);height:var(--size-12);border-radius:var(--radius-20);background:var(--common-100);box-shadow:0 var(--size-2) var(--size-8) rgba(18,20,24,.08);display:block;transition:transform .15s}
+  .toggle.on{background:var(--green-500)}
+  .toggle.on i{transform:translateX(var(--size-12))}
+  .count{font-size:var(--font-size-b4)}
+  .count b{color:var(--green-500);font-weight:500}
+  .count.zero b{color:var(--neutral-700)}
+  .count.flash{animation:flash .8s ease}
+  @keyframes flash{0%{background:rgba(5,176,136,.18)}100%{background:transparent}}
+
+  /* ===== SelectBox (Figma: 점검항목 매핑 SelectBox) ===== */
+  .sb{position:relative;width:100%}
+  .sb-trig{height:var(--size-28);width:100%;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);background:var(--common-100);display:flex;align-items:center;gap:var(--size-6);padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;color:var(--neutral-700);text-align:left}
+  .sb-trig:hover{border-color:var(--neutral-250)}
+  .sb-trig:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  .sb-trig .tx,.sb-pop .head .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ico10{width:var(--size-10);height:var(--size-10);display:flex;align-items:center;justify-content:center;flex:none}
+  .flip{transform:rotate(180deg)}
+
+  /* 프로젝트 유형 SelectBox (Figma 1335:535035) — 열리면 Trigger + 메뉴가 하나의 박스 */
+  .ptype{position:relative;flex:none}
+  button.mini-select{background:var(--common-100);color:var(--neutral-700);font-family:inherit;cursor:pointer;text-align:left}
+  button.mini-select{width:92px;line-height:1.5}   /* 값(AD/HW·SW/OS)과 열림 여부에 관계없이 폭·텍스트 위치 고정 */
+  button.mini-select .tx{flex:1 0 auto}
+  button.mini-select:hover:not(:disabled){border-color:var(--neutral-250)}
+  button.mini-select:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  button.mini-select:disabled{cursor:default}
+  button.mini-select:disabled .ico10{opacity:.4}
+  .ptype-pop{position:absolute;left:0;top:0;width:100%;background:var(--common-100);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);z-index:30;box-shadow:0 var(--size-4) var(--size-16) rgba(15,23,42,.08)}
+  .ptype-pop .head{height:23px;display:flex;align-items:center;justify-content:space-between;gap:var(--size-6);padding:0 var(--size-8);font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-700);cursor:pointer;white-space:nowrap}
+  .ptype-pop .head img.flip{transform:none}   /* 펼침: Chevron Up (닫힘은 Down) — 위치·크기 동일 */
+  .ptype-pop .menu-list{max-height:110px;overflow:auto}
+  .ptype-pop .mi::before{inset:var(--size-2)}
+  .ptype-pop .mi .in,.ptype-pop .mi.on .in{font-weight:400;line-height:1.5;white-space:nowrap}
+
+  /* 단계/기간 설정 — View 모드 (확정 탭 · 설정중 저장 완료 후) */
+  /* View 모드 테이블 셀 (Figma 89:499894 · Table/Cell single-line: 13px Regular, 패딩 8, 하단 구분선) */
+  .vt{display:block;width:100%;font-size:var(--font-size-b4);font-weight:400;line-height:1.5;color:var(--neutral-700);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vt.l{text-align:left}
+  .vt.none,.tr2.v .txt.none{color:var(--neutral-600)}
+  .tr.v{grid-template-columns:var(--size-36) minmax(0,440fr) minmax(176px,224fr) minmax(0,260fr) minmax(0,120fr) minmax(0,140fr)}
+  /* View 행 음영 (Figma 89:500320): 홀수 행 흰색 · 짝수 행 var(--neutral-5) (첫 자식은 헤더) */
+  .tr.v:not(.head):nth-child(even),.mtr.v:not(.head):nth-child(even){background:var(--common-100)}
+  .tr.v:not(.head):nth-child(odd),.mtr.v:not(.head):nth-child(odd){background:var(--neutral-5)}
+  /* View 점검 미포함(점검 포함 OFF · 공통 제외) 행: disabled 음영 var(--transparent-black-4) + 텍스트 var(--neutral-400) */
+  /* 단계별 점검항목 View 행 음영 (Figma 89:500449): 그룹(직접 추가·표준 단계·공통)마다 1·3·5행 흰색, 2·4행 var(--neutral-5) */
+  .tr2.v{background:var(--common-100)}
+  .tr2.v.alt{background:var(--neutral-5)}
+  .tr2.v.off,.tr2.v.dis{background:linear-gradient(var(--transparent-black-4),var(--transparent-black-4)),var(--common-100)}
+  .tr2.v.off.alt,.tr2.v.dis.alt{background:linear-gradient(var(--transparent-black-4),var(--transparent-black-4)),var(--neutral-5)}
+  .tr2.v.off .txt,.tr2.v.off .gl,.tr2.v.dis .txt,.tr2.v.dis .gl{color:var(--neutral-400)}
+  .tr2.v.off .tag,.tr2.v.dis .tag{opacity:1}
+  .tr2.v.dis .toggle:disabled,.tr2.v.off .toggle:disabled{opacity:1}
+  .tr2.v.dis .toggle:disabled:not(.on){background:var(--neutral-100)}
+  .tr2.v.dis .toggle.on:disabled{background:linear-gradient(90deg,var(--transparent-gray-4),var(--transparent-gray-4)),var(--green-200)}
+  .tr.v .c{padding:var(--size-8)}
+  .tr.v.head .c{padding:0 var(--size-4)}
+  .card.view #tbl .tr.v .toggle:disabled{opacity:1;cursor:default}
+  .tr2.v{grid-template-columns:minmax(0,80fr) minmax(0,360fr) minmax(0,520fr) minmax(0,120fr) minmax(0,60fr) minmax(0,80fr)}
+  .tr2.v.tall .c.top,.tr2.v .c.top{align-items:center}
+  .tr2.v .gl{overflow:auto}
+  .pm-view #tbl2 .tr2.v:not(.dis) .toggle:disabled{opacity:1}
+  .mtr.v{grid-template-columns:var(--size-40) minmax(0,916fr) minmax(150px,200fr)}
+  .mtr.v .c,.mtr.v .c:first-child,.mtr.v .c:nth-child(2),.mtr.v .c:nth-child(3){padding:0 var(--size-8)}
+  .mtr.v:not(.head) .c{padding:var(--size-8)}
+  .btn.vedit{display:none}
+  .pm-view .btnset > :not(#histBtn):not(.vedit):not(img){display:none}   /* View: 행 추가·행 삭제·저장 미노출 */
+  .pm-view.can-edit .btn.vedit{display:inline-block}   /* 저장 후 View(설정중) → [편집]으로 다시 편집 (Figma 89:499894) */
+  .pm-view:not(.can-edit) #histBtn + img{display:none}
+  /* ToggleSwitch — disabled 상태 (Figma ToggleSwitch disabled=true · status false/true) */
+  .toggle:disabled{cursor:default;opacity:1}
+  .toggle:disabled:not(.on){background:var(--neutral-100)}
+  .toggle.on:disabled{background:linear-gradient(90deg,var(--transparent-gray-4),var(--transparent-gray-4)),var(--green-200)}   /* 확정(View): 행 추가·행 삭제·저장 미노출 (3개 카드 공통) */
+  /* 주요 일정 관리 · 단계별 점검항목 — View 모드 */
+  .pm-view #ms .mtbl .drag{visibility:hidden}
+  .pm-view #ms .mtbl [data-mhandle]{cursor:default}
+  .pm-view #ms .mtbl input:disabled{background:var(--common-100);color:var(--neutral-700);-webkit-text-fill-color:var(--neutral-700);cursor:default}
+  .pm-view #ms .mdate input:disabled{background:transparent}
+  .pm-view #ms .mtbl .mcal,.pm-view #ms .mtbl .mclr{visibility:hidden}
+  .pm-view #ms .mtbl .cb,.pm-view #tbl2 .cb{opacity:.5;cursor:default}
+  .pm-view #tbl2 .tr2:not(.dis) .ta:disabled,.pm-view #tbl2 .tr2:not(.dis) input:disabled{background:var(--common-100);color:var(--neutral-700);-webkit-text-fill-color:var(--neutral-700);cursor:default}
+  .pm-view #tbl2 .as-trig:disabled{cursor:default}
+  .pm-view #tbl2 .tr2:not(.dis) .as-trig:disabled{background:var(--common-100);color:var(--neutral-700)}
+  .pm-view #tbl2 .tr2:not(.dis) .as-trig.ph:disabled{color:var(--neutral-400)}
+  .pm-view #tbl2 .as-trig:disabled .ico10{visibility:hidden}
+  .pm-view #tbl2 button:disabled{cursor:default}
+  .card.view #tbl .tr [data-handle]{cursor:default}
+  .card.view #tbl .drag{visibility:hidden}
+  .card.view #tbl .inp,.card.view #tbl input:disabled{background:var(--common-100);color:var(--neutral-700);-webkit-text-fill-color:var(--neutral-700);cursor:default}
+  .card.view #tbl input.dinp:disabled{background:transparent}
+  .card.view #tbl .cal,.card.view #tbl .sb-trig .ico10{visibility:hidden}
+  .card.view #tbl button:disabled,.card.view #tbl .cb{cursor:default}
+  .card.view #tbl .cb{opacity:.5}
+  .sb-pop{position:absolute;left:0;top:0;width:max(100%,170px);background:var(--common-100);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);z-index:20;box-shadow:0 var(--size-4) var(--size-16) rgba(15,23,42,.08)}
+  .sb-pop .head{height:26px;display:flex;align-items:center;gap:var(--size-6);padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;cursor:pointer}
+  .clear{border:0;background:none;padding:0;width:var(--size-10);height:var(--size-10);display:flex}
+  .clear:hover{opacity:.7}
+  .menu-list{display:flex;flex-direction:column;padding-bottom:var(--size-4)}
+  .mi{height:var(--size-24);display:flex;align-items:center;padding:var(--size-2) var(--size-8);position:relative;cursor:pointer;user-select:none}
+  .mi::before{content:"";position:absolute;inset:1px var(--size-2);border-radius:var(--size-2)}
+  .mi:hover::before,.mi.kb::before{background:var(--primary-50)}
+  .mi .in{position:relative;display:flex;align-items:center;gap:var(--size-4);font-size:var(--font-size-c2);font-weight:400;color:var(--neutral-700)}
+  .mi.on .in{font-weight:500}
+  .mi .chk{width:var(--size-14);height:var(--size-14);border:.875px solid var(--neutral-250);border-radius:3.5px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--common-100)}
+  .mi .chk img{display:none}
+  .mi.on .chk{background:var(--primary-500);border-color:var(--primary-500)}
+  .mi.on .chk img{display:block}
+
+  /* ===== 단계별 점검항목 table ===== */
+  .tr2{display:grid;grid-template-columns:var(--size-36) minmax(0,80fr) minmax(0,360fr) minmax(0,484fr) minmax(0,120fr) minmax(0,60fr) minmax(0,80fr);border-bottom:var(--stroke-width) solid var(--neutral-100);min-height:var(--size-36)}
+  .tr2.head{min-height:var(--size-28);background:linear-gradient(90deg,var(--transparent-purple-300-2),var(--transparent-purple-300-2)),linear-gradient(90deg,var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--neutral-20);font-size:var(--font-size-c1);font-weight:500;color:var(--neutral-700);border-bottom:var(--stroke-width) solid var(--neutral-150)}
+  .tr2 .c{padding:var(--size-8)}
+  .tr2.head .c{padding:0 var(--size-8)}
+  .tr2.tall{min-height:76px}
+  .tr2.tall .c.top{align-items:flex-start}
+  .tr2.alt{background:var(--neutral-5)}   /* Figma 18:492084: 짝수 행 var(--neutral-5) */
+  .tr2.off{background:linear-gradient(var(--transparent-black-4),var(--transparent-black-4)),var(--common-100)}   /* 점검 포함 Off: 행 배경 위 Black 4% 오버레이 */
+  .tr2.off.alt{background:linear-gradient(var(--transparent-black-4),var(--transparent-black-4)),var(--neutral-5)}
+  .tr2.off .inote{color:var(--neutral-400)}
+  .tr2.off .txt,.tr2.off .gl{color:var(--neutral-400)}
+  .tr2.dis{background:var(--neutral-20);cursor:not-allowed}
+  .tr2.dis .ta,.tr2.dis .inp,.tr2.dis .sel2{background:var(--neutral-20);border-color:var(--neutral-150);color:var(--neutral-400)}
+  .tr2.dis .cb{background:var(--neutral-20)}
+  .tr2.dis .txt,.tr2.dis .gl{color:var(--neutral-400)}
+  .tr2.dis .tag{opacity:.5}
+  .tr2.dis .toggle{background:var(--neutral-200);opacity:.6;cursor:not-allowed}
+  .tr2.dis .toggle.on{background:#9be3d2}
+  .grp-h .note{margin-left:var(--size-6);font-size:var(--font-size-c2);font-weight:400;color:var(--neutral-400)}
+  .grp-h .std{margin-left:var(--size-4);font-size:var(--font-size-c1);font-weight:500;color:var(--neutral-600)}   /* 표준 점검항목 그룹 표시 */
+  .grp-h{height:var(--size-28);display:flex;align-items:center;gap:var(--size-4);padding:var(--size-6) var(--size-12);border-top:var(--stroke-width) solid #dadfed;background:linear-gradient(90deg,var(--transparent-gray-4),var(--transparent-gray-4)),linear-gradient(90deg,var(--transparent-purple-300-2),var(--transparent-purple-300-2)),linear-gradient(90deg,var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--neutral-20);font-size:var(--font-size-c1);font-weight:500;color:var(--neutral-800);cursor:pointer;user-select:none}
+  .tr2:has(+ .grp-h){border-bottom:0}   /* 그룹 마지막 행 bottom-divider 미노출 — 다음 2depth header 상단 라인과 겹침 방지 */
+  #tbl2 > .grp-h:last-child{border-bottom:var(--stroke-width) solid #dadfed}   /* 전부 닫힌 케이스: 마지막 그룹 하단선 */
+  .grp-h .chev{width:var(--size-8);height:var(--size-8);transition:transform .15s}
+  .grp-h.closed .chev{transform:rotate(180deg)}
+  .grp-h em{font-style:normal;color:var(--primary-500)}
+  .txt{font-size:var(--font-size-b4);color:var(--neutral-700);width:100%}
+  .tr2 .txt.ar{font-weight:500}   /* 영역 body cell: Medium (범위·고객·인력·일정 등) */
+  .c.l{justify-content:flex-start}
+  .ta{width:100%;height:100%;min-height:60px;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;color:var(--neutral-700);overflow:hidden;line-height:1.5;background:var(--common-100)}
+  .ta.ph{color:var(--neutral-400);font-weight:400}
+  .gl{list-style:none;margin:0;padding:0;font-size:var(--font-size-b4);color:var(--neutral-700);width:100%;max-height:60px;overflow:hidden}
+  .gl li{display:flex;gap:var(--size-4)}
+  .gl li img{margin-top:9px;flex:none}
+  .sel2{height:var(--size-28);width:100%;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);display:flex;align-items:center;justify-content:space-between;padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;background:var(--common-100)}
+  .sel2.ph{color:var(--neutral-400);font-weight:400}
+  /* ===== 영역 SelectBox (Figma 설계서 4950:179685) ===== */
+  .as{position:relative;width:100%}
+  .as-trig{height:var(--size-28);width:100%;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);background:var(--common-100);display:flex;align-items:center;gap:var(--size-6);padding:var(--size-4) var(--size-8);font-family:inherit;font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-700);text-align:left;cursor:pointer}
+  .as-trig:hover:not(:disabled){border-color:var(--neutral-250)}
+  .as-trig:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  .as-trig:disabled{background:var(--neutral-20);color:var(--neutral-400);cursor:not-allowed}
+  .as-trig .tx,.as-head .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .as-trig.ph .tx,.as-head.ph .tx{color:var(--neutral-400);font-weight:400}
+  .as-pop{position:absolute;left:0;top:0;width:max(100%,105px);z-index:20;background:var(--common-100);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);box-shadow:0 var(--size-4) var(--size-16) rgba(15,23,42,.08)}
+  .as-head{height:26px;display:flex;align-items:center;gap:var(--size-6);padding:var(--size-4) var(--size-8);font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-700);cursor:pointer}
+  /* 네이티브 스크롤바는 숨기고(영역 차지 X) var(--size-2) 오버레이 바를 그림 → 선택 배경이 폭 전체로 표시 */
+  .as-mwrap{position:relative}
+  .as-menu{max-height:110px;overflow-y:auto;padding-bottom:var(--size-4);scrollbar-width:none}
+  .as-menu
+  .as-bar{position:absolute;right:var(--size-4);top:var(--size-4);bottom:var(--size-4);width:var(--size-2);pointer-events:none}
+  .as-bar i{position:absolute;left:0;top:0;width:var(--size-2);border-radius:var(--radius-full);background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250)}
+  .as-mi{position:relative;height:var(--size-24);display:flex;align-items:center;padding:var(--size-2) var(--size-8);cursor:pointer;user-select:none}
+  .as-mi::before{content:"";position:absolute;inset:var(--size-2);border-radius:var(--size-2)}
+  .as-mi span{position:relative;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-size-c2);font-weight:400;line-height:1.5;color:var(--neutral-500)}
+  .as-mi:hover::before,.as-mi.on::before,.as-mi.kb::before{background:var(--primary-50)}
+  .as-mi:hover span,.as-mi.on span,.as-mi.kb span{font-weight:500;color:var(--neutral-700)}
+
+  /* ===== 점검항목 매핑 SelectBox · 매핑 배지 (Figma 314:613963 — 1개 이상: 링크 아이콘+갯수 / 없음: 아이콘 X) ===== */
+  .mbadge{height:var(--size-20);padding:var(--size-4) var(--size-6);border-radius:var(--radius-24);background:var(--green-50);display:inline-flex;align-items:center;justify-content:center;gap:var(--size-2);flex:none}
+  .mbadge svg{display:block;flex:none}
+  .mbadge b{font-size:var(--font-size-c2);font-weight:600;line-height:1.5;color:var(--green-600)}
+  .sb-trig .tx.none,.sb-pop .head .tx.none{color:var(--neutral-700);font-weight:500}
+
+  /* ===== 주요 일정 관리 아코디언 (Figma 841:501440 · Accordian/CostInfo 862:606420) ===== */
+  .acc{margin-top:var(--size-8);border:var(--stroke-width) solid var(--primary-100);border-radius:var(--radius-12);background:var(--common-100)}
+  .acc-hd{display:flex;align-items:center;gap:var(--size-8);padding:var(--size-12) var(--size-16);cursor:pointer;user-select:none;border-radius:var(--radius-12)}
+  .acc-hd:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:-2px}
+  .acc.open .acc-hd{padding:var(--size-16) var(--size-16) var(--size-8)}
+  .acc-tit{flex:1;min-width:0;display:flex;align-items:center;gap:var(--size-6);height:21px}
+  .acc-tt{display:flex;align-items:center;gap:var(--size-2);font-size:var(--font-size-t3);font-weight:700;line-height:21px;color:var(--neutral-800);white-space:nowrap}
+  .acc-tt .ic{width:var(--size-20);height:var(--size-20);display:flex;align-items:center;justify-content:center;flex:none}
+  .acc-sub{display:flex;align-items:center;gap:var(--size-4);min-width:0;font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:#808fad;white-space:nowrap;overflow:hidden}
+  .acc-sub i{width:1px;height:var(--size-10);background:var(--neutral-200);flex:none}
+  .acc-sub span{overflow:hidden;text-overflow:ellipsis;color:var(--neutral-500)}
+  .acc-sub em{font-style:normal;font-weight:600;color:var(--neutral-600)}
+  .acc.open .acc-sub{display:none}
+  /* 트리거 아이콘 (Figma 841:501440) — 닫힘: Plus / 펼침: Minus · var(--size-12) var(--neutral-600) */
+  .acc-chev{width:var(--size-20);height:var(--size-20);display:flex;align-items:center;justify-content:center;flex:none}
+  .acc-chev svg{display:block}
+  .acc .acc-chev .ac-mi,.acc.open .acc-chev .ac-pl{display:none}
+  .acc.open .acc-chev .ac-mi{display:block}
+  .acc-bd{padding:0 var(--size-16) var(--size-16)}
+  .acc .info{margin-bottom:var(--size-4)}
+  /* 주요 일정 관리 안 Monthly 감지 Notification (Figma 1308:131596) — Info 아래 · 표 위 (간격 4) */
+  .mnoti{display:flex;align-items:center;gap:var(--size-4);margin-bottom:var(--size-4);padding:var(--size-4) var(--size-10);min-height:31px;box-sizing:border-box;border:var(--stroke-width) solid var(--orange-200);border-radius:var(--radius-8);background:var(--orange-40)}
+  .mnoti .pfx{flex:none;align-self:flex-start;display:flex;padding-top:var(--size-4)}   /* Figma prifix: 첫 줄(21px)에 맞춤 · 2줄 구성 */
+  .mnoti .ic-warn{display:block;width:var(--size-14);height:var(--size-14);min-width:var(--size-14);flex:none;overflow:visible}
+  .mnoti p{flex:1;min-width:0;margin:0;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--orange-800)}
+  .mnoti p .hl{font-style:normal;font-weight:600;color:var(--orange-600)}   /* '감지' 강조 SemiBold var(--orange-600) */
+  .mnoti .l2{display:flex;align-items:center;flex-wrap:wrap;gap:var(--size-2)}   /* 2번째 줄: 변경 전 → 후 + 질문 */
+  .mnoti .lk{flex:none;border:0;background:none;padding:0;font:inherit;font-size:var(--font-size-c1);font-weight:600;color:var(--orange-800);cursor:pointer;display:inline-flex;align-items:center;gap:var(--size-2)}
+  .mnoti .lk:hover{color:var(--orange-500)}
+  /* Monthly 감지: 변경 전→후 날짜 + 반영/유지 + 원본 메일 */
+  .mnoti .mv{display:inline-flex;align-items:center;gap:var(--size-4);font-weight:500;white-space:nowrap}
+  .mnoti .mv .ob{color:var(--orange-700);font-weight:600}   /* Figma 1667:549586: 변경 전 값 SemiBold var(--orange-700) (취소선 없음) */
+  .mnoti .mv i{font-style:normal}
+  .mnoti .mv .arw{display:inline-flex;flex:none;width:var(--size-12);height:var(--size-12);color:var(--orange-700)}   /* Icon-10 화살표 12×12 */
+  .mnoti .mv .arw svg{display:block}
+  .mnoti .ml .ol{display:block;flex:none;width:var(--size-12);height:var(--size-12)}
+  .mnoti .mv b{color:var(--orange-600);font-weight:600}
+  .mnoti .mq{font-weight:500;white-space:nowrap}   /* 질문 Medium var(--orange-800) */
+  .mnoti .ma{flex:none;display:flex;gap:var(--size-4)}
+  .mnoti .ma .btn{height:var(--size-24);padding:0 var(--size-8);font-size:var(--font-size-c2)}
+  .mnoti .ml{flex:none;display:inline-flex;align-items:center;gap:var(--size-2);height:var(--size-20);margin-right:var(--size-6);padding:0;border:0;background:none;font:inherit;font-size:var(--font-size-b4);font-weight:500;line-height:1.5;color:var(--primary-500);cursor:pointer}   /* 원본 메일 보기: 버튼과 간격 10 */
+  .mnoti .ml{text-decoration:underline;text-underline-offset:var(--size-2);margin-bottom:var(--size-2)}   /* Figma: 원본 메일 보기 밑줄 · 하단 2 */
+  .mnoti .ml:hover{color:#2f4fd6}
+  .mnoti .ml:focus-visible{outline:var(--size-2) solid var(--primary-500);outline-offset:1px}
+  .mnoti.done{border-color:var(--green-200);background:var(--green-40)}   /* Figma 반영 후: Green 배경·보더 */
+  .mnoti.done p{color:var(--green-800)}
+  .mnoti.done p b{font-weight:600;color:var(--green-600)}
+  .mnoti.done p{font-weight:500}   /* Figma: 문구 Medium var(--green-800) · 값/저장만 SemiBold */
+  .mnoti.done .l2{font-weight:500}
+  .mnoti.done .pfx{margin-right:var(--size-2)}   /* 아이콘-텍스트 gap 6 */
+  .mnoti.done p .sb{font-weight:500;margin-left:var(--size-4)}   /* Figma: 값과 '로 반영했습니다.' 사이 gap 4 */
+  .mnoti.done .l2{display:block}
+  .mnoti.done .pfx svg{display:block;color:var(--green-600)}
+  .mnoti.done .ml{color:var(--primary-500)}
+  .mnoti .mv em.ni{font-style:normal;font-weight:500;color:#b08a7c}
+  #stNoti:empty{display:none}
+  #stNoti{margin-bottom:var(--size-4)}
+  #stNoti .mnoti:last-child{margin-bottom:0}
+  /* 상태 탭: 설정중(편집 모드) ↔ 확정(저장 완료). 확정은 [저장]으로만 전환, 설정중 클릭 = 전체 편집 */
+  #tabFixed{cursor:pointer}
+  #tabFixed.on{cursor:default}
+  #tabEditing.on{cursor:default}
+  #tabEditing .mdot{margin-left:var(--size-2)}
+  /* 프로젝트 유형: 확정 상태에서는 셀렉트 대신 텍스트 */
+  .ptype .ro-tx{display:none;font-size:var(--font-size-c1);font-weight:600;color:var(--neutral-800);line-height:25px;white-space:nowrap}
+  .ptype.ro .mini-select{display:none}
+  .ptype.ro .ro-tx{display:inline-block}
+  /* 주요 일정 비대상 토글 */
+  .na-sw{display:inline-flex;align-items:center;gap:var(--size-4);margin-left:var(--size-8);margin-right:auto;font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-600);cursor:pointer;user-select:none}   /* Figma toggle: 'RM 비대상' 11px Medium · 간격 4 */
+  .na-sw.ro{cursor:default}
+  .rtabs .na-b{font-style:normal;font-size:var(--font-size-c3);font-weight:700;line-height:1;padding:var(--size-2) var(--size-4);border-radius:var(--radius-4);background:var(--neutral-150,#e3e6ec);color:var(--n500,#8a93a3)}
+  .rtabs > span.on .na-b{background:rgba(255,255,255,.25);color:var(--common-100)}
+  .na-note{display:flex;align-items:center;gap:var(--size-6);margin-bottom:var(--size-4);padding:var(--size-6) var(--size-10);border:1px dashed var(--neutral-250,#cfd4dc);border-radius:var(--radius-8);background:var(--neutral-20);font-size:var(--font-size-b4);color:var(--neutral-600,var(--neutral-600))}
+  .na-note b{color:var(--neutral-800)}
+  /* RM 비대상 행: Figma와 동일하게 일반 텍스트(13px Regular var(--neutral-700)) · '해당없음' */
+  .ms-foot{display:flex;align-items:center;gap:var(--size-6);margin:var(--size-8) 0 0;font-size:var(--font-size-c1);line-height:1.5;color:var(--neutral-600,var(--neutral-600))}
+  .ms-foot .bl{width:3px;height:3px;border-radius:50%;background:var(--n500,#8a93a3);flex:none}
+  /* 표준에서 제외된 Baseline 항목 */
+  .tr2.blx.off .txt{color:var(--neutral-400,#a6adb9)}
+  .tr2.blx.blx-on .txt{color:var(--neutral-700)}
+  .tr2.blx .c.l .txt b{font-weight:600;color:var(--neutral-600,var(--neutral-600))}
+  .tag.blx{background:var(--n100,#eef0f3);color:var(--n500,#8a93a3)}
+  /* PM To-Do Tag (Figma 1633:163092) — 관리지표 텍스트 앞 · 간격 2 · var(--size-10) Medium · var(--purple-50) / var(--purple-600) */
+  .tag.todo{display:inline-flex;vertical-align:top;margin:1px var(--size-2) 0 0;height:var(--size-18);padding:var(--size-2) var(--size-6);border-radius:var(--radius-4);font-size:var(--font-size-c3);font-weight:500;line-height:1.5;background:var(--purple-50);color:var(--purple-600);white-space:nowrap}
+  /* Description (Figma Text/Description 1624:148213) — * 불릿 + var(--size-12) Medium var(--neutral-500) · 텍스트 바로 아래 */
+  .inote{display:flex;align-items:flex-start;gap:var(--size-2);margin-top:0;font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-500)}
+  .inote svg{flex:none;margin-top:var(--size-6)}
+  .rtabs .mdot{width:5px;height:5px;border-radius:50%;background:var(--red-400);flex:none;align-self:flex-start;margin:5px 0 0 -2px}   /* Figma Bullet(dot) var(--red-400) · 라벨 뒤 간격 2 · 위쪽 정렬 */
+  /* Monthly 원본 메일 팝업 (조회 전용) */
+  #mailModal .hm{width:760px}
+  .ml-meta{display:grid;grid-template-columns:var(--size-64) 1fr;gap:var(--size-6) var(--size-12);margin:0;padding:var(--size-12) var(--size-14);border:var(--stroke-width) solid var(--neutral-100,#e7eaf0);border-radius:var(--size-10);background:#fafbfc;font-size:var(--font-size-b4);line-height:1.5}
+  .ml-meta dt{color:var(--n500,#8a93a3);font-weight:500}
+  .ml-meta dd{margin:0;color:var(--neutral-800,#2b2f38);min-width:0;word-break:break-all}
+  .ml-meta .sj{font-weight:700}
+  .ml-src{display:flex;align-items:center;gap:var(--size-6);font-size:var(--font-size-c1);color:var(--n500,#8a93a3)}
+  .ml-src b{display:inline-flex;align-items:center;height:var(--size-20);padding:0 var(--size-6);border-radius:var(--radius-4);background:var(--primary-50);color:var(--primary-700);font-weight:600}
+  .ml-body{padding:var(--size-4) var(--size-2);font-size:var(--font-size-b4);line-height:1.7;color:var(--neutral-800,#2b2f38)}
+  .ml-body p{margin:0 0 var(--size-10)}
+  .ml-body h4{margin:var(--size-14) 0 var(--size-6);font-size:var(--font-size-b4);font-weight:700}
+  .ml-tbl{width:100%;border-collapse:collapse;font-size:var(--font-size-c1);margin:var(--size-2) 0 var(--size-10)}
+  .ml-tbl th,.ml-tbl td{border:var(--stroke-width) solid #e3e6ec;padding:var(--size-6) var(--size-8);text-align:left}
+  .ml-tbl th{background:#f5f6f8;font-weight:600;color:var(--neutral-700,#4a5160)}
+  .ml-tbl td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ml-tbl tr.hl td{background:var(--orange-40)}
+  .ml-tbl tr.hl td.nx{color:#e05a00;font-weight:700}
+  .ml-tbl tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--orange-500)}
+  .ml-att{display:inline-flex;align-items:center;gap:var(--size-6);padding:var(--size-6) var(--size-10);border:var(--stroke-width) solid #e3e6ec;border-radius:var(--radius-8);font-size:var(--font-size-c1);color:var(--neutral-700,#4a5160)}
+  .ml-ft{flex:none;display:flex;justify-content:flex-end;padding:var(--size-12) var(--size-20);border-top:var(--stroke-width) solid var(--neutral-100)}
+  .mnoti .lk:focus-visible{outline:var(--size-2) solid var(--orange-500);outline-offset:var(--size-2);border-radius:var(--size-2)}
+  .info li .bl{width:var(--size-2);height:var(--size-2);border-radius:50%;background:var(--neutral-700);margin-top:9px;flex:none}
+  .mtr{display:grid;grid-template-columns:var(--size-28) var(--size-36) var(--size-40) minmax(0,916fr) minmax(150px,200fr);align-items:stretch;min-height:var(--size-36);box-shadow:inset 0 -1px 0 var(--neutral-100);position:relative;background:var(--common-100)}
+  .mtr.head{min-height:var(--size-28);box-shadow:inset 0 -1px 0 var(--neutral-100);background:linear-gradient(90deg,var(--transparent-purple-300-2),var(--transparent-purple-300-2)),linear-gradient(90deg,var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--neutral-20);font-size:var(--font-size-c1);font-weight:500;color:var(--neutral-700)}
+  .mtr.head .c{padding:0 var(--size-4);white-space:nowrap}
+  .mtr:not(.head):nth-of-type(odd){background:var(--neutral-5)}
+  .mtr.chk{background:var(--transparent-primary-400-8)!important}
+  .mtr .c{padding:0 var(--size-8)}
+  .mtr .c:first-child,.mtr .c:nth-child(2),.mtr .c:nth-child(3){padding:0}
+  .mtr [data-mhandle]{cursor:grab}
+  .mtr [data-mhandle]:hover .drag{background-image:radial-gradient(circle,var(--primary-400) 1px,transparent 1.3px)}
+  .mtr.drag-src{opacity:.35}
+  .mtr.drop-before{box-shadow:inset 0 var(--size-2) 0 var(--primary-500),inset 0 -1px 0 var(--neutral-100)}
+  .mtr.drop-after{box-shadow:inset 0 -2px 0 var(--primary-500)}
+  [data-mcb],[data-mcball]{cursor:pointer}
+  [data-mcb]:hover,[data-mcball]:hover{border-color:var(--primary-400)}
+  .mempty{padding:var(--size-16);text-align:center;color:var(--neutral-400);font-size:var(--font-size-c1);box-shadow:inset 0 -1px 0 var(--neutral-100)}
+  /* 단일 날짜 Input (Figma 841:502014 · Input datepicker 싱글형) */
+  .mcell{position:relative;width:100%}
+  .mdate{height:var(--size-28);width:100%;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-6);background:var(--common-100);display:flex;align-items:center;gap:var(--size-6);padding:var(--size-4) var(--size-8);transition:border-color .15s,box-shadow .15s}
+  .mdate:hover{border-color:var(--neutral-250)}
+  .mdate.active{border-color:var(--primary-500);box-shadow:0 0 0 var(--size-2) rgba(102,132,255,.12)}
+  .mdate.err{border-color:var(--red-500);box-shadow:0 0 0 var(--size-2) rgba(242,47,47,.12)}
+  .mdate input{flex:1;min-width:0;border:0;background:none;padding:0;margin:0;outline:none;font-family:inherit;font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-700)}
+  .mdate input::placeholder{color:var(--neutral-400);font-weight:400}
+  .mdate .mclr,.mdate .mcal{flex:none;width:var(--size-10);height:var(--size-10);border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative}
+  .mdate .mclr::after,.mdate .mcal::after{content:"";position:absolute;inset:-5px}
+  .mdate .mclr{display:none}
+  .mdate.active .mclr.has,.mdate:hover .mclr.has{display:flex}
+  .mdate .mclr:hover,.mdate .mcal:hover{opacity:.7}
+  .mdef{flex:none;font-size:var(--font-size-c3);font-weight:500;color:var(--neutral-400);pointer-events:none;white-space:nowrap}
+  .dp.ms-dp{left:auto;right:0;width:276px;top:calc(100% + var(--size-4))}
+  .ms-dp .dp-ym{gap:var(--size-6)}   /* Figma 841:502425: 연·월 간격 6 · 텍스트↔화살표 4 · 좌우 화살표 8×8 */
+  .ms-dp .dp-sel{gap:var(--size-4)}
+  .ms-dp .dp-nav svg{display:block}
+
+  /* ===== 반응형: 컨테이너가 줄어들면 표 칸이 Figma 폭 비율대로 축소 ===== */
+  .tr > .c,.tr2 > .c,.mtr > .c{min-width:0}
+  .tr.head .c,.tr2.head .c,.mtr.head .c{white-space:normal;word-break:keep-all;text-align:center;line-height:1.3;padding-top:var(--size-4);padding-bottom:var(--size-4)}
+  .inp,.sb-trig,.as-trig,.mdate,.sel2,.ta{min-width:0}
+  .tr > .c.dcell{padding:0 var(--size-8)}   /* Figma 34:731861 Table/Cell px 8 (행 var(--size-36) 안에서 var(--size-28) Input 세로 가운데) / Input/Multi: 5px 9px · gap 10 · item gap 4 */
+  .dates .dinp{text-overflow:ellipsis}
+  .count{white-space:nowrap;font-size:clamp(11px,1vw,13px)}
+  .tr2 .c{overflow:hidden}
+  .tr2 .c:has(.as-pop){overflow:visible}
+  .tag{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+
+
+  /* ===== toast ===== */
+  .toast{position:absolute;left:50%;top:var(--size-10);width:max-content;min-width:min(580px,calc(100% - var(--size-48)));max-width:calc(100% - var(--size-48));transform:translate(-50%,-8px);opacity:0;pointer-events:none;background:var(--transparent-black-80);backdrop-filter:blur(var(--size-2));color:var(--common-100);border-radius:var(--radius-12);padding:var(--size-12) var(--size-16);display:flex;align-items:center;gap:var(--size-6);transition:all .2s;z-index:40}
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .toast p{flex:1;min-width:0;font-size:var(--font-size-t3);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* 토스트 문구 한 줄 고정 (넘치면 말줄임 · 전체 문구는 title) */
+  .toast > span,.toast .more{flex:none;white-space:nowrap}
+  .toast .more{display:flex;align-items:center;gap:var(--size-2);font-size:var(--font-size-b4);font-weight:500;color:var(--neutral-300);background:none;border:0;padding:0}
+  .toast .more img{transform:rotate(90deg)}
+  .toast .okdot{width:var(--size-14);height:var(--size-14);border-radius:50%;background:var(--green-500);display:flex;align-items:center;justify-content:center}
+
+
+  /* ===== 변경 이력 · 설정 확정 팝업 (Figma 919:593249 — 1053:631223 / 919:593251) ===== */
+  .hm-dim{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:var(--bg-common-dimmed)}
+  .hm-dim.show{display:flex;animation:hmFade .15s ease}
+  @keyframes hmFade{from{opacity:0}to{opacity:1}}
+  .hm{width:1000px;max-width:calc(100vw - var(--size-40));max-height:calc(100vh - var(--size-80));background:var(--common-100);border-radius:var(--radius-20);display:flex;flex-direction:column;overflow:hidden}
+  /* Popup/Header — Bg/Popup/Header */
+  .hm-hd{flex:none;display:flex;flex-direction:column;gap:var(--size-10);padding-top:var(--size-16);background:linear-gradient(90deg,var(--transparent-primary-700-6),var(--transparent-primary-700-6)),var(--primary-50);border-bottom:var(--stroke-width) solid var(--neutral-100)}
+  .hm-hd .bar{display:flex;align-items:flex-start;gap:var(--size-8);padding:0 var(--size-20) var(--size-10)}
+  .hm-hd .tl{flex:1;min-width:0;display:flex;align-items:center;gap:var(--size-6)}
+  .hm-hd h3{margin:0;font-size:var(--font-size-t2);font-weight:700;line-height:1.3;color:var(--primary-700);white-space:nowrap}
+  .hm-x{flex:none;width:var(--size-24);height:var(--size-24);border:0;border-radius:var(--radius-6);background:none;padding:0;display:flex;cursor:pointer}
+  .hm-x img{width:var(--size-24);height:var(--size-24)}
+  .hm-x:focus-visible,.hr:focus-visible,.htab:focus-visible,.cf-ft button:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:-2px}
+  .hm-bd{flex:1;min-height:0;overflow:auto;padding:var(--size-16) var(--size-20) var(--size-20);display:flex;flex-direction:column;gap:var(--size-8)}
+  /* Tab/Item/Round */
+  .htabs{display:flex;gap:var(--size-4);flex-wrap:wrap}
+  .htab{height:var(--size-28);padding:var(--size-4) var(--size-10);border:0;border-radius:var(--radius-24);background:var(--primary-50);font:inherit;font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-400);cursor:pointer;white-space:nowrap}
+  .htab:hover{color:var(--neutral-600)}
+  .htab.on{background:var(--primary-400);color:var(--common-100)}
+  /* Info/Card/Primary */
+  .hinfo{display:flex;gap:var(--size-4);align-items:flex-start;margin:0;padding:var(--size-6) var(--size-10);border-radius:var(--radius-6);background:var(--primary-20);font-size:var(--font-size-c1);font-weight:600;line-height:1.5;color:var(--neutral-700)}
+  .hinfo img{flex:none;width:var(--size-10);height:var(--size-10);margin-top:var(--size-4)}
+  .hinfo b{font-weight:600;color:var(--primary-500)}
+  .hsec{display:flex;flex-direction:column;gap:var(--size-4)}
+  .httl{display:flex;align-items:center;gap:var(--size-6);margin:0;white-space:nowrap;font-size:var(--font-size-b4);line-height:1.5}
+  .httl > b{font-weight:600;color:var(--neutral-800)}
+  .httl i{width:1px;height:var(--size-10);background:var(--neutral-200)}
+  .httl span{font-weight:500;color:var(--neutral-500)}
+  .httl span b{font-weight:600;color:var(--primary-500)}
+  /* Table — 변경 이력: 38 / 122 / 1fr / 103 / 260 / 26 (모달 1000px) · 설정 확정: 36 / 100 / 302 / 148 / 26 / 148 */
+  .hgrid{display:grid;grid-template-columns:38px 122px minmax(0,1fr) 103px 180px 26px;align-items:stretch}   /* Figma 1053:631223 (800): 38/122/291/103/180/26 */
+  .cgrid{display:grid;grid-template-columns:var(--size-36) 77px minmax(0,1fr) 160px 26px 160px;align-items:stretch}    /* Figma 1308:133630: 36/77/1fr/160/26/160 */
+  .hhead{position:sticky;top:-16px;z-index:1;min-height:var(--size-28);background:linear-gradient(90deg,var(--transparent-purple-300-2),var(--transparent-purple-300-2)),linear-gradient(90deg,var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--neutral-20);font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-700)}
+  .hhead > span{display:flex;align-items:center;justify-content:center;padding:0 var(--size-8);border-bottom:var(--stroke-width) solid var(--neutral-100)}
+  .hr{width:100%;min-height:var(--size-36);border:0;background:none;padding:0;text-align:left;font:inherit;font-size:var(--font-size-b4);line-height:1.5;color:var(--neutral-700);cursor:pointer}
+  .hr > span,.cfr > span{display:flex;align-items:center;min-width:0;padding:0 var(--size-8);border-bottom:var(--stroke-width) solid var(--neutral-100)}
+  .hrow:nth-child(even) .hr > span,.cfr:nth-child(even) > span{background:var(--neutral-5)}
+  .hrow .hr:hover > span{background:var(--neutral-10)}
+  .hrow.open .hr > span{background:var(--transparent-primary-400-8);border-bottom-color:transparent;font-weight:600}
+  .hc.no{justify-content:center}
+  .hc.at{justify-content:center;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .hc.sum{font-weight:500}
+  .hc.sum .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .hc.kd{justify-content:center}
+  .hc.by{justify-content:center;font-weight:500;white-space:nowrap}
+  .hc.by .tx{overflow:hidden;text-overflow:ellipsis}
+  .hrow.open .hc{font-weight:600}
+  .hc.chev{justify-content:center;padding:0}
+  .hc.chev svg{display:block;transform:scaleY(-1)}
+  .hrow.open .hc.chev svg{transform:none}
+  /* 구분 Tag — 세트 구분(변경 / Monthly 감지반영 / 초기 세팅) · 변경 유형(단계기간 / Baseline / Open / 점검항목) */
+  .hk,.htag{flex:none;display:inline-flex;align-items:center;gap:var(--size-2);height:var(--size-18);padding:var(--size-2) var(--size-6);border-radius:var(--radius-4);font-size:var(--font-size-c3);font-weight:500;line-height:1.5;white-space:nowrap}
+  .hk.chg{background:var(--red-50);color:var(--red-500)}
+  .hk.mon{background:var(--yellow-100);color:var(--yellow-600)}
+  .hk.ini{background:var(--neutral-80);color:var(--neutral-500)}
+  .htag svg{flex:none;display:block}
+  .htag.k-period{background:var(--cyan-50);color:var(--cyan-500)}
+  .htag.k-base{background:var(--orange-50);color:var(--orange-500)}
+  .htag.k-open{background:var(--red-50);color:var(--red-500)}
+  .htag.k-item{background:var(--green-50);color:var(--green-600)}
+  /* 펼침 상세 (세트 → 개별 변경 내역 + 변경 사유) */
+  .hdet{padding:0 var(--size-16) var(--size-12);background:var(--transparent-primary-400-8);border-bottom:var(--stroke-width) solid #e2e7f4}
+  .hdbox{display:flex;flex-direction:column;gap:var(--size-8);padding:var(--size-8) var(--size-12);border:var(--stroke-width) solid var(--primary-100);border-radius:var(--radius-8);background:var(--common-100)}
+  .hchl{display:flex;flex-direction:column}
+  .hch{display:flex;align-items:center;flex-wrap:wrap;gap:var(--size-4) var(--size-6);min-height:var(--size-20);font-size:var(--font-size-b4);font-weight:500;line-height:1.5}
+  .hch + .hch{margin-top:var(--size-6);padding-top:var(--size-6);border-top:1px dashed var(--neutral-150)}
+  .hch .lb{color:var(--neutral-800)}
+  .hch .vl{display:inline-flex;align-items:center;gap:var(--size-4);font-variant-numeric:tabular-nums}
+  .hch .bf{color:var(--neutral-500)}
+  .hch .af,.hch .nw{font-weight:600;color:var(--primary-500)}
+  .hch .del,.cfr .del{font-weight:600;color:var(--red-500)}
+  .hch svg,.cfr svg{flex:none;display:block}
+  .hrsn{display:flex;flex-direction:column;gap:var(--size-6);padding-top:var(--size-8);border-top:var(--stroke-width) solid var(--neutral-150)}
+  .hrsn .t{margin:0;font-size:var(--font-size-b4);font-weight:600;line-height:1.3;color:var(--neutral-800)}
+  .hrsn .v{margin:0;height:var(--size-40);padding:var(--size-8) var(--size-14);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8);background:var(--neutral-40);font-size:var(--font-size-b3);font-weight:500;line-height:var(--size-24);color:var(--neutral-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* Figma 1076:644362 Input(disabled) var(--size-40) · 1줄 말줄임 */
+  /* 변경 이력 · 설정 확정 팝업: 높이 고정 · 넘치면 본문 스크롤 */
+  /* 변경 이력 조회: 800×700 고정 · 목록은 남은 높이를 채우고 넘치면 목록 안에서 스크롤 */
+  #histModal .hm{width:800px;height:min(730px, calc(100vh - var(--size-40)))}   /* Figma 1053:631223 800×730 (Header 51 · body 604 · Popup/Bottom 75) */
+  #histModal .hm-bd{overflow:hidden}
+  #histModal .hsec{flex:1;min-height:0}
+  #histModal .hsec > div{flex:1;min-height:0;display:flex;flex-direction:column}
+  /* 스크롤바 미노출 (휠·키보드 스크롤은 유지) · 헤더/목록 열 정렬 위해 gutter 제거 */
+  #histList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  #histList
+  #cfModal .hm{width:800px;max-height:calc(100vh - var(--size-80))}   /* 설정 확정: Figma 1308:134312 — 높이는 변경 건수에 맞춰 자동 (1건 481 · 3건 553) · 넘치면 본문 스크롤, 하단 버튼 고정 */
+  #cfModal .hm-bd{flex:0 1 auto}
+  .cfr .no{font-weight:400}
+  .hempty{padding:var(--size-40) 0;text-align:center;color:var(--neutral-400);font-size:var(--font-size-c1);border-bottom:var(--stroke-width) solid var(--neutral-100)}
+  /* 변경 이력 없음 — EmptyState (Figma 1326:152202 / 1326:153131) */
+  .hnodata{height:208px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--size-4);padding:21px;border:var(--stroke-width) solid var(--neutral-100);border-radius:var(--radius-12);background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-5)}
+  .hnodata .ic{width:var(--size-40);height:var(--size-40);display:flex;align-items:center;justify-content:center}
+  .hnodata .ic i{width:var(--size-28);height:var(--size-28);border-radius:var(--size-40);display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-100)}
+  .hnodata .ic svg{display:block}
+  .hnodata p{margin:0;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--neutral-500);text-align:center;white-space:nowrap}
+  #histModal.nodata .hhead,#cfModal.nodata .hhead{display:none}
+  #histModal.none .hm{height:auto}   /* 이력 0건: 높이 자동 · 하단 버튼 미노출 */
+  #histModal.none .cf-ft{display:none}
+  /* 설정 확정 · 변경 내용 확인 */
+  .cfr{min-height:var(--size-36);font-size:var(--font-size-b4);line-height:1.5;color:var(--neutral-700)}
+  .cfr .no{justify-content:center}
+  .cfr .kd{justify-content:center}
+  .cfr .tx{font-weight:500;word-break:keep-all;overflow-wrap:anywhere}
+  .cfr .bf,.cfr .af,.cfr .nw{justify-content:center;font-weight:600;font-variant-numeric:tabular-nums;text-align:center}
+  .cfr .af,.cfr .nw{color:var(--primary-500)}
+  .cfr .ar{justify-content:center;padding:0}
+  .cf-rsn{display:flex;flex-direction:column;gap:var(--size-6);margin-top:0;padding-top:var(--size-8);border-top:var(--stroke-width) solid var(--neutral-150)}
+  .cf-rsn .t{font-size:var(--font-size-b4);font-weight:600;line-height:1.5;color:var(--neutral-800)}
+  .cf-rsn .t em{font-style:normal;color:var(--red-500);margin-left:var(--size-2)}
+  .cf-guide{margin:0;padding:var(--size-6) var(--size-12);border-radius:var(--radius-8);background:var(--neutral-20);list-style:none;font-size:var(--font-size-c1);line-height:1.5;color:var(--neutral-700)}
+  .cf-guide li{position:relative;padding-left:var(--size-6)}
+  .cf-guide li::before{content:"";position:absolute;left:0;top:var(--size-8);width:var(--size-2);height:var(--size-2);border-radius:1px;background:var(--neutral-700)}
+  .cf-guide em{font-style:normal;color:var(--red-500)}
+  .cf-rsn textarea{display:block;width:100%;height:100px;box-sizing:border-box;padding:var(--size-8) var(--size-14);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8);background:var(--common-100);font:inherit;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--neutral-700);resize:none;outline:none}
+  .cf-rsn textarea::placeholder{color:var(--neutral-400)}
+  .cf-rsn textarea:focus{border-color:var(--primary-400)}
+  .cf-rsn textarea.err{border-color:var(--red-500)}
+  .cf-err{margin:0;font-size:var(--font-size-c1);line-height:1.5;color:var(--red-500)}
+  .cf-ft{flex:none;display:flex;justify-content:center;gap:var(--size-8);padding:var(--size-10) var(--size-20) var(--size-16);border-top:var(--stroke-width) solid var(--neutral-100)}
+  .cf-ft button{width:165px;height:var(--size-48);border-radius:var(--radius-8);font:inherit;font-size:var(--font-size-t3);font-weight:600;line-height:1.5;cursor:pointer}
+  .cf-ft .b-cancel{border:var(--stroke-width) solid var(--neutral-200);background:var(--common-100);color:var(--neutral-700)}
+  .cf-ft .b-cancel:hover{background:var(--neutral-20)}
+  .cf-ft .b-ok{border:0;background:linear-gradient(100deg,var(--primary-400) 0%,var(--primary-500) 100%);color:var(--common-100)}
+  .cf-ft .b-ok:hover:not(:disabled){filter:brightness(.96)}
+  .cf-ft .b-ok:disabled{background:var(--neutral-100);color:var(--neutral-400);cursor:not-allowed}   /* Figma 1308:135734 Bg/Button/Disabled — 사유 미입력 */
+  /* ===== 변경 이력 아코디언 안 · 변경 사유 인라인 수정 (Figma 919:593251 변경 사유 입력부 재사용) ===== */
+  .hrsn .th{display:flex;align-items:center;gap:var(--size-6)}
+  .hrsn .th .t{flex:1}
+  .hrsn .meta{font-size:var(--font-size-c2);font-weight:500;color:var(--neutral-400);white-space:nowrap}
+  .hrsn .ed{flex:none;height:var(--size-24);padding:0 var(--size-8);border:var(--stroke-width) solid var(--neutral-200);border-radius:var(--radius-4);background:var(--common-100);font:inherit;font-size:var(--font-size-c2);font-weight:600;color:var(--neutral-700);cursor:pointer;display:inline-flex;align-items:center;gap:var(--size-4)}
+  .hrsn .ed:hover{background:var(--neutral-20)}
+  .hrsn .ed:focus-visible,.hrsn .acts button:focus-visible{outline:var(--size-2) solid var(--primary-400);outline-offset:1px}
+  .hrsn .t em{font-style:normal;color:var(--red-500);margin-left:var(--size-2)}
+  .hrsn textarea{display:block;width:100%;height:100px;box-sizing:border-box;padding:var(--size-8) var(--size-14);border:var(--stroke-width) solid var(--primary-400);border-radius:var(--radius-8);background:var(--common-100);font:inherit;font-size:var(--font-size-b3);line-height:1.5;color:var(--neutral-800);resize:none;outline:none;box-shadow:0 0 0 var(--size-2) rgba(102,132,255,.12)}
+  .hrsn textarea::placeholder{color:var(--neutral-400)}
+  .hrsn textarea.err{border-color:var(--red-500);box-shadow:0 0 0 var(--size-2) rgba(242,47,47,.12)}
+  .hrsn .foot{display:flex;align-items:center;gap:var(--size-8)}
+  .hrsn .cnt{flex:1;font-size:var(--font-size-c2);color:var(--neutral-400)}
+  .hrsn .acts{display:flex;gap:var(--size-4)}
+  .hrsn .acts button{height:var(--size-28);padding:0 var(--size-12);border-radius:var(--radius-6);font:inherit;font-size:var(--font-size-c1);font-weight:600;cursor:pointer}
+  .hrsn .acts .c{border:var(--stroke-width) solid var(--neutral-200);background:var(--common-100);color:var(--neutral-700)}
+  .hrsn .acts .s{border:0;background:linear-gradient(100deg,var(--primary-400) 0%,var(--primary-500) 100%);color:var(--common-100)}
+  .hrsn .acts .s:hover{filter:brightness(.96)}
+  .hrsn.editing{gap:var(--size-6)}
+  .hrsn .v.saved{animation:rsnSaved 1.4s ease}
+  @keyframes rsnSaved{0%,35%{background:var(--green-50);border-color:#9be3d2}100%{background:var(--neutral-40);border-color:var(--neutral-150)}}
+  /* ===== Monthly 감지 변경: 화면 안에서 반영 (모달은 조회·확정만) ===== */
+  .mpend{display:flex;align-items:center;gap:var(--size-8);margin-top:var(--size-8);padding:var(--size-8) var(--size-12);border:var(--stroke-width) solid var(--orange-200);border-radius:var(--radius-8);background:var(--orange-40);scroll-margin:var(--size-80)}
+  .mpend.done{border-color:#c7d2ff;background:var(--primary-20)}
+  .mpend .pk{flex:none;height:var(--size-18);padding:var(--size-2) var(--size-6);border-radius:var(--radius-4);background:var(--yellow-100);color:var(--yellow-600);font-size:var(--font-size-c3);font-weight:600;display:inline-flex;align-items:center}
+  .mpend.done .pk{background:var(--primary-100);color:var(--primary-500)}
+  .mpend .pt{flex:1;min-width:0;font-size:var(--font-size-b4);font-weight:500;line-height:1.5;color:var(--orange-800)}
+  .mpend.done .pt{color:var(--neutral-700)}
+  .mpend .pt b{font-weight:600}
+  .mpend .pt .v{font-variant-numeric:tabular-nums}
+  .mpend .pt .v i{font-style:normal;color:var(--neutral-400);margin:0 var(--size-4)}
+  .mpend .pt .v em{font-style:normal;font-weight:600;color:var(--primary-500)}
+  .mpend .bs{display:flex;gap:var(--size-4);flex:none}
+  .mpend.flash,.mnoti.flash{animation:mpFlash 1.4s ease}
+  @keyframes mpFlash{0%,35%{box-shadow:0 0 0 3px rgba(255,115,0,.25)}100%{box-shadow:none}}
+  .mtr.det{background:var(--orange-50)!important}   /* Monthly 감지 행: 셀 영역 Detected 음영 (Figma 841:500711 · Orange/50 var(--orange-50)) */
+  .mtr.chg{background:var(--green-50)!important}   /* Monthly 반영 후 행: Green 음영 (Figma 1568:741247 · var(--green-50)) */
+  /* Monthly 감지 미처리 합의 계획일: 포커싱 — 테두리 var(--red-400) + 값 뒤 빨간 점 5px (Figma 1635:706817) */
+  .mdate.det:not(.active){border-color:var(--red-400)}
+  .mdate.det input{flex:none;width:calc(var(--n,10) * .92ch)}
+  @supports (field-sizing:content){ .mdate.det input{field-sizing:content;width:auto;min-width:1ch} }
+  .mdate .ndot{flex:none;align-self:flex-start;width:5px;height:5px;margin:5px auto 0 -4px;border-radius:50%;background:var(--red-400)}
+  .mtr.v.chg .vt{font-weight:400;color:var(--neutral-700)}   /* Detected 셀 텍스트: 13px Regular var(--neutral-700) */
+  .mchg{flex:none;height:var(--size-16);padding:1px 5px;border-radius:var(--radius-4);background:var(--yellow-100);color:var(--yellow-600);font-size:var(--font-size-c3);font-weight:600;line-height:1.4;white-space:nowrap}
+  .btn.pulse{animation:btnPulse 1.2s ease 2}
+  @keyframes btnPulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 var(--size-4) rgba(61,99,255,.25)}}
+  /* 변경 이력(조회 전용) 상단 안내 — 이동만, 편집 X */
+  .hpend{flex:none;display:flex;align-items:center;gap:var(--size-8);padding:var(--size-8) var(--size-12);border:var(--stroke-width) solid #ffd9a8;border-radius:var(--radius-8);background:#fff8ee}
+  .hpend .pk{flex:none;height:var(--size-18);padding:var(--size-2) var(--size-6);border-radius:var(--radius-4);background:var(--yellow-100);color:var(--yellow-600);font-size:var(--font-size-c3);font-weight:600;display:inline-flex;align-items:center}
+  .hpend .pt{flex:1;min-width:0;font-size:var(--font-size-b4);font-weight:500;color:var(--neutral-700)}
+  .hpend .pt span{color:var(--neutral-500);font-weight:400}
+  .hpend .lk{flex:none;border:0;background:none;padding:0;font:inherit;font-size:var(--font-size-c1);font-weight:600;color:var(--primary-500);cursor:pointer;display:inline-flex;align-items:center;gap:var(--size-2)}
+  .hpend .lk:hover{text-decoration:underline}
+/* [가이드] DataTable 셀 세로 정렬 Top — README §6 · DESIGN_LIBRARY §4.7 */
+.tr2:not(.head) > .c{align-items:flex-start}
+/* [가이드] Button Radius/6R — DESIGN_LIBRARY §4.3 Button */
+.btn{border-radius:var(--radius-6)}
+/* [가이드] Toast 580 고정 · Container 상단 10 가운데 — README §5 */
+.toast{width:calc(var(--size-80) * 7 + var(--size-20));min-width:0}

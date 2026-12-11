@@ -1,0 +1,30 @@
+{
+  "name": "[수행RM]설정>단계・점검항목 설정",
+  "product": "수행RM",
+  "depth": ["설정", "단계・점검항목 설정"],
+  "type": "워싱",
+  "status": "확정",
+  "frozen": true,
+  "figma": {
+    "file": "DATKVnRygrMzvAE8HXMabn",
+    "node": "18:491505",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491505",
+    "states": {"편집(edit)": "18:491505", "조회(view)": "89:499894", "변경 이력 팝업": "919:593249"}
+  },
+  "source": "checklist_v13_confirm.html (HTML 프로토타입, 2026-12-07)",
+  "layout_commit": "a8a04b3",
+  "build": {
+    "title": "수행RM › 설정_단계・점검항목 설정_washed_261211",
+    "slot_label": "설정 › 단계・점검항목 설정",
+    "header_tab": "설정",
+    "htit_badge": "O/R 프로젝트",
+    "wrap_result_container": true
+  },
+  "test_params": ["?chat=open"],
+  "links": [{"trigger": "설정 탭 › PM Monthly / 직책자 Dashboard 설정", "to": "[수행RM]설정>PM Monthly / 직책자 Dashboard 설정"}],
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "history": [
+    {"date": "2026-12-11", "note": "최초 저장 — 원본 값 토큰화(정확히 같은 값만), 셀 Top 정렬 · 버튼 6R · Toast 580 · 팝업 그림자 제거 · 여백 중복 제거. src/wash.py 는 raw 원본(source_copy) 기준 변환 스크립트(참고용)"}
+  ]
+}

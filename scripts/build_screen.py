@@ -16,7 +16,9 @@ def build(folder):
     meta = json.load(open(os.path.join(folder, 'screen.json'), encoding='utf-8'))
     src_dir = os.path.join(folder, 'src')
     sys.path.insert(0, src_dir)
-    from icons import ICONS  # noqa: E402  (화면별 아이콘 사본)
+    ICONS = {}
+    if os.path.exists(os.path.join(src_dir, 'icons.py')):
+        from icons import ICONS  # noqa: E402  (화면별 아이콘 사본)
     src = subprocess.run(['git', '-C', ROOT, 'show', f'{meta["layout_commit"]}:layout/aipmo_layout_template.html'],
                          check=True, capture_output=True).stdout.decode('utf-8')
     rd = lambda n: open(os.path.join(src_dir, n), encoding='utf-8').read()
@@ -29,7 +31,14 @@ def build(folder):
     i = src.index(m) + len(m); j = src.index('</style>', i)
     src = src[:j] + '\n' + css + '\n' + src[j:]
     a = src.index('<!-- ===== [작업 슬롯] Result Container'); b = src.index('<!-- ===== [작업 슬롯 끝] ===== -->')
+    if meta['build'].get('wrap_result_container'):
+        html = f'<section class="ResultContainer" id="resultContainer" aria-label="{meta["build"]["header_tab"]}">\n' + html + '\n</section>\n'
     src = src[:a] + f'<!-- ===== [작업 슬롯] Result Container — {meta["build"]["slot_label"]} ===== -->\n' + html + src[b:]
+    badge = meta['build'].get('htit_badge')
+    if badge:
+        t = '<span class="tx">포스코ICT 스마트팩토리 AI 통합 플랫폼</span>'
+        assert src.count(t) == 1
+        src = src.replace(t, t + f'\n        <span class="badge-or">{badge}</span>')
     tab_label = meta['build'].get('header_tab')
     if tab_label:
         ht0 = re.search(r'<div class="Header-Tab" role="tablist".*?</div>', src, re.S).group(0)
@@ -39,7 +48,8 @@ def build(folder):
                f'<span class="Header-Item-Tab__text" data-text="{tab_label}">{tab_label}</span></button>')
         src = src.replace(ht0, '<div class="Header-Tab" role="tablist" aria-label="화면 탭"><span class="Header-Tab__indicator" aria-hidden="true"></span>' + home2 + tab + '</div>')
     k = src.rindex('</body>')
-    src = src[:k] + '<script>\nwindow.WASH_ICON = ' + json.dumps(ICONS, ensure_ascii=False) + ';\n' + js + '\n</script>\n' + src[k:]
+    icons_js = ('window.WASH_ICON = ' + json.dumps(ICONS, ensure_ascii=False) + ';\n') if ICONS else ''
+    src = src[:k] + '<script>\n' + icons_js + js + '\n</script>\n' + src[k:]
     src = re.sub(r'<title>.*?</title>', f'<title>{meta["build"]["title"]}</title>', src, count=1)
     return meta, src
 
