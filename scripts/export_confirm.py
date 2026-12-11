@@ -3,7 +3,7 @@
 
   python3 scripts/export_confirm.py                      # 모든 저장 화면
   python3 scripts/export_confirm.py "<화면 폴더 또는 Figma 이름 일부>" [...]
-  옵션: --out <폴더>  (기본 ~/Downloads/AiPMO_컨펌_YYMMDD) · --no-repo (저장소에 넣지 않음)
+  옵션: --out <폴더>  (기본 ~/Downloads/AiPMO_컨펌_YYMMDD) · --no-repo (저장소에 넣지 않음) · --no-open (Finder 창 안 띄움)
 
 - 저장소: confirm/YYMMDD/{screens 와 같은 폴더 구조}/<파일> + confirm/YYMMDD/_컨펌목록.md → 커밋 · 푸시해 공유
 
@@ -24,7 +24,7 @@ if '--out' in args:
 today = datetime.date.today().strftime('%y%m%d')
 out = out or os.path.expanduser(f'~/Downloads/AiPMO_컨펌_{today}')
 to_repo = '--no-repo' not in args
-args = [a for a in args if a != '--no-repo']
+args = [a for a in args if a not in ('--no-repo', '--no-open')]
 repo_out = os.path.join(ROOT, 'confirm', today)
 
 metas = []
@@ -62,4 +62,9 @@ if to_repo:
     os.makedirs(repo_out, exist_ok=True)
     open(os.path.join(repo_out, '_컨펌목록.md'), 'w', encoding='utf-8').write(LIST)
     print('→', os.path.relpath(repo_out, ROOT), '(저장소 · 커밋 후 푸시)')
+# Finder 로 결과 폴더 열기 (--no-open 으로 끔)
+if '--no-open' not in sys.argv and sys.platform == 'darwin':
+    import subprocess
+    for d in ([repo_out] if to_repo else []) + [out]:
+        subprocess.run(['open', d])
 sys.exit(1 if fail else 0)

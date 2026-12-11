@@ -21,4 +21,4 @@ UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/ind
 - 저장된 화면을 고쳐야 하면 고치기 전에 화면 이름과 바꿀 내용을 말하고 사용자에게 다시 묻는다.
 - 화면은 하나씩 완성해 이어 붙여 전체 프로토타입을 만든다. 화면 사이 이동은 각 화면 `screen.json`에 적는다.
 - 모든 워싱 화면 · 디자인 화면은 요소가 깨지지 않게 **인라인 단일 파일**로 저장 · 전달한다 (폰트 · 아이콘 · 이미지 · CSS · JS를 HTML 안에 넣고 외부 경로 · CDN을 쓰지 않음). 저장 · 전달 전 `python3 scripts/check_inline.py <html>`로 외부 참조 0건을 확인한다.
-- 「고객용 컨펌요청용 파일로 만들어줘」(컨펌용 · 컨펌 보내기용 내보내기) 요청은 묻지 않고 `python3 scripts/export_confirm.py [화면]`로 인라인 단일 파일을 만들어 저장소 `confirm/YYMMDD/`(screens와 같은 폴더 구조)와 `~/Downloads/AiPMO_컨펌_YYMMDD/`에 넣고, 커밋한 뒤 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin feat/screens-archive docs/design-md-1211`)을 안내한다 (screens/README.md 규칙 5).
+- 「고객용 컨펌요청용 파일로 만들어줘」(컨펌용 · 컨펌 보내기용 내보내기) 요청은 묻지 않고 `python3 scripts/export_confirm.py [화면]`로 인라인 단일 파일을 만들어 저장소 `confirm/YYMMDD/`(screens와 같은 폴더 구조)와 `~/Downloads/AiPMO_컨펌_YYMMDD/`에 넣고 두 폴더를 Finder 창으로 연 뒤, 커밋하고 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin feat/screens-archive docs/design-md-1211`)을 안내한다 (screens/README.md 규칙 5).

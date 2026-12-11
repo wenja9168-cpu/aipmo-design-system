@@ -38,6 +38,7 @@
    - `python3 scripts/export_confirm.py` — 모든 저장 화면, 또는 `python3 scripts/export_confirm.py "<화면 이름 일부>"` — 지정 화면.
    - 결과 ① 저장소: `confirm/YYMMDD/` 아래 `screens/`와 같은 폴더 구조로 `[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `confirm/YYMMDD/_컨펌목록.md` → 커밋 후 푸시 명령을 안내합니다.
    - 결과 ② 다운로드: `~/Downloads/AiPMO_컨펌_YYMMDD/` (같은 파일 + `_컨펌목록.md` — 목록은 내부용, 고객에게는 HTML만 보냄).
+   - 끝나면 두 폴더(저장소 `confirm/YYMMDD/`, 다운로드)를 Finder 창으로 엽니다.
    - 내보내기 전에 인라인 검사를 하고, 외부 참조가 있으면 내보내지 않습니다. 내보낸 뒤 인터넷을 막은 상태로 열어 폰트 · 오류를 확인합니다.
 
 ## 이어 붙이기 (전체 프로토타입)
