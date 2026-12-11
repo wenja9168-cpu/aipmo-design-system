@@ -1,0 +1,38 @@
+<section class="ResultContainer" id="resultContainer" aria-label="설정">
+  <div class="Content">
+    <div class="Content__header">
+      <div class="Text-Tit">
+        <button type="button" class="Button-Back" aria-label="뒤로">{{back}}</button>
+        <h1>설정</h1>
+      </div>
+      <div class="Tab Tab--underline-M" role="tablist" aria-label="설정 탭">
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="perm">권한 및 메일 설정</button>
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="phase">단계・점검항목 설정</button>
+        <button type="button" class="Tab-Item-Underline is-on" role="tab" aria-selected="true" data-tab="dash">PM Monthly / 직책자 Dashboard 설정</button>
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="rep">대표 사업기회 선정 및 통합</button>
+      </div>
+    </div>
+    <div id="tabDash" class="Content">
+      <div class="Container Container--setting">
+        <div class="Container__setrow">
+        <h2 class="Container__tit Container__tit--T3" id="pmSetTit">PM Monthly / 직책자 Dashboard 설정</h2>
+        <span class="Toggle-Label"><span class="Toggle-Label__text" id="pmSetLbl">설정</span><button type="button" class="ToggleSwitch ToggleSwitch--large" id="pmSwitch" role="switch" aria-checked="true" aria-labelledby="pmSetTit pmSetLbl"></button></span>
+        </div>
+        <div class="Notification Notification--warning" role="note"><span class="Notification__icon" aria-hidden="true">{{warning}}</span><p>설정을 활성화 하면 매월 <strong class="Notification__em">해당 PM에게 Monthly 작성 안내 메일이 발송</strong>되며, 작성된 보고 내용은 AI가 분석해 직책자에게 사업 현황으로 공유 됩니다.</p></div>
+      </div>
+      <div class="Container Container--col" id="mrBox">
+        <div class="Container__titrow"><div class="Container__titgroup"><span class="Icon-Box" aria-hidden="true">{{calendar}}</span><h2 class="Container__tit Container__tit--T3">월간보고 현황</h2></div><ul class="List"><li class="List__li"><span class="Bullet--small-dot" aria-hidden="true"></span>1차 보고월 말일 D-7 · 2차 다음 달 1일 · 3차 다음 달 10일(미수신 PM, PMO 참조). 메일 매핑·수동 발송은 관리자 화면에서 처리합니다.</li></ul></div>
+        <div class="Filter">
+          <div class="Year"><button type="button" class="Button--icon-assistive-small" id="mrPrev" aria-label="이전 연도">{{chevron-left}}</button><b id="mrYear"></b><button type="button" class="Button--icon-assistive-small" id="mrNext" aria-label="다음 연도">{{chevron-right}}</button></div>
+          <div class="Tab Tab--square" id="mrMonths" role="tablist" aria-label="보고월 필터"></div>
+        </div>
+        <div id="mrBody"></div>
+      </div>
+    </div>
+    <div id="tabOther" hidden>
+    </div>
+  </div>
+  <div class="Dimmed" id="washDim" hidden></div>
+  <div class="Toast-Stack" id="washToast" aria-live="polite"></div>
+  <div class="Tooltip Tooltip--white-top" id="washTip" role="tooltip" hidden></div>
+</section>

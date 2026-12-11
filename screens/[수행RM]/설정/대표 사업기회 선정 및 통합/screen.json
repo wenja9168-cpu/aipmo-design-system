@@ -1,0 +1,45 @@
+{
+  "name": "[수행RM]설정>대표 사업기회 선정 및 통합",
+  "product": "수행RM",
+  "depth": [
+    "설정",
+    "대표 사업기회 선정 및 통합"
+  ],
+  "type": "워싱",
+  "status": "확정",
+  "frozen": true,
+  "figma": {
+    "file": "DATKVnRygrMzvAE8HXMabn",
+    "node": "1809:131106",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1809-131106",
+    "states": {
+      "기본": "1809:131106",
+      "Chat Open": "1912:571037",
+      "통합 팝업": "1834:888988",
+      "워싱 결과 (반영정보)": "1933:141632",
+      "워싱 결과 (빈 상태)": "1938:143033"
+    }
+  },
+  "source": "~/Downloads/대표사업기회통합_반영정보_washed.html (2026-12-10 워싱 결과물)",
+  "layout_commit": null,
+  "build": {
+    "mode": "standalone",
+    "note": "src/screen_part.* 소스 없이 완성 HTML로 저장. build_screen.py 재빌드 대상 아님. 원본(CDN 폰트 버전)은 src/washed_261210_cdn-font.html"
+  },
+  "test_params": [
+    "#empty"
+  ],
+  "links": [],
+  "created": "2026-12-11",
+  "updated": "2026-12-11",
+  "history": [
+    {
+      "date": "2026-12-10",
+      "note": "워싱 결과물 작성 (반영정보 · 일배치)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "인라인 단일 파일로 변환 (Pretendard Variable CDN → @font-face data URI, 규칙 4) 후 screens 저장"
+    }
+  ]
+}
