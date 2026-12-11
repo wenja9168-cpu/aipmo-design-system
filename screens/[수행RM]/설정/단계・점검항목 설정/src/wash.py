@@ -109,9 +109,8 @@ GUIDE_FIX = []
 # 7-1) DataTable: 셀 세로 정렬 Top (README §6 · DESIGN_LIBRARY §4.7)
 css += "\n/* [가이드] DataTable 셀 세로 정렬 Top — README §6 · DESIGN_LIBRARY §4.7 */\n.tr2:not(.head) > .c{align-items:flex-start}\n"
 GUIDE_FIX.append('단계별 점검항목 표 셀 세로 정렬 가운데 → Top (README §6)')
-# 7-2) Button Radius/6R (DESIGN_LIBRARY §4.3 Button)
-css += "/* [가이드] Button Radius/6R — DESIGN_LIBRARY §4.3 Button */\n.btn{border-radius:var(--radius-6)}\n"
-GUIDE_FIX.append('버튼 모서리 4 → Radius/6R (§4.3 Button)')
+# 7-2) Button Radius — Size별 (DESIGN_LIBRARY §4.3, 2026-12-11 확정): 이 화면 .btn 은 xsmall(24) → Radius/4R (원본 4 유지)
+css += "/* [가이드] Button xsmall Radius/4R — DESIGN_LIBRARY §4.3 Button */\n.btn{border-radius:var(--radius-4)}\n"
 # 7-3) Result Container 안쪽 여백은 템플릿이 담당 → 화면 스크롤 영역 여백 중복 제거
 css = css.replace('.scroll{flex:1;overflow:auto;padding:var(--size-16) var(--size-24) var(--size-24)}', '.scroll{flex:1;min-height:0}')
 GUIDE_FIX.append('Result Container 안쪽 여백 중복(템플릿 + 화면) 제거 → 표준 레이아웃과 같은 위치')

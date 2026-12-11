@@ -57,6 +57,10 @@
     {
       "date": "2026-12-11",
       "note": "단계 기준일 감지 red dot 위치 Figma 34:738127 기준으로 복구 — Input 위 9 · 텍스트 끝 +2 (글자 가운데 맞춤 수정 때 위로 6px 올라갔던 것)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "버튼 Radius Size별 확정(large·medium 8R · small 6R · xsmall 4R)에 맞춰 xsmall 버튼 6R → 4R 복구 (사용자 확인). 달력 팝업 취소/확인(small)은 6R 유지"
     }
   ]
 }

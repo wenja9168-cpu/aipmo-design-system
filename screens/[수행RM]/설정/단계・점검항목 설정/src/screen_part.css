@@ -703,8 +703,8 @@
   .hpend .lk:hover{text-decoration:underline}
 /* [가이드] DataTable 셀 세로 정렬 Top — README §6 · DESIGN_LIBRARY §4.7 */
 .tr2:not(.head) > .c{align-items:flex-start}
-/* [가이드] Button Radius/6R — DESIGN_LIBRARY §4.3 Button */
-.btn{border-radius:var(--radius-6)}
+/* [가이드] Button xsmall Radius/4R — DESIGN_LIBRARY §4.3 Button */
+.btn{border-radius:var(--radius-4)}
 /* [가이드] Toast 580 고정 · Container 상단 10 가운데 — README §5 */
 .toast{width:calc(var(--size-80) * 7 + var(--size-20));min-width:0}
 
