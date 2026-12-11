@@ -278,3 +278,10 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 .Popup--modal-medium .Popup-Section__tit{font-size:var(--font-size-t4);line-height:var(--line-height-t4)}
 .Popup--modal-medium .Popup-Section__tit::before{content:none}
 .Popup--modal-medium .Popup-Section__cnt{font-size:var(--font-size-b4);line-height:var(--line-height-b4)}
+
+/* patch_1211j — 월간보고 현황 제목 줄: 위 정렬 · 안내 문장 아래 여백 1 (Figma 1981:563293) */
+#mrBox .Container__titrow{align-items:flex-start}
+#mrBox .Container__titrow > .List{margin:0;padding-bottom:var(--stroke-width)}
+
+/* patch_1211k — 안내 문장 줄높이 20 (Figma Text 20 · Bullet y9) */
+#mrBox .Container__titrow > .List .List__li{min-height:var(--size-20)}
