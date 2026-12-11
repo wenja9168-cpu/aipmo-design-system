@@ -712,5 +712,7 @@
 .inp.dates{padding-top:0;padding-bottom:0}
 .dates .it{height:100%}
 .dates .dinp{height:100%;line-height:var(--size-24)}
+/* 감지 red dot: Figma 34:738127 — Input 위 9(테두리 안쪽 8) · 숫자 윗선 높이 */
+.dates .it .ndot{margin-top:var(--size-8)}
 /* [수정 12/11] 확정 탭도 Figma 89:499894 처럼 SelectBox(small) 표시 · 선택은 잠금 */
 .ptype.ro button.mini-select:disabled .ico10{opacity:1}

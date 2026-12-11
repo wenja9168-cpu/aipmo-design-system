@@ -18,7 +18,9 @@ def sub(s, a, b, n=1):
 # 1) DatePicker 입력 글자 세로 가운데 — 입력칸을 Input 높이 전체로 두고 그 안에서 가운데
 css += ("\n/* [수정 12/11] 단계 기준일 입력 글자 세로 가운데 — 소수점 좌표에서 input 글자만 위로 반올림되던 문제 */\n"
         ".inp.dates{padding-top:0;padding-bottom:0}\n.dates .it{height:100%}\n"
-        ".dates .dinp{height:100%;line-height:var(--size-24)}\n")
+        ".dates .dinp{height:100%;line-height:var(--size-24)}\n"
+        "/* 감지 red dot: Figma 34:738127 — Input 위 9(테두리 안쪽 8) · 숫자 윗선 높이 */\n"
+        ".dates .it .ndot{margin-top:var(--size-8)}\n")
 
 # 2) 확정 탭: 프로젝트 유형 텍스트 대신 SelectBox 그대로 (변경은 [편집] 후에만 — 잠금 유지)
 css = sub(css, '.ptype.ro .mini-select{display:none}', '')
