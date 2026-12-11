@@ -20,7 +20,7 @@
     }
   },
   "source": "AiPMO_수행RM_대표사업기회통합_보고 HTML 기획서 #slide-12",
-  "layout_commit": "a8a04b3",
+  "layout_commit": "13c5c80",
   "build": {
     "title": "수행RM › 설정_PM Monthly 직책자 Dashboard 설정_washed_261211",
     "slot_label": "설정 › PM Monthly / 직책자 Dashboard 설정",
@@ -48,6 +48,10 @@
     {
       "date": "2026-12-11",
       "note": "월간보고 현황 Filter padding Figma 1975:174365 기준 (src/patch_1211c.py) — 월 탭 padding 4/10 테두리 포함(전체 41 · 1월 36), 연도 글자 폭 60 → 연도 영역 128"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "사용자 요청: 수행RM 화면은 Stepper가 눌리지 않게 — layout_commit a8a04b3 → 13c5c80 (Stepper 전체 disabled 변경만 포함)"
     }
   ],
   "links": []
