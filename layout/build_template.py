@@ -203,7 +203,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 
 CASE_JS = r'''<script>
 /* ---------- 레이아웃 케이스 ----------
-   ?layout=full|sticky  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
+   ?layout=sticky(기본)|full  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
    window.AiPMOLayout.setLayout('full') / setStepper('bid') / setChat(true) / setHeaderTab('on'|'off')
    수행(exec) 단계는 Header/Tab 자동 미노출 · ?htab=on|off 로 강제
    수행RM 화면(처음 연 단계 = 수행)은 Stepper 전체(영업·입찰·계약·수행) disabled — 눌리지 않음 */
@@ -243,7 +243,7 @@ CASE_JS = r'''<script>
     if (off) { rc.removeAttribute('role'); rc.removeAttribute('aria-labelledby'); if (!rc.hasAttribute('aria-label')) rc.setAttribute('aria-label', rc.dataset.label || '화면'); }
     else { const t = document.querySelector('.Header-Item-Tab.is-on'); rc.setAttribute('role', 'tabpanel'); if (t) rc.setAttribute('aria-labelledby', t.id); }
     window.dispatchEvent(new Event('resize')); };
-  const setLayout = m => { app.dataset.layout = (m === 'sticky') ? 'sticky' : 'full'; window.dispatchEvent(new Event('resize')); };
+  const setLayout = m => { app.dataset.layout = (m === 'full') ? 'full' : 'sticky'; window.dispatchEvent(new Event('resize')); };
   /* 수행RM 화면(처음 연 단계가 수행)이면 Stepper 고정 · 사전RM 케이스(?stepper=sales|bid|contract)는 단계 전환 가능 */
   const LOCK = (new URLSearchParams(location.search).get('stepper') || 'exec') === 'exec';
   const setStepper = c => { const a = CASES.indexOf(c); if (a < 0) return; st.dataset.stepper = c;
@@ -260,7 +260,7 @@ CASE_JS = r'''<script>
   st.addEventListener('click', e => { const b = e.target.closest('.Stepper-item'); if (b && !b.disabled && b.dataset.state !== 'active') setStepper(b.dataset.step); });
   window.AiPMOLayout = {setLayout, setStepper, setChat, setHeaderTab};
   const q = new URLSearchParams(location.search);
-  setLayout(q.get('layout') || 'full');
+  setLayout(q.get('layout') || 'sticky');   /* 기본 Sticky (2026-12-12): 헤더 고정 · Result Container 안만 스크롤 */
   setStepper(q.get('stepper') || 'exec');
   if (q.get('chat') === 'open') setChat(true);
   const t = document.getElementById('htab' + q.get('tab')); if (t) t.click();

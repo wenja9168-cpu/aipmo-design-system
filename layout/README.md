@@ -74,9 +74,9 @@
 ## 레이아웃 케이스 · Stepper 케이스 (Figma 2:2 · Design Library 12923:99898)
 | 케이스 | Figma | 열기 |
 |---|---|---|
-| Chat Collapse : 챗 접혔을 시 (Full) | 2:85012 · 닫힌 bar 1971:148218 | `aipmo_layout_template.html` (기본) — 오른쪽 끝에 닫힌 bar(흰색 6×120 · 24R · sha06, Result Container와 간격 8). 클릭·Enter·Space·←로 Chat 펼치기 (2026-12-11 추가) |
-| Chat Expand : 챗활성화 시 (Full) | 2:82418 | `?chat=open` — Result Container만 내용 높이만큼 늘어나 페이지 전체가 스크롤. **LNB · Drag · Chat은 화면에 고정** (화면 높이 · sticky, LNB 하단은 화면 끝에 맞춤). Chat 대화는 Chat 안에서 사용자가 직접 스크롤 (2026-12-12) |
-| Chat Expand : 챗활성화 시 (Sticky) | 2:83684 | `?layout=sticky&chat=open` — 화면 높이 고정, Result Container 내부 스크롤 |
+| Chat Collapse : 챗 접혔을 시 | 2:85012 · 닫힌 bar 1971:148218 | `aipmo_layout_template.html` (기본, Sticky) — 오른쪽 끝에 닫힌 bar(흰색 6×120 · 24R · sha06, Result Container와 간격 8). 클릭·Enter·Space·←로 Chat 펼치기 (2026-12-11 추가) |
+| Chat Expand : 챗활성화 시 (Full) | 2:82418 | `?layout=full&chat=open` — Result Container만 내용 높이만큼 늘어나 페이지 전체가 스크롤. **LNB · Drag · Chat은 화면에 고정** (화면 높이 · sticky, LNB 하단은 화면 끝에 맞춤). Chat 대화는 Chat 안에서 사용자가 직접 스크롤 (2026-12-12) |
+| Chat Expand : 챗활성화 시 (Sticky) **기본** | 2:83684 | `?chat=open` (또는 `?layout=sticky`) — 화면 높이 고정. **헤더 · LNB · Chat은 고정되고 Result Container 안의 콘텐츠만 위아래로 스크롤** (2026-12-12 기본값으로 변경) |
 
 - Stepper(large, Design Library 12887:246016): HTML 구성. 단계를 누르면 그 단계가 펼쳐지고(진행중) 나머지는 접힘 — 너비·위치·색이 0.28s로 전환. 모양은 Figma 형상 SVG path(inside stroke 1), 글자는 텍스트, 진행중 옆 아이콘은 Icon/Mono/Line/Promis(단계색 300). `?stepper=sales|bid|contract|exec` (기본 exec, 수행 단독 제외), 화면에서는 `AiPMOLayout.setStepper('bid')`. `stepper/*.svg`는 비교용 원본(템플릿에서 쓰지 않음).
 - 그 밖에: `AiPMOLayout.setLayout('full'|'sticky')`, `AiPMOLayout.setChat(true|false)`, `AiPMOLayout.setHeaderTab('on'|'off')`, `?tab=0~3`, `?htab=on|off`.
