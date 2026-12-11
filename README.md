@@ -5,7 +5,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 | 항목 | 내용 |
 |---|---|
 | 기준 문서 | [docs/DESIGN_LIBRARY.md](docs/DESIGN_LIBRARY.md) **(최신 기준)** |
-| 최종 수정 | 2026-12-11 |
+| 최종 수정 | 2026-12-12 |
 | Figma 파일 | Design Library(v2.0) |
 | 적용 범위 | AiPMO 2.0 리뉴얼 |
 
@@ -36,6 +36,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 - 축소 순서: 좌우 여백 → LNB 축소 → 그리드 재배치 → 테이블 컬럼 정리 → 최소 너비 + 가로 스크롤.
 - 컨테이너: Radius `12R` · Padding 16 · Gap 16. 컨테이너 간 16, Divider 상·하 14.
 - Chat Open 시 LNB · Result · Drag · Chat 사이 **8px**.
+- **LNB는 해상도별 커스텀 컴포넌트**입니다. 1920 · 1536 · 1300마다 디자인이 따로 정의되어 있으니 해당 해상도의 `Lnb` 변형을 그대로 씁니다 (1300은 사업기회 관리가 세로 목록). 패널 배경은 쓰지 않습니다.
 - 데이터가 없으면 **반드시 EmptyState**. Result Container · Content 안에서는 높이 **200px 고정**.
 
 ## 4. 컴포넌트 · [§3 Component](docs/DESIGN_LIBRARY.md#3-component) · [§4.3 Controls](docs/DESIGN_LIBRARY.md#43-controls) · [§4.4 Navigation](docs/DESIGN_LIBRARY.md#44-navigation) · [§4.5 DataDisplay](docs/DESIGN_LIBRARY.md#45-datadisplay)
@@ -127,4 +128,4 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 
 ---
 
-문의: 원정아 · 기준: `docs/DESIGN_LIBRARY.md` 최종 수정 2026-12-04 · 변경 내역은 [§6 변경 이력](docs/DESIGN_LIBRARY.md#6-변경-이력)
+문의: 원정아 · 기준: `docs/DESIGN_LIBRARY.md` 최종 수정 2026-12-12 · 변경 내역은 [§6 변경 이력](docs/DESIGN_LIBRARY.md#6-변경-이력)

@@ -39,7 +39,33 @@
 ## 남은 값 (고정 영역 · 보고 대상 예외)
 - 근사 색 5건: `#0066FF`→blue-500, `#23ACFA`→cyan-400, `#EEF1F5`/`#E9EDF6`→neutral-100, `#E2E7F4`→neutral-150
 - px 46건 (로고 127, Stepper 150, 그림자 blur, 테두리 2.5 등 Size 단계 밖), rgba 44건 (그림자·그라데이션), `#000` 2건 (테두리 마스크용 · 화면 색 아님)
-- LNB 펼침(1536 204px / 1300 176px)에서 사업기회 관리 타일 글자가 줄바꿈됨 — 기준 화면은 256px 기준이라 좁은 폭 정의 없음
+
+### LNB 해상도별 (2026-12-12 · Design Library `QdSoU2FW4XqAOUNUerpOLv` Lnb `672:5540`)
+`build_template.py`의 `LNB_BP_CSS`가 적용한다. 폭은 `--scale-lnb-fold` / `--scale-lnb-expand` 토큰, 그 밖의 값은 Figma 변형(Expand × Breakpoint) 실측.
+
+| 항목 | 1920 | 1536 | 1300 |
+|---|---|---|---|
+| 접힘 / 펼침 폭 | 60 / 256 | 48 / 204 | 48 / 176 |
+| 패널 배경 | 없음 | 없음 (Figma는 Primary/20 · 12R — 2026-12-12 요청으로 제외) | 없음 |
+| 위아래 패딩 | 16 | 12 | 8 |
+| 펼침: 영역 간격 · 섹션 간격 · 섹션 내부 | 32 · 24 · 8 | 24 · 16 · 6 | 16 · 16 · 4 |
+| 사업기회 관리 | 타일 3개 가로 (간격 6 · 패딩 12) | 타일 3개 가로 (간격 4 · 패딩 8 · 한 줄) | **세로 목록** (행 패딩 4/8 · 6R · 아이콘 12 · 간격 4) |
+| 최근 조회 목록 | 간격 6 · 행 패딩 4/12 | 간격 0 · 행 패딩 4/8 | 1536과 같음 |
+| 업무가이드 카드 | 패딩 12 · 간격 8 | 패딩 10 · 간격 4 (고정 줄바꿈 해제) | 패딩 8 · 간격 4 |
+| 하단 메뉴 간격 · 프로필 위/아래 | 4 · 24/16 | 2 · 16/16 | 0 · 10/12 |
+
+- 1300 펼침은 Figma `11374:532058` 갱신본 기준 (2026-12-12: 섹션 간격 12→16, 목록 행 8R→6R, 섹션 타이틀 아이콘 14→13 · 아이콘–글자 간격 2→0).
+- **예외값:** 1300 섹션 타이틀 아이콘 13px은 허용 사이즈(8/10/12/16/24) 밖이고 Size 토큰도 없어 px 그대로 씀 — Figma 원본 값, 디자인 확인 대상 (DESIGN.md '14px 아이콘' 항목과 같은 성격).
+- 1920 접힘 하단 아이콘 간격도 Figma(28 · 간격 4, 프로필 앞 16)로 맞췄다 (이전 16 간격).
+- 근사: 타일 높이는 투명 테두리 1px 때문에 Figma보다 2px 크다 (1920 53 vs 51 · 1300 27 vs 25, 기존과 같은 방식).
+
+### Chat 해상도별 (Figma ChatContainer(new) 1920 `7716:108721` · 1536 `13789:228313` · 1300 `13789:229086`)
+- 세 변형의 스타일 차이 (2026-12-12 Figma 갱신 반영): **폭 (512 / 410 / 346)** · **AI 답변 오른쪽 여백 (56 / 16 / 16)** · **사용자 메시지 왼쪽 여백 (80 / 32 / 32)**. 글자 크기 · 간격 · 반경은 같다.
+- 여백은 토큰으로 적용: AI 답변 `--scale-chat-padding-answer` (56 · 16 · 16), 사용자 메시지 `--scale-chat-padding-question` (80 · 32 · 32) — `DESIGN_LIBRARY.md` §2.7 · Figma 변수 기준 (2026-12-12).
+- Chat 답변 첫 줄 그라데이션 (Figma Chat/Answer `7691:91237`): 바탕 `Fg/Label/Strong` + Linear 50% `#101828`/50% → 75% `#0066FF` → 100% `#23ACFA`, 위치는 텍스트 상자 폭 기준 %. 「신용도 평가 기준은…」 줄만 바탕 `--blue-600`. **예외값:** `#0066FF` · `#23ACFA`는 대응 토큰이 없어 원본 값 그대로 씀 (이전 근사 blue-500 · cyan-400 대신, 2026-12-12 요청) — 토큰 제안 대상.
+- Chat 답변 표: 1300에서 순서(No) 열은 내용 폭(hug, subgrid로 행 간 정렬). 1920 · 1536은 60 고정.
+- Chat 카드(사업명 · 고객사 · 현재 단계 …)의 왼쪽 항목명은 값 첫 줄에 맞춰 **위쪽 정렬** (2026-12-12 요청, `.ccard .k`).
+- 템플릿은 `--scale-chat-small` · `--scale-chat-padding-answer`로 이미 적용 중 (M/L 단계는 `--scale-chat-medium` · `--scale-chat-large`).
 
 ## Figma
 - 고정 영역은 Layout 2:82418 구성(Lnb, Header/Tit, Header/Tab, Drag, ChatContainer(new) 인스턴스)을 그대로 쓰고 Result Container 안만 작업한다.
@@ -48,9 +74,9 @@
 ## 레이아웃 케이스 · Stepper 케이스 (Figma 2:2 · Design Library 12923:99898)
 | 케이스 | Figma | 열기 |
 |---|---|---|
-| Chat Collapse : 챗 접혔을 시 (Full) | 2:85012 · 닫힌 bar 1971:148218 | `aipmo_layout_template.html` (기본) — 오른쪽 끝에 닫힌 bar(흰색 6×120 · 24R · sha06, Result Container와 간격 8). 클릭·Enter·Space·←로 Chat 펼치기 (2026-12-11 추가) |
-| Chat Expand : 챗활성화 시 (Full) | 2:82418 | `?chat=open` — 페이지 전체 스크롤, Result Container가 내용 높이만큼 늘어남 |
-| Chat Expand : 챗활성화 시 (Sticky) | 2:83684 | `?layout=sticky&chat=open` — 화면 높이 고정, Result Container 내부 스크롤 |
+| Chat Collapse : 챗 접혔을 시 | 2:85012 · 닫힌 bar 1971:148218 | `aipmo_layout_template.html` (기본, Sticky) — 오른쪽 끝에 닫힌 bar(흰색 6×120 · 24R · sha06, Result Container와 간격 8). 클릭·Enter·Space·←로 Chat 펼치기 (2026-12-11 추가) |
+| Chat Expand : 챗활성화 시 (Full) | 2:82418 | `?layout=full&chat=open` — Result Container만 내용 높이만큼 늘어나 페이지 전체가 스크롤. **LNB · Drag · Chat은 화면에 고정** (화면 높이 · sticky, LNB 하단은 화면 끝에 맞춤). Chat 대화는 Chat 안에서 사용자가 직접 스크롤 (2026-12-12) |
+| Chat Expand : 챗활성화 시 (Sticky) **기본** | 2:83684 | `?chat=open` (또는 `?layout=sticky`) — 화면 높이 고정. **헤더 · LNB · Chat은 고정되고 Result Container 안의 콘텐츠만 위아래로 스크롤** (2026-12-12 기본값으로 변경) |
 
 - Stepper(large, Design Library 12887:246016): HTML 구성. 단계를 누르면 그 단계가 펼쳐지고(진행중) 나머지는 접힘 — 너비·위치·색이 0.28s로 전환. 모양은 Figma 형상 SVG path(inside stroke 1), 글자는 텍스트, 진행중 옆 아이콘은 Icon/Mono/Line/Promis(단계색 300). `?stepper=sales|bid|contract|exec` (기본 exec, 수행 단독 제외), 화면에서는 `AiPMOLayout.setStepper('bid')`. `stepper/*.svg`는 비교용 원본(템플릿에서 쓰지 않음).
 - 그 밖에: `AiPMOLayout.setLayout('full'|'sticky')`, `AiPMOLayout.setChat(true|false)`, `AiPMOLayout.setHeaderTab('on'|'off')`, `?tab=0~3`, `?htab=on|off`.
@@ -82,6 +108,8 @@
   - Active=true(hover·포커스·누름): Common/100 · `--sha06`. 포커스 아웃라인은 쓰지 않는다.
 - Chat 입력(Chat/Inputfield · Figma 1989:567455): 패딩 16·16·8·16, 입력칸 아래 Badge/AI/Text 「AI가 작성한 내용은 채팅으로 수정할 수 있습니다.」 (AI 아이콘 8 · Caption/C3 Medium · Primary/400, 왼쪽 12).
 - Chat 스크롤(Scroll · Figma 1989:567455): 막대 4 · Neutral/150 · 완전 둥글게, 트랙 라인 없음, Chat 오른쪽 끝에서 8 안쪽 (WebKit/Chromium 스크롤바 스타일).
+- 컨테이너 반경: Result Container(Header/Tab 상단 포함) · Chat Container 바깥 반경은 `--scale-radius-container` — 1920 24 · 1536 16 · 1300 16. 해상도가 줄면 컨테이너가 작아져 같은 24R이 더 둥글게 보이므로 모양을 맞추려고 줄임 (2026-12-12, Figma 변수 미등록 → DESIGN_LIBRARY §5).
+- Result Container 스크롤: Chat 스크롤과 같은 스타일 (막대 4 · Neutral/150 · 완전 둥글게, 오른쪽 끝에서 8 안쪽). 트랙(드래그 영역)의 라인 · Fill 컬러 없음 (2026-12-12).
 - 예외값 추가: Chat 버튼 Active=false 그림자 rgba 2개 — 대응 토큰 없음(제안 대상). Figma Chat 오른쪽 여백 10 vs 템플릿 8(app padding) — 미반영.
 
 ## 단일 파일 (인라인)

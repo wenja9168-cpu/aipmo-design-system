@@ -22,7 +22,7 @@
     }
   },
   "source": "checklist_v13_confirm.html (HTML 프로토타입, 2026-12-07)",
-  "layout_commit": "13c5c80",
+  "layout_commit": "68e59b4",
   "build": {
     "title": "수행RM › 설정_단계・점검항목 설정_washed_261211",
     "slot_label": "설정 › 단계・점검항목 설정",
@@ -40,7 +40,7 @@
     }
   ],
   "created": "2026-12-11",
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "history": [
     {
       "date": "2026-12-11",
@@ -65,6 +65,26 @@
     {
       "date": "2026-12-11",
       "note": "사용자 요청: 수행RM 화면은 Stepper가 눌리지 않게 — layout_commit a8a04b3 → 13c5c80 (Stepper 전체 disabled 변경만 포함)"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "layout_commit 13c5c80 → 9e26bc6 (LNB · Chat 해상도별 디자인 반영 템플릿으로 다시 빌드, 사용자 요청)"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 9d13cc8 반영 (사용자 승인) — Full 레이아웃에서 LNB · Drag · Chat 화면 고정(화면 높이 · sticky), Result Container만 페이지와 함께 스크롤, Chat 대화는 Chat 안에서 직접 스크롤"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 57359d9 반영 (사용자 승인) — 기본 레이아웃 Sticky: 헤더 · LNB · Chat 고정, Result Container 안의 콘텐츠만 위아래로 스크롤 (페이지 전체 스크롤은 ?layout=full)"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 1b70bd6 반영 (사용자 승인) — Result Container 스크롤바를 Chat 스크롤바와 같은 스타일로 (막대 4 · Neutral/150 · Full R, 오른쪽 끝에서 8, 트랙 라인 · Fill 없음)"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 68e59b4 반영 (사용자 승인) — 컨테이너 반경 해상도별 Scale/radius/container 24 · 16 · 16 (Result Container · Chat Container)"
     }
   ]
 }

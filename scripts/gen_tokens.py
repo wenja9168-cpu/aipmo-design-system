@@ -82,7 +82,9 @@ scale = section('### 2.7 Layout Scale', '## 3. Component')
 rows = re.findall(r'^\| `Scale/([^`]+)` \| ([^|]+) \| ([^|]+) \| ([^|]+) \|', scale, re.M)
 def sv(x):
     x = x.strip(); m = re.search(r'Spacing/(\d+)', x)
-    return f'var(--spacing-{m.group(1)})' if m else f'{x}px'
+    if m: return f'var(--spacing-{m.group(1)})'
+    m = re.search(r'Radius/(\d+)R', x)
+    return f'var(--radius-{m.group(1)})' if m else f'{x}px'
 for n, a, b, c in rows:
     P(f'  --scale-{kebab(n)}: {sv(a)};')
 P('}')
