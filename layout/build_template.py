@@ -115,11 +115,12 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 /* Sticky: 화면 높이 고정 · Result Container 내부 스크롤 · Chat 고정 (기본 동작) */
 /* Full: Result Container가 내용 높이만큼 늘어나고 페이지 전체가 스크롤 · LNB/Drag/Chat은 화면 높이(1080 기준) */
 .app[data-layout="full"]{height:auto;min-height:100vh;align-items:flex-start}
-.app[data-layout="full"] .lnb{position:sticky;top:var(--spacing-8);height:calc(100vh - var(--spacing-16))}
+/* Full (2026-12-12): Result Container만 내용 높이만큼 늘어나 페이지가 스크롤됨
+   LNB · Drag · Chat은 화면에 고정 (화면 높이 · sticky). LNB 하단은 화면 끝에 맞춤, Chat 대화는 Chat 안에서 직접 스크롤 */
+.app[data-layout="full"] .lnb,.app[data-layout="full"] .dragbar,.app[data-layout="full"] .chat{position:sticky;top:var(--spacing-8);height:calc(100vh - var(--spacing-16))}
 .app[data-layout="full"] .result{min-height:calc(100vh - var(--spacing-16))}
 .app[data-layout="full"] .result-con{flex:1 0 auto;overflow:hidden}
 .app[data-layout="full"] .ResultContainer{flex:1 0 auto;overflow:visible}
-.app[data-layout="full"] .dragbar,.app[data-layout="full"] .chat{height:calc(100vh - var(--spacing-16))}   /* ChatContainer Sticky=false: 페이지와 함께 스크롤 */
 .app[data-layout="sticky"] .result-con{overflow:hidden}
 /* Header/Tab 미노출 케이스 — Stepper 단계 = 수행 (README · 2026-12-11) · Chat 버튼·Drag·Chat은 유지 */
 .app[data-htab="off"] .Header-Tab{display:none}
