@@ -54,7 +54,7 @@
     const miss = ms.filter(m => state(m) === 'miss').length;
     const total = `<div class="Total"><span class="Total__tit">제출 목록</span><span class="Total__div" aria-hidden="true"></span><span class="Total__cnt">총 <b>${ms.length}</b>건</span>${miss ? `<span class="Tag Tag--red-50-solid Total__tag">미수신 <b>${miss}</b>건</span>` : ''}</div>`;
     body.innerHTML = total + `<div class="DataTable DataTable--normal"><div class="DataTable__scroll"><table>
-      <colgroup><col style="width:var(--col-90)"><col style="width:var(--col-90)"><col style="width:var(--col-80)"><col><col style="width:var(--col-230)"></colgroup>
+      <colgroup><col style="width:var(--col-160)"><col style="width:var(--col-160)"><col style="width:var(--col-160)"><col><col style="width:var(--col-230)"></colgroup>
       <thead><tr><th class="Table-Cell Table-Cell--header" scope="col">보고월</th><th class="Table-Cell Table-Cell--header" scope="col">수신여부</th><th class="Table-Cell Table-Cell--header" scope="col">수신일시</th><th class="Table-Cell Table-Cell--header" scope="col">메일 제목</th><th class="Table-Cell Table-Cell--header" scope="col">리마인드 여부</th></tr></thead>
       <tbody>${rows}</tbody></table></div></div>`;
   }

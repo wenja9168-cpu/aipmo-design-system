@@ -14,7 +14,9 @@
     "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491015",
     "states": {
       "설정 On": "18:491015",
-      "설정 Off": "1971:148218"
+      "설정 Off": "1971:148218",
+      "월간보고 Filter": "1975:174365",
+      "월간보고 메일 모달": "1981:566436"
     }
   },
   "source": "AiPMO_수행RM_대표사업기회통합_보고 HTML 기획서 #slide-12",
@@ -38,6 +40,10 @@
     {
       "date": "2026-12-11",
       "note": "최초 저장 — 월간보고 현황 · 메일 모달 · 알럿 · 토스트 · 빈 상태, Chat 닫힌 bar 포함 레이아웃(a8a04b3)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "사용자 수정 요청 반영 (src/patch_1211.py · patch_1211b.py) — ① 월간보고 Filter: 연도 버튼 icon·small·assistive(28·6R·아이콘 12), 연도↔월 탭 간격 12 ② 제출 목록 보고월·수신여부·수신일시 열 160 ③ 모달 상단 표 바디 셀 배경 Common/100 ④ 메일 내용 TextField 600 · 모달 640×989 (Content 여백 16/20/24/20, 표 144 · 첨부 109 · 메일 621)"
     }
   ],
   "links": []
