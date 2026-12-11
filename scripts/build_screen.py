@@ -66,3 +66,9 @@ if __name__ == '__main__':
     open(path, 'w', encoding='utf-8').write(out)
     same = os.path.exists(os.path.join(folder, 'index.html')) and open(os.path.join(folder, 'index.html'), encoding='utf-8').read() == out
     print('written', path, len(out), '· index.html과 동일' if same else '· index.html과 다름')
+    # 규칙 4: 인라인 단일 파일 검사
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from check_inline import check  # noqa: E402
+    bad = check(path)
+    if bad:
+        sys.exit('✗ 외부 참조 %d건 — 인라인 단일 파일이 아닙니다: %s' % (len(bad), ', '.join(bad[:5])))

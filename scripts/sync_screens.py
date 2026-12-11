@@ -3,7 +3,7 @@
 
   python3 scripts/sync_screens.py
 """
-import json, os, glob
+import json, os, glob, sys
 from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,3 +30,8 @@ text = open(path, encoding='utf-8').read() if os.path.exists(path) else '# 저�
 a, b = text.index(START), text.index(END) + len(END)
 open(path, 'w', encoding='utf-8').write(text[:a] + block + text[b:])
 print('screens', len(items))
+
+# 규칙 4: 모든 화면은 인라인 단일 파일 (외부 참조가 있으면 실패)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from check_inline import main as check_inline  # noqa: E402
+sys.exit(check_inline([os.path.join(SCREENS, it[2], 'index.html') for it in items]))

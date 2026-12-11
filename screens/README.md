@@ -18,7 +18,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| `index.html` | 완성 화면 (단일 파일, 브라우저로 바로 열림) |
+| `index.html` | 완성 화면 — **인라인 단일 파일** (폰트 · 토큰 · 아이콘 · 이미지 · CSS · JS를 모두 파일 안에 넣음, 브라우저로 바로 열림) |
 | `screen.json` | Figma 이름 · 노드 · 상태별 노드 · 원본 · 고정할 레이아웃 커밋(`layout_commit`) · 다른 화면으로 이동(`links`) · 변경 이력 |
 | `src/` | Result Container 소스(`screen_part.html/css/js`)와 화면에서 쓴 아이콘 사본(`icons.py` 등) |
 
@@ -29,6 +29,11 @@
    - 레이아웃은 `screen.json`의 `layout_commit` 시점 템플릿으로 고정합니다. 키트가 바뀌어도 이 화면에는 반영되지 않습니다.
 3. **수정 전 확인**: 저장된 화면을 고쳐야 하면(공통 변경을 반영하는 경우 포함) **고치기 전에 사용자에게 화면 이름과 바꿀 내용을 말하고 다시 묻습니다.** 승인받은 화면만 고칩니다.
    - `scripts/build_screen.py <폴더> --write`는 `frozen` 화면에서 `--confirmed` 없이는 실행되지 않습니다.
+4. **인라인 단일 파일**: 모든 워싱 화면과 디자인 화면은 요소가 깨지지 않게 **HTML 파일 하나에 모든 것을 넣어** 저장 · 전달합니다 (2026-12-11).
+   - 폰트(Pretendard Variable)는 `@font-face` data URI, 아이콘은 인라인 SVG 또는 data URI, 이미지는 data URI, CSS · JS는 `<style>` · `<script>` 안에 넣습니다.
+   - 외부 경로(`./img/a.png`, `../tokens.css`)나 네트워크(CDN 폰트 · 스크립트 · 이미지)로 불러오지 않습니다. 파일 하나만 옮기거나 메일로 보내도 같은 화면이 보여야 합니다.
+   - 저장 · 전달 전에 `python3 scripts/check_inline.py <html>`로 검사합니다 (외부 참조 0건). `sync_screens.py` · `build_screen.py`도 같은 검사를 하고, 외부 참조가 있으면 실패합니다.
+   - 다운로드 폴더 등으로 전달하는 파일도 저장된 `index.html`을 그대로 복사합니다 (따로 만들지 않음).
 
 ## 이어 붙이기 (전체 프로토타입)
 
