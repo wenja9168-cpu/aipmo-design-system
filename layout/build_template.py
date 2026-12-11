@@ -62,10 +62,11 @@ FONT_CSS = FONT_CSS.replace(",url(data:font/woff2;base64,__SAME__) format('woff2
 CSS = r'''
 /* ===== Header/Tab (Figma Layout 2:82418 · Header/Tab Count=1 / Header/Item/Tab Status true·false) ===== */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-/* Container (Header/Tab + Result Container) — Figma: radius 24 · Shadow sha05 (그림자는 이 바깥 박스에만) */
-.result-con{flex:1;min-height:0;margin-top:var(--spacing-10);display:flex;flex-direction:column;border-radius:var(--radius-24);box-shadow:var(--sha05)}
+/* Container (Header/Tab + Result Container) — Shadow sha05 (그림자는 이 바깥 박스에만)
+   반경 Scale/radius/container 24 · 16 · 16 (2026-12-12): 해상도가 줄면 컨테이너가 작아져 같은 24R이 상대적으로 더 둥글게 보이므로, 1920과 같은 모양으로 보이게 1536 · 1300은 16R로 줄임 */
+.result-con{flex:1;min-height:0;margin-top:var(--spacing-10);display:flex;flex-direction:column;border-radius:var(--scale-radius-container);box-shadow:var(--sha05)}
 .Header-Tab{position:relative;flex:none;height:var(--size-36);display:flex;align-items:stretch;z-index:1;overflow:hidden;
-  border-radius:var(--radius-24) var(--radius-24) 0 0;
+  border-radius:var(--scale-radius-container) var(--scale-radius-container) 0 0;
   background:linear-gradient(rgba(178,122,255,.01),rgba(178,122,255,.01)),rgba(240,243,255,.2)}   /* Figma: 자체 Shadow 숨김 · 클립 */
 /* 2.5px 그라데이션 테두리 (흰색 → 40%) · 하단 없음 — Figma: 바깥 stroke가 Divider·탭 위에 그려짐 (z-index 최상단) */
 .Header-Tab::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2.5px 2.5px 0;pointer-events:none;
@@ -106,7 +107,7 @@ CSS = r'''
 /* ===== Result Container (Figma 2:82425 · padding 16/24/24/24 · gap 16 · 하단 24R · Shadow sha03) ===== */
 .ResultContainer{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:var(--spacing-16);
   padding:calc(var(--spacing-16) - 2.5px) calc(var(--spacing-24) - 2.5px) calc(var(--spacing-24) - 2.5px);
-  border:2.5px solid transparent;border-radius:0 0 var(--radius-24) var(--radius-24);
+  border:2.5px solid transparent;border-radius:0 0 var(--scale-radius-container) var(--scale-radius-container);
   background:linear-gradient(var(--common-100),var(--common-100)) padding-box,linear-gradient(180deg,var(--common-100),var(--transparent-white-40)) border-box}   /* Figma: 2.5 그라데이션 stroke · 자체 Shadow 숨김 */
 
 /* ===== Layout (Figma 2:82418 · 2:85012 · 2:83684) — 배경 #F7F9FF + Neutral 4% · padding 8 · gap 8 ===== */
@@ -124,7 +125,8 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .app[data-layout="sticky"] .result-con{overflow:hidden}
 /* Header/Tab 미노출 케이스 — Stepper 단계 = 수행 (README · 2026-12-11) · Chat 버튼·Drag·Chat은 유지 */
 .app[data-htab="off"] .Header-Tab{display:none}
-.app[data-htab="off"] .ResultContainer{border-radius:var(--radius-24)}
+.app[data-htab="off"] .ResultContainer{border-radius:var(--scale-radius-container)}
+.chat{border-radius:var(--scale-radius-container)}   /* Chat Container도 같은 반경 (Scale/radius/container) */
 /* Chat Collapse — 닫힌 bar area (Figma 1971:148218 Drag Container · Drag 6×120 · Common/100 · Stroke 1 · 24R · sha06) */
 .app.chat-off .dragbar{display:flex;cursor:pointer}
 .app.chat-off .result{margin-right:0}

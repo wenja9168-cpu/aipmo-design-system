@@ -509,11 +509,16 @@
 | `Scale/chat/padding/answer` | → `Spacing/56` | → `Spacing/16` | → `Spacing/16` |
 | `Scale/chat/padding/question` | → `Spacing/80` | → `Spacing/32` | → `Spacing/32` |
 | `Scale/chat/large` | 718 | 640 | 540 |
+| `Scale/radius/container` | → `Radius/24R` | → `Radius/16R` | → `Radius/16R` |
 | `Scale/lnb/fold` | 60 | 48 | 48 |
 | `Scale/gutter/gutter-large` | → `Spacing/16` | → `Spacing/12` | → `Spacing/12` |
 | `Scale/gutter/gutter-medium` | → `Spacing/12` | → `Spacing/8` | → `Spacing/8` |
 | `Scale/gutter/gutter-small` | → `Spacing/8` | → `Spacing/6` | → `Spacing/6` |
 | `Scale/breakpoint` | 1920 | 1536 | 1300 |
+
+**`Scale/radius/container` (2026-12-12)** — Result Container · Chat Container 바깥 반경. 1920 `24R` · 1536 `16R` · 1300 `16R`.
+- 이유: 해상도가 줄면 컨테이너가 작아져 같은 24R이 상대적으로 더 둥글게 보입니다. 1920과 같은 모양으로 보이도록 1536 · 1300은 16R로 줄입니다.
+- Header/Tab 상단 · Result Container 하단 모서리도 같은 값을 씁니다. 컨테이너 안의 요소(Card 12R · Inputfield 등)는 바꾸지 않습니다.
 
 Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/1536/container`, `ResultArea/1920/container`, `chatArea/1300/container`, `chatArea/1536/container`, `chatArea/1920/container`, `lnbArea/1300/expand`, `lnbArea/1300/fold`, `lnbArea/1536/expand`, `lnbArea/1536/fold`, `lnbArea/1920/expand`, `lnbArea/1920/fold`
 
@@ -1242,6 +1247,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 - [x] **Gradient 스타일 값 확인**: 코드 표기 기준을 Figma와 같게 정함 (각도는 Figma 핸들 방향의 1:1 환산값, 정지점은 Figma 표시값, 레이어 불투명도는 알파에 곱함). §2.2 Gradient에 전체 스타일과 CSS 반영
   - [x] `Bg/Gradient/Brand` 정지점은 Figma 스타일 기준 0% · 61% · 100%로 통일 (Figma 문서도 수정 완료)
 - [ ] **Chat 답변 첫 줄 그라데이션 색 토큰 없음** (2026-12-12): `Chat/Answer` 강조 텍스트의 `#0066FF` · `#23ACFA`에 대응하는 Atomic 토큰이 없어 원본 값을 씁니다 (가까운 값: Blue/500 `#005CFF`, Cyan/400 `#2EC0E3`). 토큰 추가 또는 Paint Style 지정 필요. → §4.2
+- [ ] **Figma `Scale/radius/container` 변수 없음** (2026-12-12): HTML 템플릿에서 정한 컨테이너 반경 24 · 16 · 16(§2.7)이 Figma에는 아직 없습니다 (Result · Chat Container 모두 `Radius/24R` 고정). Figma Scale 변수 추가와 컴포넌트 연결 필요.
 - [ ] **LNB 1300 섹션 타이틀 아이콘 13px** (2026-12-12): 아이콘 허용 크기(8 · 10 · 12 · 16 · 24) 밖입니다. 12 또는 16으로 맞출지 확인 필요. → §4.1
 
 ### 5.2 네이밍 오타·불일치
@@ -1292,7 +1298,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-04 | Yellow/20 추가하지 않기로 결정 (명도가 너무 높음), §2.1 Yellow에 안내 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 화면 캡처 프레임 6개 `#old` 이동 (`SB-RM` 4개, `수행RM 메인 홈 Test (Dark)`, `image 2732`) | 원정아 |
 | v2.0 | 2026-12-11 | Button Size별 Radius 정의 — large · medium `Radius/8R` · small `Radius/6R` · xsmall `Radius/4R` (Figma Button 564:2231 바인딩 기준, 기존 문서는 전 사이즈 6R로 표기) · §2.4 Radius 용도 갱신 | 원정아 |
-| v2.0 | 2026-12-12 | Chat 해상도별 여백 현행화 — `Scale/chat/padding/answer` 1536·1300 24→16, `Scale/chat/padding/question` 추가 (80 · 32 · 32, 사용자 메시지 좌측) · §4.1 LNB 해상도별 표 추가 (1300 사업기회 관리 세로 목록, 섹션 타이틀 아이콘 13 등 · 패널 배경 미사용) · §4.2 답변 첫 줄 그라데이션 · 답변 Card 항목명 위쪽 정렬 · 답변 Table 1300 순서 열 hug | 원정아 |
+| v2.0 | 2026-12-12 | Chat 해상도별 여백 현행화 — `Scale/chat/padding/answer` 1536·1300 24→16, `Scale/chat/padding/question` 추가 (80 · 32 · 32, 사용자 메시지 좌측) · §4.1 LNB 해상도별 표 추가 (1300 사업기회 관리 세로 목록, 섹션 타이틀 아이콘 13 등 · 패널 배경 미사용) · §4.2 답변 첫 줄 그라데이션 · 답변 Card 항목명 위쪽 정렬 · 답변 Table 1300 순서 열 hug | 원정아  · `Scale/radius/container` 추가 (24 · 16 · 16, Result · Chat Container — 작은 해상도에서 더 둥글게 보이는 것 보정) |
 | v2.0 | 2026-12-04 | Gradient를 Figma Paint Style 값으로 다시 작성 (각도 재계산: brand 133°→124° 등, Yellow·Button Primary 그라데이션 추가, neutral 구성 수정) · 코드 표기 기준과 CSS 변수 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 케이스 섹션을 템플릿 가이드 고도화용(진행 중)으로 정리 · 화면 캡처 6개 케이스 영역으로 정리 · Component 페이지 섹션 밖 요소 정리 · old 인스턴스 교체(Increase, Close/12) | 원정아 |
 | v2.0 | 2026-12-04 | old 인스턴스 남은 항목(`File(old)`, `(old) Lnb/Searchbar`, 예시 프레임 old 인스턴스) 처리 완료로 정리 · 문서 상단 파일·적용 범위·디자인 문의 문구 수정 | 원정아 |
