@@ -247,3 +247,9 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 
 /* patch_1211f — 연도 글자 28 높이 기준 세로 가운데 (글자 중심 = 아이콘 중심) */
 .Filter .Year b{padding-top:var(--stroke-width)}
+
+/* patch_1211g — 설정 Container 안 Notification (Figma 18:491015 · content V g8 p10/16 · 80) */
+.Container--setting{flex-direction:column;align-items:stretch;gap:var(--spacing-8)}
+.Container__setrow{display:flex;align-items:center;gap:var(--spacing-24)}
+.Container--setting .Notification{padding-top:calc(var(--spacing-4) - var(--stroke-width));padding-bottom:calc(var(--spacing-4) - var(--stroke-width))}
+.Notification__em{font-weight:600;color:var(--orange-600)}

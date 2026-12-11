@@ -65,6 +65,10 @@
     {
       "date": "2026-12-11",
       "note": "연도 글자 28 높이 기준 세로 가운데 (src/patch_1211f.py) — 글자 0.5px 내림, 숫자 중심 = 버튼 아이콘 중심"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "Figma 18:491015 변경분 반영 (src/patch_1211g.py) — 경고 Notification을 설정 Container 안 제목 줄 아래로 이동(Container 80 · gap 8), 문구 강조 「해당 PM에게 Monthly 작성 안내 메일이 발송」 SemiBold · Orange/600 (대비 3.64:1 — 4.5:1 미달, 보고)"
     }
   ],
   "links": []
