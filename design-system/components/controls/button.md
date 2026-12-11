@@ -1,6 +1,6 @@
 # Component Contract · Button
 
-> 기준: [docs/DESIGN_LIBRARY.md](../../docs/DESIGN_LIBRARY.md) §3 Component › Button · §4.3 Controls › Button (최종 수정 2026-12-04)
+> 기준: [docs/DESIGN_LIBRARY.md](../../../docs/DESIGN_LIBRARY.md) §3 Component › Button · §4.3 Controls › Button (최종 수정 2026-12-04)
 > 값이 이 문서와 다르면 `DESIGN_LIBRARY.md`를 따릅니다. `[확인 필요]`는 아직 정해지지 않은 항목이며 임의로 채우지 않습니다.
 
 ## 1. 어디서 가져오는가
@@ -47,7 +47,7 @@
 | `text-link` | 링크 성격의 이동 (Text 버튼과 별개) |
 | `text` | 보조 액션 |
 
-- 팝업 하단 버튼 묶음은 `Button/Actions` (`Type=normal|alternative|compact`, `Split=true|false`)를 씁니다. → [modal.md](modal.md)
+- 팝업 하단 버튼 묶음은 `Button/Actions` (`Type=normal|alternative|compact`, `Split=true|false`)를 씁니다. → [modal.md](../feedback/modal.md)
 
 ## 4. 올바른 사용
 
@@ -86,3 +86,20 @@
 - [ ] Size가 4종 소문자 값 중 하나인가
 - [ ] 아이콘이 원본 SVG이고 8/10/12/16/24px인가
 - [ ] `icon` 버튼에 `aria-label`이 있는가
+
+<!-- figma-sync:start -->
+## Figma 컴포넌트 매핑 (자동 생성)
+
+> `scripts/sync_components.py`가 Figma Design Library(v2.0) 추출본(`design-system/figma/components.json`, 2026-12-11)으로 만든 구역입니다. 직접 고치지 말고 Figma를 고친 뒤 다시 추출합니다.
+> 🔒 = 단독으로 쓰지 않는 내부 부품(Item · .Base). 화면에는 상위 컴포넌트 인스턴스를 씁니다.
+
+| 컴포넌트 | 변형 | 속성 (Variant · 그 밖의 속성) | Figma |
+|---|---|---|---|
+| `Button` | 104 | `Variant`: `outline` · `solid` · `icon` · `text-link` · `text`<br>`Size`: `large` · `medium` · `small` · `xsmall`<br>`Color`: `primary` · `assistive` · `alternative` · `submit` · `danger`<br>`Disabled`: `true` · `false`<br>`Hover`: `true` · `false`<br>`Prefix-Icon`(표시), `Suffix-Icon`(표시), `Text`(문구), `Prefix`(아이콘 교체), `Suffix`(아이콘 교체), `Prefix-icon`(표시), `Suffix-icon`(표시) | [564:2231](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=564-2231) |
+| `Button/Header` | 24 | `Variation`: `outline` · `solid`<br>`Size`: `small` · `xsmall`<br>`Color`: `owner` · `admin`<br>`Disabled`: `false` · `true`<br>`Hover`: `false` · `true` | [2215:2818](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2215-2818) |
+| `Button/Actions` | 4 | `Type`: `normal` · `alternative` · `compact`<br>`Split`: `true` · `false`<br>`ㄴSub button`(표시) | [949:1106](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=949-1106) |
+| `Button/Rounded` | 4 | `Size`: `large` · `medium` · `small` · `xsmall`<br>`Text`(문구), `Prefix-icon`(표시) | [11514:224326](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=11514-224326) |
+| `Button/ArrowCircle` | 4 | `State`: `normal` · `hover`<br>`Arrow`: `left` · `right` | [667:5263](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=667-5263) |
+| `Button/Outlink` | 3 | `Hover`: `true` · `false`<br>`Active`: `true` · `false` | [12942:236702](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12942-236702) |
+| `Button/Back` | 1 | — | [13763:85425](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13763-85425) |
+<!-- figma-sync:end -->
