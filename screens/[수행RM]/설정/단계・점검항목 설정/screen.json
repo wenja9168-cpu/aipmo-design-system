@@ -1,7 +1,10 @@
 {
   "name": "[수행RM]설정>단계・점검항목 설정",
   "product": "수행RM",
-  "depth": ["설정", "단계・점검항목 설정"],
+  "depth": [
+    "설정",
+    "단계・점검항목 설정"
+  ],
   "type": "워싱",
   "status": "확정",
   "frozen": true,
@@ -9,7 +12,13 @@
     "file": "DATKVnRygrMzvAE8HXMabn",
     "node": "18:491505",
     "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491505",
-    "states": {"편집(edit)": "18:491505", "조회(view)": "89:499894", "변경 이력 팝업": "919:593249"}
+    "states": {
+      "편집(edit)": "18:491505",
+      "조회(view)": "89:499894",
+      "변경 이력 팝업": "919:593249",
+      "설정 탭 4단계": "1989:568461",
+      "주요 일정 관리 Case": "841:501440"
+    }
   },
   "source": "checklist_v13_confirm.html (HTML 프로토타입, 2026-12-07)",
   "layout_commit": "a8a04b3",
@@ -20,11 +29,25 @@
     "htit_badge": "O/R 프로젝트",
     "wrap_result_container": true
   },
-  "test_params": ["?chat=open"],
-  "links": [{"trigger": "설정 탭 › PM Monthly / 직책자 Dashboard 설정", "to": "[수행RM]설정>PM Monthly / 직책자 Dashboard 설정"}],
+  "test_params": [
+    "?chat=open"
+  ],
+  "links": [
+    {
+      "trigger": "설정 탭 › PM Monthly / 직책자 Dashboard 설정",
+      "to": "[수행RM]설정>PM Monthly / 직책자 Dashboard 설정"
+    }
+  ],
   "created": "2026-12-11",
   "updated": "2026-12-11",
   "history": [
-    {"date": "2026-12-11", "note": "최초 저장 — 원본 값 토큰화(정확히 같은 값만), 셀 Top 정렬 · 버튼 6R · Toast 580 · 팝업 그림자 제거 · 여백 중복 제거. src/wash.py 는 raw 원본(source_copy) 기준 변환 스크립트(참고용)"}
+    {
+      "date": "2026-12-11",
+      "note": "최초 저장 — 원본 값 토큰화(정확히 같은 값만), 셀 Top 정렬 · 버튼 6R · Toast 580 · 팝업 그림자 제거 · 여백 중복 제거. src/wash.py 는 raw 원본(source_copy) 기준 변환 스크립트(참고용)"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "사용자 수정 요청 반영 (src/patch.py) — ① 단계 기준일 입력 글자 세로 가운데(1배율) ② 확정 탭 프로젝트 유형 SelectBox 표시(선택 잠금) ③ 설정 탭 4단계(대표 사업기회 선정 및 통합) ④ 주요 일정 관리 반영 완료 아이콘 → 라이브러리 Icon/Mono/Line/Alert/Check ⑤ Monthly 원본 메일 하단 [닫기] 제거"
+    }
   ]
 }

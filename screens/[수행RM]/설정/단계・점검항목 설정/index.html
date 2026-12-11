@@ -1132,8 +1132,8 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   #tabEditing .mdot{margin-left:var(--size-2)}
   /* 프로젝트 유형: 확정 상태에서는 셀렉트 대신 텍스트 */
   .ptype .ro-tx{display:none;font-size:var(--font-size-c1);font-weight:600;color:var(--neutral-800);line-height:25px;white-space:nowrap}
-  .ptype.ro .mini-select{display:none}
-  .ptype.ro .ro-tx{display:inline-block}
+  
+  
   /* 주요 일정 비대상 토글 */
   .na-sw{display:inline-flex;align-items:center;gap:var(--size-4);margin-left:var(--size-8);margin-right:auto;font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-600);cursor:pointer;user-select:none}   /* Figma toggle: 'RM 비대상' 11px Medium · 간격 4 */
   .na-sw.ro{cursor:default}
@@ -1417,6 +1417,13 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 /* [가이드] Toast 580 고정 · Container 상단 10 가운데 — README §5 */
 .toast{width:calc(var(--size-80) * 7 + var(--size-20));min-width:0}
 
+/* [수정 12/11] 단계 기준일 입력 글자 세로 가운데 — 소수점 좌표에서 input 글자만 위로 반올림되던 문제 */
+.inp.dates{padding-top:0;padding-bottom:0}
+.dates .it{height:100%}
+.dates .dinp{height:100%;line-height:var(--size-24)}
+/* [수정 12/11] 확정 탭도 Figma 89:499894 처럼 SelectBox(small) 표시 · 선택은 잠금 */
+.ptype.ro button.mini-select:disabled .ico10{opacity:1}
+
 </style>
 </head>
 <body>
@@ -1509,7 +1516,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 
       <div class="scroll">
         <div class="ptitle"><button type="button" class="bk" aria-label="뒤로가기"><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjEyIiB2aWV3Qm94PSIwIDAgMTIgMTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJpY29uX2Fycm93Ij4KPHBhdGggaWQ9Ikljb25zIChTdHJva2UpIiBkPSJNOC44ODU3NCAxMS4xMzU3QzguNTM0MjcgMTEuNDg3MSA3Ljk2NTczIDExLjQ4NzEgNy42MTQyNiAxMS4xMzU3TDMuMTE0MjYgNi42MzU2N0MyLjc2Mjc4IDYuMjg0MiAyLjc2Mjc4IDUuNzE1NjYgMy4xMTQyNiA1LjM2NDE5TDcuNjE0MjYgMC44NjQxODlDNy45NjU3MyAwLjUxMjcxNyA4LjUzNDI3IDAuNTEyNzE3IDguODg1NzQgMC44NjQxODlDOS4yMzcyMSAxLjIxNTY2IDkuMjM3MjEgMS43ODQyIDguODg1NzQgMi4xMzU2N0w1LjAyMTQ4IDUuOTk5OTNMOC44ODU3NCA5Ljg2NDE5QzkuMjM3MjEgMTAuMjE1NyA5LjIzNzIxIDEwLjc4NDIgOC44ODU3NCAxMS4xMzU3WiIgZmlsbD0iIzQ0NEI1OSIvPgo8L2c+Cjwvc3ZnPgo=" width="12" height="12" alt=""></button><h3>설정</h3></div>
-        <div class="ptabs"><span>권한 및 메일 설정</span><span class="on">단계・점검항목 설정</span><span>PM Monthly / 직책자 Dashboard 설정</span></div>
+        <div class="ptabs"><span>권한 및 메일 설정</span><span class="on">단계・점검항목 설정</span><span>PM Monthly / 직책자 Dashboard 설정</span><span>대표 사업기회 선정 및 통합</span></div>
 
         <!-- 단계/기간 설정 -->
         <div class="card">
@@ -1595,7 +1602,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   <div class="hm">
     <div class="hm-hd"><div class="bar"><div class="tl"><h3 id="mailTitle">Monthly 원본 메일</h3></div><button type="button" class="hm-x" data-mclose aria-label="닫기"><img src="data:image/svg+xml;base64,PHN2ZyBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8ZyBpZD0iY2xvc2UiPgo8ZyBpZD0iSWNvbnMiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzBfMTcwIiBzdHJva2U9IiM3QzgzOTAiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMF8wXzE3MCIgc3Ryb2tlPSIjNjY4NEZGIiBzdHJva2Utb3BhY2l0eT0iMC4wOCIvPgo8L2c+CjwvZz4KPGRlZnM+CjxwYXRoIGlkPSJzdHJva2UwXzBfMTcwIiBkPSJNMTcgN0wxMiAxMk0xMiAxMkw3IDE3TTEyIDEyTDcgN00xMiAxMkwxNyAxNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9kZWZzPgo8L3N2Zz4K" alt=""></button></div></div>
     <div class="hm-bd" id="mailBd"></div>
-    <div class="ml-ft"><button type="button" class="btn" data-mclose>닫기</button></div>
   </div>
 </div>
 <div class="hm-dim" id="cfModal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
@@ -2829,7 +2835,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     return monList.map((m,i) => {
       if (m !== one) return '';
       const lbl = esc(monLbl(m)), a = esc(monA(m));
-      if (m.applied) return `<div class="mnoti done" role="status"><span class="pfx"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="6.2"/><path d="M4.4 7.1l1.8 1.8 3.4-3.6"/></svg></span><p>${lbl}을 <b>${m.kind === 'period' ? a.replace(' ~ ', '~') : a}</b><span class="sb">로 ${m.wasNew ? '입력' : '반영'}했습니다.</span><span class="l2">${m.kind === 'period' ? '이후 단계 기준일 자동 조정 ' : ''}<b>저장</b>하면 변경 사유 입력 후 확정됩니다.</span></p>
+      if (m.applied) return `<div class="mnoti done" role="status"><span class="pfx"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M5.46115 0.19637C6.92837 -0.135128 8.46387 0.0165662 9.83786 0.628743C10.267 0.819962 10.4597 1.32239 10.2685 1.75155C10.0772 2.1804 9.57473 2.37337 9.14572 2.18221C8.10688 1.71936 6.94646 1.60518 5.83713 1.85579C4.72773 2.10645 3.72893 2.70873 2.98996 3.57332C2.25106 4.43789 1.8104 5.51807 1.73557 6.65291C1.66077 7.78776 1.95566 8.91684 2.57468 9.87093C3.19358 10.8247 4.10415 11.5532 5.17062 11.9473C6.23741 12.3415 7.40399 12.3808 8.4946 12.0584C9.58529 11.7359 10.5428 11.069 11.2238 10.158C11.8198 9.36082 12.1759 8.41349 12.2561 7.42708L12.2732 7.00325V6.43929C12.2735 5.96972 12.6546 5.58992 13.1242 5.58992C13.5939 5.58992 13.975 5.96972 13.9753 6.43929V7.00325C13.9745 8.50751 13.4866 9.97179 12.5859 11.1766C11.6852 12.3813 10.419 13.2623 8.97653 13.6888C7.53412 14.1152 5.99193 14.0648 4.58102 13.5435C3.17047 13.0223 1.96629 12.0586 1.14768 10.7972C0.328942 9.53527 -0.0604309 8.04111 0.0385442 6.54012C0.137656 5.03945 0.719143 3.61089 1.69626 2.46761C2.67341 1.32435 3.99424 0.528002 5.46115 0.19637ZM12.5227 1.50203C12.8547 1.16982 13.3935 1.17004 13.7258 1.50203C14.0578 1.83412 14.0577 2.37292 13.7258 2.70516L7.6008 8.83529C7.44129 8.99495 7.22493 9.08474 6.99924 9.0848C6.77362 9.0848 6.55721 8.99482 6.39768 8.83529L4.56052 6.99813C4.22833 6.66591 4.22831 6.12721 4.56052 5.795C4.89275 5.46317 5.43155 5.46294 5.76364 5.795L6.99924 7.0306L12.5227 1.50203Z"/></svg></span><p>${lbl}을 <b>${m.kind === 'period' ? a.replace(' ~ ', '~') : a}</b><span class="sb">로 ${m.wasNew ? '입력' : '반영'}했습니다.</span><span class="l2">${m.kind === 'period' ? '이후 단계 기준일 자동 조정 ' : ''}<b>저장</b>하면 변경 사유 입력 후 확정됩니다.</span></p>
         ${MAIL_BTN(i)}<div class="ma"><button type="button" class="btn" data-pact="undo" data-mi="${i}">${m.wasNew ? '입력 취소' : '반영 취소'}</button></div></div>`;
       const b = monB(m);
       if (b == null) return `<div class="mnoti new" role="alert">${SVG_WARN}<p>Monthly 보고에 ${lbl}이 새로 보고되었습니다.<span class="l2"><span class="mv"><em class="ni">미입력</em><i class="arw" aria-label="에서"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M7.8252 2.57515C8.05951 2.34084 8.44049 2.34084 8.6748 2.57515L11.6748 5.57515C11.9091 5.80946 11.9091 6.19044 11.6748 6.42476L8.6748 9.42476C8.44049 9.65907 8.05951 9.65907 7.8252 9.42476C7.59088 9.19045 7.59088 8.80946 7.8252 8.57515L9.7998 6.60054L0.75 6.60054C0.418629 6.60054 0.149414 6.33133 0.149414 5.99995C0.149414 5.66858 0.418629 5.39937 0.75 5.39937L9.7998 5.39937L7.8252 3.42476C7.59088 3.19044 7.59088 2.80946 7.8252 2.57515Z"/></svg></i><b>${a}</b></span><span class="mq">이 날짜로 입력할까요?</span></span></p>

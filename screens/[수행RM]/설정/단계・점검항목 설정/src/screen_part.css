@@ -423,8 +423,8 @@
   #tabEditing .mdot{margin-left:var(--size-2)}
   /* 프로젝트 유형: 확정 상태에서는 셀렉트 대신 텍스트 */
   .ptype .ro-tx{display:none;font-size:var(--font-size-c1);font-weight:600;color:var(--neutral-800);line-height:25px;white-space:nowrap}
-  .ptype.ro .mini-select{display:none}
-  .ptype.ro .ro-tx{display:inline-block}
+  
+  
   /* 주요 일정 비대상 토글 */
   .na-sw{display:inline-flex;align-items:center;gap:var(--size-4);margin-left:var(--size-8);margin-right:auto;font-size:var(--font-size-c2);font-weight:500;line-height:1.5;color:var(--neutral-600);cursor:pointer;user-select:none}   /* Figma toggle: 'RM 비대상' 11px Medium · 간격 4 */
   .na-sw.ro{cursor:default}
@@ -707,3 +707,10 @@
 .btn{border-radius:var(--radius-6)}
 /* [가이드] Toast 580 고정 · Container 상단 10 가운데 — README §5 */
 .toast{width:calc(var(--size-80) * 7 + var(--size-20));min-width:0}
+
+/* [수정 12/11] 단계 기준일 입력 글자 세로 가운데 — 소수점 좌표에서 input 글자만 위로 반올림되던 문제 */
+.inp.dates{padding-top:0;padding-bottom:0}
+.dates .it{height:100%}
+.dates .dinp{height:100%;line-height:var(--size-24)}
+/* [수정 12/11] 확정 탭도 Figma 89:499894 처럼 SelectBox(small) 표시 · 선택은 잠금 */
+.ptype.ro button.mini-select:disabled .ico10{opacity:1}
