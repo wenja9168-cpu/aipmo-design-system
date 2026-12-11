@@ -102,13 +102,13 @@
     openPopup(`<div class="Popup Popup--modal-medium" role="dialog" aria-modal="true" aria-labelledby="mdTit">
       <header class="Popup-Header"><h2 class="Popup-Header__tit" id="mdTit">${m} 월간보고</h2><button type="button" class="Button--icon-assistive-xsmall" data-close aria-label="닫기">${ICON['close-bold']}</button></header>
       <div class="Popup__content">
+        <section class="Popup-Section" aria-labelledby="mdInfo"><h3 class="Popup-Section__tit" id="mdInfo">보고 내용</h3>
         <div class="DataTable DataTable--normal DataTable--kv"><table>
           ${row('제목', esc(subj(m)))}${row('보낸사람', esc(PJ.pm))}${row('받는사람', 'aipmo@sk.com')}${row('수신일시', `${g} 09:${p2(10 + mo)}`)}
-        </table></div>
-        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부파일<span class="Popup-Section__cnt">(<b>${files.length}</b>건)</span></h3>
-          <div class="Notification Notification--info" role="note"><span class="Notification__icon" aria-hidden="true">${ICON.info}</span><p>현장 분석 파일중 음성 파일은 분석 후 보안규정에 따라 서버에 저장되지 않습니다.</p></div>
+        </table></div></section>
+        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
           <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
-        <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">메일 내용</h3>
+        <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">상세 내용</h3>
         <div class="Mail-Body" tabindex="0">안녕하세요, ${esc(PJ.name)} PM ${esc(PJ.pm)}입니다.
 
 ${m.replace('.', '년 ')}월 월간보고 송부드립니다.

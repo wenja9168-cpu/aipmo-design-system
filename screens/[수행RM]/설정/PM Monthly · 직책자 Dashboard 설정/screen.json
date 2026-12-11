@@ -73,6 +73,10 @@
     {
       "date": "2026-12-11",
       "note": "월간보고 모달 Figma 1972:149678 반영 (src/patch_1211h.py) — 첨부 FileUpload 세로 목록(576×36 · 간격 4 · 목록 90 스크롤 · 106), 메일 내용 TextField 560 · 텍스트 x14 폭 572, Scroll 막대 4 · Neutral/250, 모달 640×1003 · 높이 제한 100vh-64. 파일명 · 메일 본문 데이터는 유지"
+    },
+    {
+      "date": "2026-12-11",
+      "note": "월간보고 모달 Figma 1972:149678 변경분 (src/patch_1211i.py) — 섹션 제목 Bullet 제거 · T4 SemiBold, 「보고 내용」 제목 추가, 「첨부 파일 (3개)」 · 안내 Notification 삭제, 「상세 내용」 TextField 500, 간격 16/6 → 모달 640×947"
     }
   ],
   "links": []

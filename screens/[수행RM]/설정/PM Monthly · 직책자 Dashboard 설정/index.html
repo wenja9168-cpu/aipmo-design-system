@@ -900,7 +900,7 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 .FileUpload-Item-List__tit{flex:1;min-width:0;display:flex;font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:600;color:var(--fg-label-neutral)}
 .FileUpload-Item-List__name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .FileUpload-Item-List__ext{flex:none}
-.Mail-Body{white-space:pre-wrap;height:calc(var(--size-80) * 7);overflow:auto;padding:var(--spacing-8) var(--spacing-14);background:var(--common-100);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8);
+.Mail-Body{white-space:pre-wrap;height:calc(var(--size-80) * 6 + var(--size-20));overflow:auto;padding:var(--spacing-8) var(--spacing-14);background:var(--common-100);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8);
   font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--neutral-700)}
 
 /* Toast — success · dark (Transparent/Black 80 · Background blur 4) · 580 고정 · Result Container 상단 10 · 가운데 · 순차 중첩 (Figma 1981:566453) */
@@ -982,6 +982,13 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 /* 모달 1003 이 1080 화면에 다 들어가도록 위아래 여백 32 (높이 제한 100vh - 64) */
 .Popup{max-height:calc(100vh - var(--size-64))}
 .Popup--modal-medium .FileUpload-Group::-webkit-scrollbar-button,.Popup--modal-medium .Mail-Body::-webkit-scrollbar-button{display:none}
+
+/* patch_1211i — 월간보고 모달 섹션 (Figma 1972:149678 · Content g16 · 섹션 g6 · 제목 T4 SemiBold · Bullet 없음) */
+.Popup--modal-medium .Popup__content{gap:var(--spacing-16)}
+.Popup--modal-medium .Popup-Section{gap:var(--spacing-6)}
+.Popup--modal-medium .Popup-Section__tit{font-size:var(--font-size-t4);line-height:var(--line-height-t4)}
+.Popup--modal-medium .Popup-Section__tit::before{content:none}
+.Popup--modal-medium .Popup-Section__cnt{font-size:var(--font-size-b4);line-height:var(--line-height-b4)}
 
 </style>
 </head>
@@ -1467,13 +1474,13 @@ window.WASH_ICON = {"chevron-left": "<svg viewBox=\"0 0 8 8\" fill=\"none\" xmln
     openPopup(`<div class="Popup Popup--modal-medium" role="dialog" aria-modal="true" aria-labelledby="mdTit">
       <header class="Popup-Header"><h2 class="Popup-Header__tit" id="mdTit">${m} 월간보고</h2><button type="button" class="Button--icon-assistive-xsmall" data-close aria-label="닫기">${ICON['close-bold']}</button></header>
       <div class="Popup__content">
+        <section class="Popup-Section" aria-labelledby="mdInfo"><h3 class="Popup-Section__tit" id="mdInfo">보고 내용</h3>
         <div class="DataTable DataTable--normal DataTable--kv"><table>
           ${row('제목', esc(subj(m)))}${row('보낸사람', esc(PJ.pm))}${row('받는사람', 'aipmo@sk.com')}${row('수신일시', `${g} 09:${p2(10 + mo)}`)}
-        </table></div>
-        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부파일<span class="Popup-Section__cnt">(<b>${files.length}</b>건)</span></h3>
-          <div class="Notification Notification--info" role="note"><span class="Notification__icon" aria-hidden="true">${ICON.info}</span><p>현장 분석 파일중 음성 파일은 분석 후 보안규정에 따라 서버에 저장되지 않습니다.</p></div>
+        </table></div></section>
+        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
           <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
-        <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">메일 내용</h3>
+        <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">상세 내용</h3>
         <div class="Mail-Body" tabindex="0">안녕하세요, ${esc(PJ.name)} PM ${esc(PJ.pm)}입니다.
 
 ${m.replace('.', '년 ')}월 월간보고 송부드립니다.
