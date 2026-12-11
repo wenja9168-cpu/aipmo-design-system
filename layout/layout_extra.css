@@ -1,0 +1,16 @@
+/* 표준 레이아웃(port.py CSS)이 함께 필요로 하는 값 — tokens.css 뒤에 넣는다 */
+
+/* Library Size (§2.6 Size/{값}px · §4.1 최소 지원 폭) — tokens.css에 아직 생성되지 않은 Figma `Library` 컬렉션 값 */
+:root{
+  --size-2:2px;--size-4:4px;--size-6:6px;--size-8:8px;--size-10:10px;--size-12:12px;--size-14:14px;--size-16:16px;--size-18:18px;
+  --size-20:20px;--size-24:24px;--size-28:28px;--size-32:32px;--size-36:36px;--size-40:40px;--size-48:48px;--size-56:56px;--size-64:64px;--size-72:72px;--size-80:80px;
+  --layout-min-width:1300px; --stroke-width:1px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{min-width:var(--layout-min-width);font-family:var(--font-family);font-size:var(--font-size-c1);line-height:var(--line-height-c1);color:var(--fg-label-neutral);-webkit-font-smoothing:antialiased}
+/* 기준 화면 전역 기본값 (checklist_v13_confirm.html) */
+body{color:var(--neutral-700);background:var(--bg-common-normal)}
+button{font-family:inherit;cursor:pointer}
+p{margin:0}
+img{display:block}
