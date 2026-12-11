@@ -19,7 +19,52 @@ AI와 사람이 화면을 만들기 전에 먼저 읽는 목차입니다. 값이
 | DataTable | [components/data-table.md](components/data-table.md) | 테이블 타입, 셀 Type, 행 상태 토큰, AI 비정형 셀 규칙 |
 | Modal (Popup: Modal / Alert) | [components/modal.md](components/modal.md) | Width 6종, 20R · Shadow 없음, 하단 2버튼 규칙 |
 
-예정: SelectBox · Input · CheckBox · Radio · Tag & Badge · EmptyState · Toast · Notification · Tooltip
+<!-- figma-sync:start -->
+### 전체 컴포넌트 매핑 (자동 생성)
+
+> Figma Design Library(v2.0) 컴포넌트 182개 · 아이콘 208개 → 계약 문서 (2026-12-11 추출 · `python3 scripts/sync_components.py`). 「사용 규칙」이 `[확인 필요]`인 문서는 Figma 속성만 확정이고 사용 규칙은 아직 정해지지 않았습니다.
+
+| 문서 | 컴포넌트 | Figma 컴포넌트 | 개수 | 사용 규칙 |
+|---|---|---|---|---|
+| [logo.md](components/logo.md) | Logo | `Logo/AXgentixWire/PMO` | 1 | `[확인 필요]` |
+| [button.md](components/button.md) | Button | `Button` · `Button/Header` · `Button/Actions` · `Button/Rounded` · `Button/ArrowCircle` · `Button/Outlink` · `Button/Back` | 7 | 작성됨 |
+| [header.md](components/header.md) | Header (Header/Tit · Header/Tab) | `Header/ButtonArea` · `Header/Tab` · `Header/ActionBtn (new)` · `Header/Tit` | 6 | `[확인 필요]` |
+| [tab.md](components/tab.md) | Tab | `Tab` | 5 | `[확인 필요]` |
+| [date-picker.md](components/date-picker.md) | DatePicker | `DatePicker` | 2 | `[확인 필요]` |
+| [toggle-switch.md](components/toggle-switch.md) | ToggleSwitch | `ToggleSwitch` | 1 | `[확인 필요]` |
+| [segment-switch.md](components/segment-switch.md) | SegmentSwitch | `SegmentSwitch` | 1 | `[확인 필요]` |
+| [radio.md](components/radio.md) | Radio | `Radio` | 1 | `[확인 필요]` |
+| [checkbox.md](components/checkbox.md) | CheckBox | `CheckBox` | 1 | `[확인 필요]` |
+| [stepper.md](components/stepper.md) | Stepper | `Stepper(large)` · `Stepper(small)` | 5 | `[확인 필요]` |
+| [data-table.md](components/data-table.md) | DataTable | `DragDrop/Table` · `Table/Cell` · `CellFloating` | 5 | 작성됨 |
+| [tooltip.md](components/tooltip.md) | Tooltip | `Tooltip` · `cursor tooltip` | 6 | `[확인 필요]` |
+| [top-navigation.md](components/top-navigation.md) | TopNavigation | `TopNavigation` | 2 | `[확인 필요]` |
+| [depthbar.md](components/depthbar.md) | Depthbar | `Item/Depthbar` · `Item/Depthbar/Text` | 2 | `[확인 필요]` |
+| [text.md](components/text.md) | Text · Bullet · List | `List` · `Text/History` · `Text/SearchData` · `Bullet` · `Text/Date` · `Treemenu` · `Bullet/Dia` · `Bullet/Summary` · `Text/Tit` · `Text/Description` · `Text/SubTit` | 11 | `[확인 필요]` |
+| [utilities.md](components/utilities.md) | Utilities (Divider · Drag · Scroll · Gradient) | `Gradient` · `Divider` · `Drag` · `Scroll` · `Scroll/Btn/Arrow` · `drag` | 6 | `[확인 필요]` |
+| [empty-state.md](components/empty-state.md) | EmptyState | `EmptyState` | 1 | `[확인 필요]` |
+| [pagination.md](components/pagination.md) | Pagination | `Pagination/Number` · `Pagination/Dot` | 4 | `[확인 필요]` |
+| [card.md](components/card.md) | Card · Container · Total | `Card/Outline` · `Card/Main` · `Card/Container` · `Container/List` · `Container/Skill` · `Card` · `Card/Main/Btn` · `Card/AI/Result` · `Card/AI/Text` · `Card/Report` · `Total` | 15 | `[확인 필요]` |
+| [loading.md](components/loading.md) | DataLoader · Skeleton | `DataLoader` · `DataLoader/Icon/Filled/Status` · `Skeleton` | 4 | `[확인 필요]` |
+| [notification.md](components/notification.md) | Notification | `Notification/Inline` · `Notification/Ai` · `Notification/Stack` | 3 | `[확인 필요]` |
+| [toast.md](components/toast.md) | Toast | `Toast` | 1 | `[확인 필요]` |
+| [tag-badge.md](components/tag-badge.md) | Tag · Badge · State · Chip | `Badge/Status` · `Tag` · `Badge` · `Badge/AI` · `State` · `Chip` · `State/Navi` · `Tag/Description` · `Tag/Percentage` · `Label/Promis` · `Chip/Annotation` · `Chip/Email` · `dot` · `Badge/Small` · `Tag/Status` · `Tag/Date` · `Badge/AiSummary` · `Badge/AI/Text` | 18 | `[확인 필요]` |
+| [check-list.md](components/check-list.md) | CheckList | `CheckList` | 1 | `[확인 필요]` |
+| [modal.md](components/modal.md) | Modal (Popup: Modal / Alert) | `Alert` | 6 | 작성됨 |
+| [todo.md](components/todo.md) | Todo (LNB Todo) | `LNB/Todo/Process` · `Todo/List/Item` · `LNB/Todo/Card` · `LNB/Todo/Card/Detail` · `Todo/BottomInfo` | 6 | `[확인 필요]` |
+| [lnb.md](components/lnb.md) | Lnb | `Lnb` | 7 | `[확인 필요]` |
+| [input.md](components/input.md) | Input | `Input` · `Input/Multi` · `Input/Search` · `Input/Multi/Item` · `Input/ValidationMessage` · `Input/Info/Risk` · `Input/Info/InputPlan` | 8 | `[확인 필요]` |
+| [text-field.md](components/text-field.md) | TextField | `TextField` | 3 | `[확인 필요]` |
+| [select-box.md](components/select-box.md) | SelectBox | `SelectBox` | 7 | `[확인 필요]` |
+| [login.md](components/login.md) | LoginContainer | `LoginContainer` | 1 | `[확인 필요]` |
+| [chat.md](components/chat.md) | Chat (ChatContainer) | `ChatContainer(new)` · `Chat/GlassBox` · `Chat/GlassBox/Item` · `Chat/Ai/Text` · `Chat/Inputfield` · `Chat/Answer` · `Chat/Hedging/History` · `Chat/Hedging/List` · `Chat/Hedging/Button` · `Chat/Hedging/Icon/Chevron` | 17 | `[확인 필요]` |
+| [template.md](components/template.md) | Template (Banner · ContainerArea) | `Banner` · `ContainerArea` | 2 | `[확인 필요]` |
+| [floating.md](components/floating.md) | Floating · FloatingGuide | `Floating/Download` · `Floating/Bar` · `Floating/Reference` · `FloatingGuide/ActionBtn` · `FloatingGuide/Popup` | 8 | `[확인 필요]` |
+| [info-card.md](components/info-card.md) | Info/Card | `Info/Card/Neutral` · `Info/Card` | 2 | `[확인 필요]` |
+| [file-upload.md](components/file-upload.md) | FileUpload | `FileUpload` | 2 | `[확인 필요]` |
+| [accordion.md](components/accordion.md) | Accordion | `Card/Accordion` · `Accordion/Faq` · `Accordion/CheckBox` · `Accordion/CostInfo` | 4 | `[확인 필요]` |
+| [icons.md](components/icons.md) | Icon | 아이콘 208개 | 208 | 작성됨 (README §2) |
+<!-- figma-sync:end -->
 
 ## 읽는 순서
 
