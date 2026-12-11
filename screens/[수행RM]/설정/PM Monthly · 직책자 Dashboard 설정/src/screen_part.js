@@ -98,16 +98,14 @@
     const fileType = ext => (FILE_TYPE.find(t => t[2].includes(ext)) || FILE_TYPE[0]).slice(0, 2);
     const chip = f => { const i = f.lastIndexOf('.'), base = f.slice(0, i), ext = f.slice(i), [c, ic] = fileType(ext.slice(1).toLowerCase());
       return `<div class="FileUpload-Item-List"><span class="Icon-Color-Tint-Data Icon-Color-Tint-Data--${c}" aria-hidden="true">${ICON[ic]}</span><span class="FileUpload-Item-List__tit"><span class="FileUpload-Item-List__name">${esc(base)}</span><span class="FileUpload-Item-List__ext">${esc(ext)}</span></span></div>`; };
-    const files = ['차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축_월간보고서.ppt', '차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축_공정현황.ppt', '차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축.docx'];   // Figma 1972:149678 샘플
+    const files = ['차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축_월간보고서.docx', '차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축_공정현황.ppt', '차세대 포스코ICT 스마트팩토리 AI 통합 플랫폼 구축.docx'];   // Figma 1972:149678 샘플
     openPopup(`<div class="Popup Popup--modal-medium" role="dialog" aria-modal="true" aria-labelledby="mdTit">
       <header class="Popup-Header"><h2 class="Popup-Header__tit" id="mdTit">${m} 월간보고</h2><button type="button" class="Button--icon-assistive-xsmall" data-close aria-label="닫기">${ICON['close-bold']}</button></header>
       <div class="Popup__content">
-        <section class="Popup-Section" aria-labelledby="mdInfo"><h3 class="Popup-Section__tit" id="mdInfo">보고 내용</h3>
+        <section class="Popup-Section" aria-labelledby="mdInfo"><h3 class="Popup-Section__tit" id="mdInfo">월간보고 항목</h3>
         <div class="DataTable DataTable--normal DataTable--kv"><table>
           ${row('제목', esc(subj(m)))}${row('보낸사람', esc(PJ.pm))}${row('받는사람', 'aipmo@sk.com')}${row('수신일시', `${g} 09:${p2(10 + mo)}`)}
         </table></div></section>
-        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
-          <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
         <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">상세 내용</h3>
         <div class="Mail-Body" tabindex="0">${[0, 1].map(() => `안녕하세요, ${esc(PJ.name)} PM ${esc(PJ.pm)}입니다.
 
@@ -120,6 +118,8 @@ ${m.replace('.', '년 ')}월 월간보고 송부드립니다.
 자세한 내용은 첨부한 월간보고서와 공정현황을 확인 부탁드립니다.
 
 감사합니다.`).join('\n\n')}</div></section>
+        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
+          <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
       </div></div>`);
   }
   // ---- Toast (580 고정 · Container 상단 10 · 순차 중첩) ----
