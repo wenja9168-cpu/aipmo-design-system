@@ -302,9 +302,84 @@ TAB_JS = r'''<script>
 })();
 </script>'''
 
+# ===== LNB 해상도별 (Design Library QdSoU2FW4XqAOUNUerpOLv · Lnb 672:5540 · Expand=true/false × Breakpoint=1920/1536/1300) =====
+# 2026-12-12 · 폭은 --scale-lnb-* 토큰, 그 밖의 패딩 · 간격 · 배경 · 사업기회 관리 배치를 Figma 실측값으로 맞춤
+LNB_BP_CSS = '''
+/* ===== LNB 해상도별 (Figma Lnb 672:5540) ===== */
+/* 1920 접힘(5800:30389): Bottom = BtnArea(28 · 간격 4) → 16 → 프로필(위 24 · 아래 16) */
+.lnb .bottom{gap:0}
+.lnb .bottom .ico + .ico{margin-top:var(--spacing-4)}
+.lnb .bottom .profile{margin-top:var(--spacing-16)}
+.lnb .profile{box-sizing:border-box;height:auto}
+
+/* 1536 (11374:521352 접힘 · 11374:479791 펼침): 위아래 12 · 패널 배경 없음 (2026-12-12 요청: Figma의 Primary/20 · 12R 배경 제외) */
+@media (max-width:1919px){
+  .lnb{padding:var(--spacing-12) var(--spacing-6)}
+  .lnbx{top:var(--spacing-12);bottom:var(--spacing-12)}
+  .lnb .bottom{padding:0 var(--spacing-6)}
+  .lnb .bottom .ico + .ico{margin-top:var(--spacing-2)}
+  .lnb .bottom .profile{margin-top:var(--spacing-12);padding:var(--spacing-16) 0}
+  .lx-main{gap:var(--spacing-24)}
+  .lx-con{gap:var(--spacing-16)}
+  .lx-sec{gap:var(--spacing-6)}
+  .lx-tit,.lx-tit .tl{gap:var(--spacing-2)}
+  .lx-tit .rt{padding-right:var(--spacing-8)}
+  .lx-card.lx-tiles{padding:var(--spacing-8);gap:var(--spacing-4)}
+  .lx-list{gap:0}
+  .lx-pj{padding:var(--spacing-4) var(--spacing-8)}
+  .lx-card.lx-guide{padding:var(--spacing-10);gap:var(--spacing-4)}
+  .lx-guide p br{display:none}   /* 고정 줄바꿈 해제 · 뒤 공백으로 자연 줄바꿈 (Figma 1536/1300 텍스트 폭 기준) */
+  .lx-tile{white-space:nowrap}   /* Figma 1536: 타일 56 · 글자 48 — 한 줄 유지 */
+  .lx-bottom{gap:var(--spacing-12)}
+  .lx-btns{gap:var(--spacing-2)}
+  .lx-mg{gap:var(--spacing-4)}
+  .lx-prof{padding:var(--spacing-16) 0 var(--spacing-16) var(--spacing-2);gap:var(--spacing-6)}
+}
+/* 1300 (11374:531958 접힘 · 11374:532058 펼침, 2026-12-12 갱신): 위아래 8 · 섹션 간격 16 · 사업기회 관리는 세로 목록(행 25 · 6R · 아이콘 12) */
+@media (max-width:1535px){
+  .lnb{padding:var(--spacing-8) var(--spacing-6)}
+  .lnbx{top:var(--spacing-8);bottom:var(--spacing-8)}
+  .lnb .bottom .ico + .ico{margin-top:0}
+  .lnb .bottom .profile{margin-top:var(--spacing-10);padding:var(--spacing-10) 0 var(--spacing-12)}
+  .lx-main{gap:var(--spacing-16)}
+  .lx-sec{gap:var(--spacing-4)}
+  .lx-tit .rt{padding-right:var(--spacing-10)}
+  .lx-tit,.lx-tit .tl{gap:0}   /* Figma 2026-12-12 갱신: 타이틀 아이콘–글자 간격 0 */
+  .lx-tit .li{width:13px!important;height:13px!important}   /* 타이틀 아이콘 14 → 13 (20 상자 안 · Figma 원본 값, 허용 사이즈 밖 — README 예외) */
+  .lx-card.lx-tiles{flex-direction:column;padding:var(--spacing-8);gap:var(--spacing-4)}
+  .lx-tile{flex:none;flex-direction:row;justify-content:flex-start;gap:var(--spacing-2);padding:var(--spacing-4) var(--spacing-8);text-align:left;border-radius:var(--radius-6)}
+  .lx-tile .ib{width:var(--size-16);height:var(--size-16)}
+  .lx-tile .li{width:var(--size-12)!important;height:var(--size-12)!important}   /* 인라인 14 → Figma 12 */
+  .lx-card.lx-guide{padding:var(--spacing-8)}
+  .lx-bottom{gap:var(--spacing-10)}
+  .lx-btns{gap:0}
+  .lx-prof{padding:var(--spacing-10) 0 var(--spacing-12) var(--spacing-2)}
+}
+
+/* Chat 카드 (사업명 · 고객사 · 현재 단계 …): 왼쪽 항목명은 값 첫 줄에 맞춰 위쪽 정렬 (2026-12-12 요청) */
+.ccard .k{align-self:flex-start;min-height:var(--size-18)}
+
+/* Chat 답변 첫 줄 그라데이션 (Figma Chat/Answer 7691:91237): 바탕 Fg/Label/Strong + Linear (50% #101828 50% → 75% #0066FF → 100% #23ACFA)
+   위치 · 각도는 기존과 같고(텍스트 상자 폭 기준), 색만 Figma 원본 값으로 (2026-12-12 요청 · 대응 토큰 없음 — README 예외) */
+.grad{--g:linear-gradient(98.21deg,rgba(16,24,40,.5) 6.96%,#0066FF 19.94%,#23ACFA 32.92%)}
+.grad.g2{--g:linear-gradient(98.21deg,rgba(16,24,40,.5) 7.59%,#0066FF 45.64%,#23ACFA 69.63%);
+  background-image:var(--g),linear-gradient(90deg,var(--blue-600),var(--blue-600))}   /* Figma: 이 줄만 바탕 Blue/600 */
+.grad.g3{--g:linear-gradient(93.5deg,rgba(16,24,40,.5) 11.03%,#0066FF 64.02%,#23ACFA 99.6%)}
+
+/* Chat 여백 (Figma ChatContainer(new) · 변수 Scale/chat/padding/*, 2026-12-12 갱신): AI 답변 오른쪽 56·16·16 = --scale-chat-padding-answer (port.py에서 적용)
+   사용자 메시지 왼쪽 80·32·32 = --scale-chat-padding-question */
+.user{padding-left:var(--scale-chat-padding-question)}
+
+/* Chat 답변 표 1300: 순서(No) 열은 내용 폭(hug) — 모든 행이 같은 열 폭을 쓰도록 subgrid (2026-12-12 요청) */
+@media (max-width:1535px){
+  .ctbl{display:grid;grid-template-columns:max-content minmax(0,1fr) 60px}
+  .ctbl .r{grid-column:1 / -1;grid-template-columns:subgrid}
+}
+'''
+
 BODY = f'''<div class="app chat-off">
 <!-- ===== [고정] LNB ===== -->
-{port.NAV}
+{port.NAV.replace('Risk를<br>검토', 'Risk를<br class="lx-br"> 검토')}
 <section class="result">
 <!-- ===== [고정] Header/Tit · Stepper · Chat 열기 ===== -->
 {HTIT}
@@ -338,6 +413,7 @@ html = f'''<!DOCTYPE html>
 /* ===== [고정] LNB · Header(htit·Stepper) · Chat — checklist_v13_confirm.html 이식 (port.py) ===== */
 {port.CSS}
 {CSS}
+{LNB_BP_CSS}
 /* ===== [작업 슬롯] 화면 스타일은 이 아래에 추가 ===== */
 </style>
 </head>

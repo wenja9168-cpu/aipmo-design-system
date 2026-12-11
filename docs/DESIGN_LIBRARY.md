@@ -7,7 +7,7 @@
 | 파일 | Design Library(v2.0) |
 | 버전 | v2.0 (작업중) |
 | 기준일 | 2026-11-16 |
-| 최종 수정 | 2026-12-04 **(최신)** |
+| 최종 수정 | 2026-12-12 **(최신)** |
 | 적용 범위 | AiPMO 2.0 리뉴얼 |
 | 폰트 | Pretendard Variable |
 | 디자인 문의 | 원정아 |
@@ -506,7 +506,8 @@
 | `Scale/chat/small` | 512 | 410 | 346 |
 | `Scale/lnb/expand` | 256 | 204 | 176 |
 | `Scale/chat/medium` | 616 | 492 | 420 |
-| `Scale/chat/padding/answer` | → `Spacing/56` | → `Spacing/24` | → `Spacing/24` |
+| `Scale/chat/padding/answer` | → `Spacing/56` | → `Spacing/16` | → `Spacing/16` |
+| `Scale/chat/padding/question` | → `Spacing/80` | → `Spacing/32` | → `Spacing/32` |
 | `Scale/chat/large` | 718 | 640 | 540 |
 | `Scale/lnb/fold` | 60 | 48 | 48 |
 | `Scale/gutter/gutter-large` | → `Spacing/16` | → `Spacing/12` | → `Spacing/12` |
@@ -796,6 +797,23 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 | Chat area | 12 Column / 6 Column |
 
 - LNB 폭 (Fold / Expand): 1920 60 / 256 · 1536 48 / 204 · 1300 48 / 176
+
+**LNB 해상도별** (Figma `Lnb` 672:5540 · `Expand` × `Breakpoint` 변형)
+
+LNB는 폭만 줄이는 것이 아니라 **해상도(1920 · 1536 · 1300)마다 디자인을 따로 정의한 커스텀 컴포넌트**입니다. 화면에서는 해당 해상도의 `Lnb` 변형(`Breakpoint`)을 그대로 쓰고, 다른 해상도 변형을 늘이거나 줄여 쓰지 않습니다. 해상도별 차이는 아래 표를 따릅니다.
+
+| 항목 | 1920 | 1536 | 1300 |
+|---|---|---|---|
+| 위아래 패딩 | 16 | 12 | 8 |
+| 패널 배경 | 없음 | 없음 (Figma 변형에는 Primary/20 · 12R — 화면에서는 빼기로 함) | 없음 |
+| 펼침: 영역 · 섹션 간격 / 섹션 내부 간격 | 32 · 24 / 8 | 24 · 16 / 6 | 16 · 16 / 4 |
+| 섹션 타이틀 아이콘 · 아이콘–글자 간격 | 14 · 4 | 14 · 2 | 13 · 0 |
+| 사업기회 관리 | 타일 3개 가로 (간격 6 · 카드 패딩 12) | 타일 3개 가로 (간격 4 · 패딩 8 · 글자 한 줄) | **세로 목록** (행 25 · 패딩 4/8 · 6R · 아이콘 12) |
+| 최근 조회 목록 | 행 간격 6 · 패딩 4/12 | 행 간격 0 · 패딩 4/8 | 1536과 같음 |
+| 업무가이드 카드 | 패딩 12 · 간격 8 | 패딩 10 · 간격 4 | 패딩 8 · 간격 4 |
+| 하단 메뉴 간격 · 프로필 위/아래 | 4 · 24/16 | 2 · 16/16 | 0 · 10/12 |
+| 접힘 하단 아이콘 | 28 · 간격 4, 프로필 앞 16 | 간격 2, 프로필 앞 12 | 간격 0, 프로필 앞 10 |
+
 - Result Container: 유연한 12 Column. 좌우 마진은 `Scale/result/margin` (1920 24 · 1536·1300 16)
 
 #### ScrollBar
@@ -856,7 +874,7 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 - 구성: Container · Tag Badge (사업 단계) · Header Title · Chat Action Button (펼침/접기) · User 메시지 · Answer · Answer Sub-Text `[생략가능]` · Content Area `[생략가능]` · Timestamp · New Chat Button `[생략가능]` · Inputfield · ScrollBar
 - Size: small / medium / large (`Scale/chat/*`, §2.7). Small은 인접 콘텐츠 영역 최대 확보, Large는 다양한 채팅 콘텐츠를 여유 있게.
 
-**AI 답변** — 우측 margin `Scale/chat/padding/answer` (1920 56 · 1536·1300 24)
+**AI 답변** — 우측 margin `Scale/chat/padding/answer` (1920 56 · 1536·1300 16)
 
 | 유형 | 간격 |
 |---|---|
@@ -866,7 +884,11 @@ Grid 스타일: `IconArea/line-20`, `ResultArea/1300/container`, `ResultArea/153
 
 콘텐츠 유형: Document Loading (진행 상태·진행률) · Summary · Table · GlassBox (진행 상태와 하위 항목 리스트)
 
-**사용자 메시지**: 2줄 이상이면 줄 간격 6px 고정, 여러 줄 개행 시 좌측 padding 80px 고정
+**사용자 메시지**: 2줄 이상이면 줄 간격 6px 고정, 좌측 padding `Scale/chat/padding/question` (1920 80 · 1536·1300 32)
+
+**AI 답변 첫 줄 강조 텍스트** (`Chat/Answer` 7691:91237): `Fg/Label/Strong` 바탕 + Linear 50% `#101828`/50% → 75% `#0066FF` → 100% `#23ACFA` (텍스트 상자 폭 기준). `#0066FF` · `#23ACFA`는 대응 Atomic 토큰 없음 (§5 확인 필요)
+
+**답변 안 Card** (사업명 · 고객사 · 현재 단계 …): 왼쪽 항목명은 값 첫 줄에 맞춰 **위쪽 정렬** · **답변 안 Table**: 1300에서 순서(No) 열은 내용 폭(hug), 1920 · 1536은 60 고정
 
 **Inputfield**
 - Chat Mode: Normal / Active / Filled
@@ -1219,6 +1241,8 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 - [x] **AI 테이블 바디 Min Height 누락**: 바디 36px, ChatContainer 안 테이블 바디는 28px 사용 가능으로 확정. → §4.7 반영
 - [x] **Gradient 스타일 값 확인**: 코드 표기 기준을 Figma와 같게 정함 (각도는 Figma 핸들 방향의 1:1 환산값, 정지점은 Figma 표시값, 레이어 불투명도는 알파에 곱함). §2.2 Gradient에 전체 스타일과 CSS 반영
   - [x] `Bg/Gradient/Brand` 정지점은 Figma 스타일 기준 0% · 61% · 100%로 통일 (Figma 문서도 수정 완료)
+- [ ] **Chat 답변 첫 줄 그라데이션 색 토큰 없음** (2026-12-12): `Chat/Answer` 강조 텍스트의 `#0066FF` · `#23ACFA`에 대응하는 Atomic 토큰이 없어 원본 값을 씁니다 (가까운 값: Blue/500 `#005CFF`, Cyan/400 `#2EC0E3`). 토큰 추가 또는 Paint Style 지정 필요. → §4.2
+- [ ] **LNB 1300 섹션 타이틀 아이콘 13px** (2026-12-12): 아이콘 허용 크기(8 · 10 · 12 · 16 · 24) 밖입니다. 12 또는 16으로 맞출지 확인 필요. → §4.1
 
 ### 5.2 네이밍 오타·불일치
 
@@ -1268,6 +1292,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-04 | Yellow/20 추가하지 않기로 결정 (명도가 너무 높음), §2.1 Yellow에 안내 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 화면 캡처 프레임 6개 `#old` 이동 (`SB-RM` 4개, `수행RM 메인 홈 Test (Dark)`, `image 2732`) | 원정아 |
 | v2.0 | 2026-12-11 | Button Size별 Radius 정의 — large · medium `Radius/8R` · small `Radius/6R` · xsmall `Radius/4R` (Figma Button 564:2231 바인딩 기준, 기존 문서는 전 사이즈 6R로 표기) · §2.4 Radius 용도 갱신 | 원정아 |
+| v2.0 | 2026-12-12 | Chat 해상도별 여백 현행화 — `Scale/chat/padding/answer` 1536·1300 24→16, `Scale/chat/padding/question` 추가 (80 · 32 · 32, 사용자 메시지 좌측) · §4.1 LNB 해상도별 표 추가 (1300 사업기회 관리 세로 목록, 섹션 타이틀 아이콘 13 등 · 패널 배경 미사용) · §4.2 답변 첫 줄 그라데이션 · 답변 Card 항목명 위쪽 정렬 · 답변 Table 1300 순서 열 hug | 원정아 |
 | v2.0 | 2026-12-04 | Gradient를 Figma Paint Style 값으로 다시 작성 (각도 재계산: brand 133°→124° 등, Yellow·Button Primary 그라데이션 추가, neutral 구성 수정) · 코드 표기 기준과 CSS 변수 추가 | 원정아 |
 | v2.0 | 2026-12-04 | 케이스 섹션을 템플릿 가이드 고도화용(진행 중)으로 정리 · 화면 캡처 6개 케이스 영역으로 정리 · Component 페이지 섹션 밖 요소 정리 · old 인스턴스 교체(Increase, Close/12) | 원정아 |
 | v2.0 | 2026-12-04 | old 인스턴스 남은 항목(`File(old)`, `(old) Lnb/Searchbar`, 예시 프레임 old 인스턴스) 처리 완료로 정리 · 문서 상단 파일·적용 범위·디자인 문의 문구 수정 | 원정아 |

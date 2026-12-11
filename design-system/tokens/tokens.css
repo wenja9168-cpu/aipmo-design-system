@@ -322,6 +322,7 @@
   --scale-lnb-expand: 256px;
   --scale-chat-medium: 616px;
   --scale-chat-padding-answer: var(--spacing-56);
+  --scale-chat-padding-question: var(--spacing-80);
   --scale-chat-large: 718px;
   --scale-lnb-fold: 60px;
   --scale-gutter-gutter-large: var(--spacing-16);
@@ -337,7 +338,8 @@
     --scale-chat-small: 410px;
     --scale-lnb-expand: 204px;
     --scale-chat-medium: 492px;
-    --scale-chat-padding-answer: var(--spacing-24);
+    --scale-chat-padding-answer: var(--spacing-16);
+    --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 640px;
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
@@ -354,7 +356,8 @@
     --scale-chat-small: 346px;
     --scale-lnb-expand: 176px;
     --scale-chat-medium: 420px;
-    --scale-chat-padding-answer: var(--spacing-24);
+    --scale-chat-padding-answer: var(--spacing-16);
+    --scale-chat-padding-question: var(--spacing-32);
     --scale-chat-large: 540px;
     --scale-lnb-fold: 48px;
     --scale-gutter-gutter-large: var(--spacing-12);
