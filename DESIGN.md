@@ -115,7 +115,15 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 - **Modal** ([modal.md](design-system/components/feedback/modal.md))
   - 2줄 이내 확인은 Alert, 그 이상은 Modal. 하단은 2버튼.
   - 되돌릴 수 없는 행동의 확정 버튼은 "확인"이 아니라 **행동 이름**(통합 · 삭제)으로 쓰고, 경고 문구를 본문 첫 줄에 둡니다. 실행 전 대상과 결과(건수 · 합계)를 요약해 보여줍니다. **[관찰]**
+  - 조회 전용 팝업(원본 메일 보기 · 이력 조회 등)은 확정 액션이 없으므로 하단 [닫기]를 두지 않고 우측 상단 X로만 닫습니다. **[관찰]**
 - **SelectBox**: 필터 · 뷰 전환은 Inline, 폼 입력은 Block. 선택지 이름이 길거나 비슷하면 보조 정보(번호 · 기간)를 함께 보여줍니다. **[관찰]**
+  - 화면 전체의 기준을 바꾸는 SelectBox(프로젝트 유형 등)는 확정(조회) 상태에서도 텍스트로 바꾸지 않고 SelectBox로 두며 선택할 수 있습니다. 선택해도 조회 상태를 유지하고, 표 편집은 [편집] 후에만 합니다. **[관찰]**
+- **Input · DatePicker**: 기간은 Multi DatePicker(Input/Multi). 표 안은 small.
+  - 외부 보고(Monthly 등)로 값 변경이 감지된 칸은 Stroke `Red/400` + 값 옆 red dot(5×5, `Red/400`)으로 표시합니다. 점은 값 텍스트 끝에서 2, 윗선은 달력 아이콘 윗선에 맞춥니다 (Figma 34:738127). **[관찰]**
+  - HTML: 입력 글자는 Input 높이 전체를 기준으로 세로 가운데 정렬합니다. 글자 줄 높이만큼의 상자를 가운데 두면 1배율 화면에서 글자가 아이콘보다 1~2px 떠 보입니다. **[관찰]**
+- **Notification**: 관련 영역 바로 위. 상태별 Status를 씁니다 — 변경 감지·확인 요청은 `warning`, 반영 완료는 `complete`. **[관찰]**
+  - `complete` 아이콘은 라이브러리 원본 `Icon/Mono/Line/Alert/Check`(`Green/600`)를 씁니다. 체크 아이콘을 직접 그리지 않습니다.
+  - 반영 완료 알림에는 저장 전이라는 안내(「저장하면 … 확정됩니다」)와 되돌리기([반영 취소])를 함께 둡니다. **[관찰]**
 - **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
 - **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
 
@@ -141,3 +149,6 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 | 텍스트 토큰 이름 체계 | `Fg/Label/Normal · Alternative · Assistive01~03` 유지 vs 순서가 드러나는 이름으로 변경 | Figma 변수 · tokens.css 전체 |
 | 금액 표기 단위 | 원 단위 유지 vs 백만원 단위 (화면 유형별) | DataTable · Card |
 | [관찰] 규칙의 SCM 적용 | AiPMO에서 합의한 [관찰] 규칙을 SCM에도 적용할지 | SCM |
+| Button xsmall Radius | `DESIGN_LIBRARY.md` §4.3은 xsmall 포함 `Radius/6R`, Figma 화면의 xsmall 버튼 인스턴스(예: [반영 취소])는 4R | button.md · 화면의 모든 xsmall 버튼 |
+| 14px 아이콘 | README §2 허용 사이즈는 8 / 10 / 12 / 16 / 24인데, 라이브러리 원본 일부(`Icon/Mono/Line/Alert/Check`, 카드 제목 아이콘 등)가 14px | icons.md · Notification · 카드 제목 |
+| 확정(조회) 상태 SelectBox | 화면 기준 SelectBox를 조회 상태에서 선택 가능하게 둘지 — [관찰]로 우선 적용 (단계・점검항목 설정) | SelectBox · 설정 화면 |
