@@ -3,7 +3,9 @@
 
   python3 scripts/export_confirm.py                      # 모든 저장 화면
   python3 scripts/export_confirm.py "<화면 폴더 또는 Figma 이름 일부>" [...]
-  옵션: --out <폴더>  (기본 ~/Downloads/AiPMO_컨펌_YYMMDD)
+  옵션: --out <폴더>  (기본 ~/Downloads/AiPMO_컨펌_YYMMDD) · --no-repo (저장소에 넣지 않음)
+
+- 저장소: confirm/YYMMDD/{screens 와 같은 폴더 구조}/<파일> + confirm/YYMMDD/_컨펌목록.md → 커밋 · 푸시해 공유
 
 - 파일 이름: [수행RM]설정_{화면명}_confirm_YYMMDD.html (Figma 이름 기준, 파일에 못 쓰는 문자는 ' · ')
 - 내보내기 전에 check_inline 으로 외부 참조 0건을 확인한다. 실패하면 내보내지 않는다.
@@ -21,6 +23,9 @@ if '--out' in args:
     i = args.index('--out'); out = os.path.expanduser(args[i + 1]); del args[i:i + 2]
 today = datetime.date.today().strftime('%y%m%d')
 out = out or os.path.expanduser(f'~/Downloads/AiPMO_컨펌_{today}')
+to_repo = '--no-repo' not in args
+args = [a for a in args if a != '--no-repo']
+repo_out = os.path.join(ROOT, 'confirm', today)
 
 metas = []
 for p in sorted(glob.glob(os.path.join(ROOT, 'screens', '**', 'screen.json'), recursive=True)):
@@ -42,11 +47,19 @@ for m in metas:
     name = f'{prod}]' + '_'.join(safe(x) for x in rest.split('>')) + f'_confirm_{today}.html'
     dst = os.path.join(out, name)
     shutil.copyfile(src, dst)
+    if to_repo:
+        rdir = os.path.join(repo_out, os.path.relpath(m['_dir'], os.path.join(ROOT, 'screens')))
+        os.makedirs(rdir, exist_ok=True); shutil.copyfile(src, os.path.join(rdir, name))
     kb = os.path.getsize(dst) // 1024
     rows.append(f'| {m["name"]} | {name} | {kb:,} KB | {m.get("updated", "")} | {", ".join(m.get("test_params", [])) or "-"} | [{m["figma"]["node"]}]({m["figma"]["url"]}) |')
     print(f'✓ {name} ({kb:,} KB · 인라인 단일 파일)')
-open(os.path.join(out, '_컨펌목록.md'), 'w', encoding='utf-8').write(
+LIST = (
     f'# AiPMO 고객 컨펌 화면 ({today})\n\n모든 파일은 인라인 단일 파일입니다 (폰트 · 아이콘 · 이미지 · CSS · JS 포함, 인터넷 없이 브라우저로 바로 열림).\n\n'
     '| Figma 이름 | 파일 | 크기 | 갱신 | 상태 확인 (주소 뒤에 붙이기) | Figma |\n|---|---|---|---|---|---|\n' + '\n'.join(rows) + '\n')
+open(os.path.join(out, '_컨펌목록.md'), 'w', encoding='utf-8').write(LIST)
 print('→', out)
+if to_repo:
+    os.makedirs(repo_out, exist_ok=True)
+    open(os.path.join(repo_out, '_컨펌목록.md'), 'w', encoding='utf-8').write(LIST)
+    print('→', os.path.relpath(repo_out, ROOT), '(저장소 · 커밋 후 푸시)')
 sys.exit(1 if fail else 0)
