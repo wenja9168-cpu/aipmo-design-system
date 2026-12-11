@@ -1485,6 +1485,8 @@ window.WASH_ICON = {"chevron-left": "<svg viewBox=\"0 0 8 8\" fill=\"none\" xmln
         <div class="DataTable DataTable--normal DataTable--kv"><table>
           ${row('제목', esc(subj(m)))}${row('보낸사람', esc(PJ.pm))}${row('받는사람', 'aipmo@sk.com')}${row('수신일시', `${g} 09:${p2(10 + mo)}`)}
         </table></div></section>
+        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
+          <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
         <section class="Popup-Section" aria-labelledby="mdBody"><h3 class="Popup-Section__tit" id="mdBody">상세 내용</h3>
         <div class="Mail-Body" tabindex="0">${[0, 1].map(() => `안녕하세요, ${esc(PJ.name)} PM ${esc(PJ.pm)}입니다.
 
@@ -1497,8 +1499,6 @@ ${m.replace('.', '년 ')}월 월간보고 송부드립니다.
 자세한 내용은 첨부한 월간보고서와 공정현황을 확인 부탁드립니다.
 
 감사합니다.`).join('\n\n')}</div></section>
-        <section class="Popup-Section" aria-labelledby="mdFile"><h3 class="Popup-Section__tit" id="mdFile">첨부 파일<span class="Popup-Section__cnt">(<b>${files.length}</b>개)</span></h3>
-          <div class="FileUpload"><div class="FileUpload-Group">${files.map(chip).join('')}</div></div></section>
       </div></div>`);
   }
   // ---- Toast (580 고정 · Container 상단 10 · 순차 중첩) ----
