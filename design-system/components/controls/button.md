@@ -24,7 +24,7 @@
 | `Suffix` · `Suffix-Icon` | 표시 여부 · 아이콘 | 뒤 아이콘 슬롯 | 숨김 |
 | `Text` | 문자열 | 버튼 라벨 | — |
 
-- 변형 수: 104 · Radius `Radius/6R`
+- 변형 수: 104 · Radius: small `Radius/6R` · xsmall `Radius/4R` (large · medium은 `DESIGN.md` 확인 필요 표)
 - 상태: Normal · Hover · Disabled
 - Size 값은 소문자만 씁니다 (`Large`, `XSmall` 등 사용 금지).
 - Figma의 `Hover`는 화면 상태를 그리기 위한 Variant이고, HTML에서는 `:hover`로 처리합니다 (1:1 대응 아님).

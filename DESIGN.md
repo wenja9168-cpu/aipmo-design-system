@@ -44,8 +44,8 @@ typography:
   C1: { size: 12px, line-height: 1.5 }
 spacing: [2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 32, 40, 48, 56, 64, 72, 80]
 rounded:
-  radius-4: 4px     # 태그, 체크박스, 인풋
-  radius-6: 6px     # 버튼, 툴팁
+  radius-4: 4px     # 태그, 체크박스, 인풋, 버튼 xsmall
+  radius-6: 6px     # 버튼 small, 툴팁
   radius-8: 8px     # 컨테이너, 인풋 Large
   radius-12: 12px   # 컨테이너 (Large)
   radius-20: 20px   # Modal 팝업
@@ -149,6 +149,6 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 | 텍스트 토큰 이름 체계 | `Fg/Label/Normal · Alternative · Assistive01~03` 유지 vs 순서가 드러나는 이름으로 변경 | Figma 변수 · tokens.css 전체 |
 | 금액 표기 단위 | 원 단위 유지 vs 백만원 단위 (화면 유형별) | DataTable · Card |
 | [관찰] 규칙의 SCM 적용 | AiPMO에서 합의한 [관찰] 규칙을 SCM에도 적용할지 | SCM |
-| Button xsmall Radius | `DESIGN_LIBRARY.md` §4.3은 xsmall 포함 `Radius/6R`, Figma 화면의 xsmall 버튼 인스턴스(예: [반영 취소])는 4R | button.md · 화면의 모든 xsmall 버튼 |
+| Button large · medium Radius | Figma Button(564:2231)은 large · medium `Radius/8R` 바인딩, `DESIGN_LIBRARY.md` §4.3에는 표기 없음 (xsmall `4R` · small `6R`은 2026-12-11 확정) | button.md · large · medium 버튼 |
 | 14px 아이콘 | README §2 허용 사이즈는 8 / 10 / 12 / 16 / 24인데, 라이브러리 원본 일부(`Icon/Mono/Line/Alert/Check`, 카드 제목 아이콘 등)가 14px | icons.md · Notification · 카드 제목 |
 | 확정(조회) 상태 SelectBox | 화면 기준 SelectBox를 조회 상태에서 선택 가능하게 둘지 — [관찰]로 우선 적용 (단계・점검항목 설정) | SelectBox · 설정 화면 |
