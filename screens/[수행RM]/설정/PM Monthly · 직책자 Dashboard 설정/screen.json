@@ -21,7 +21,7 @@
     }
   },
   "source": "AiPMO_수행RM_대표사업기회통합_보고 HTML 기획서 #slide-12",
-  "layout_commit": "9d13cc8",
+  "layout_commit": "57359d9",
   "build": {
     "title": "수행RM › 설정_PM Monthly 직책자 Dashboard 설정_washed_261211",
     "slot_label": "설정 › PM Monthly / 직책자 Dashboard 설정",
@@ -101,6 +101,10 @@
     {
       "date": "2026-12-12",
       "note": "레이아웃 템플릿 9d13cc8 반영 (사용자 승인) — Full 레이아웃에서 LNB · Drag · Chat 화면 고정(화면 높이 · sticky), Result Container만 페이지와 함께 스크롤, Chat 대화는 Chat 안에서 직접 스크롤"
+    },
+    {
+      "date": "2026-12-12",
+      "note": "레이아웃 템플릿 57359d9 반영 (사용자 승인) — 기본 레이아웃 Sticky: 헤더 · LNB · Chat 고정, Result Container 안의 콘텐츠만 위아래로 스크롤 (페이지 전체 스크롤은 ?layout=full)"
     }
   ],
   "links": []
