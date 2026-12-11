@@ -172,6 +172,8 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .Stepper-item{position:absolute;top:0;height:var(--size-36);display:flex;align-items:center;justify-content:center;padding:0;border:0;background:transparent;cursor:pointer;
   font-family:inherit;white-space:nowrap;border-radius:var(--radius-full);-webkit-tap-highlight-color:transparent}
 .Stepper-item[data-state="active"]{cursor:default}
+/* 수행(exec) 단계 화면: 나머지 단계는 눌리지 않음 (disabled · 모양·색은 그대로) — 2026-12-11 */
+.Stepper-item:disabled{cursor:default}
 .Stepper-item:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 .Stepper-item__tit{display:inline-flex;align-items:center}
 .Stepper-item__label{font-size:var(--font-size-t4);line-height:var(--line-height-t4);font-weight:700;color:var(--st-label);transition:color var(--st-dur) var(--st-ease)}
@@ -202,7 +204,8 @@ CASE_JS = r'''<script>
 /* ---------- 레이아웃 케이스 ----------
    ?layout=full|sticky  · ?chat=open  · ?stepper=sales|bid|contract|exec  · ?tab=0~3
    window.AiPMOLayout.setLayout('full') / setStepper('bid') / setChat(true) / setHeaderTab('on'|'off')
-   수행(exec) 단계는 Header/Tab 자동 미노출 · ?htab=on|off 로 강제 */
+   수행(exec) 단계는 Header/Tab 자동 미노출 · ?htab=on|off 로 강제
+   수행(exec) 단계는 나머지 단계(영업·입찰·계약) disabled — 눌러도 단계가 바뀌지 않음 */
 (() => {
   const app = document.querySelector('.app'), st = document.querySelector('.Stepper-large');
   const CASES = ['sales','bid','contract','exec'];
@@ -240,16 +243,19 @@ CASE_JS = r'''<script>
     else { const t = document.querySelector('.Header-Item-Tab.is-on'); rc.setAttribute('role', 'tabpanel'); if (t) rc.setAttribute('aria-labelledby', t.id); }
     window.dispatchEvent(new Event('resize')); };
   const setLayout = m => { app.dataset.layout = (m === 'sticky') ? 'sticky' : 'full'; window.dispatchEvent(new Event('resize')); };
+  /* 수행RM 화면(처음 연 단계가 수행)이면 Stepper 고정 · 사전RM 케이스(?stepper=sales|bid|contract)는 단계 전환 가능 */
+  const LOCK = (new URLSearchParams(location.search).get('stepper') || 'exec') === 'exec';
   const setStepper = c => { const a = CASES.indexOf(c); if (a < 0) return; st.dataset.stepper = c;
     setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));   /* 수행 단계는 Header/Tab 미노출 */
     /* 쌓임 순서: 펼쳐진 단계가 맨 위(고유 컬러 stroke가 가려지지 않게) · 나머지는 앞 단계가 위(영업 › 입찰 › 계약 › 수행) */
     const layer = shapes[a].parentNode; for (let i = N - 1; i >= 0; i--) if (i !== a) layer.appendChild(shapes[i]); layer.appendChild(shapes[a]);
     items.forEach((b, i) => { const s = i < a ? 'done' : i === a ? 'active' : 'pending'; b.dataset.state = s; shapes[i].dataset.state = s;
-      if (i === a) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (i === a) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.disabled = LOCK && i !== a; });   /* 수행RM 화면: 다른 단계로 이동 불가 */
     st.setAttribute('aria-label', '사업 단계: ' + items[a].textContent.replace(/\s+/g, ' ').trim());
     animateTo(layout(a)); };
   const setChat = open => { const off = app.classList.contains('chat-off'); if (open === off) document.getElementById(open ? 'chatOpen' : 'chatClose').click(); };
-  st.addEventListener('click', e => { const b = e.target.closest('.Stepper-item'); if (b && b.dataset.state !== 'active') setStepper(b.dataset.step); });
+  st.addEventListener('click', e => { const b = e.target.closest('.Stepper-item'); if (b && !b.disabled && b.dataset.state !== 'active') setStepper(b.dataset.step); });
   window.AiPMOLayout = {setLayout, setStepper, setChat, setHeaderTab};
   const q = new URLSearchParams(location.search);
   setLayout(q.get('layout') || 'full');
