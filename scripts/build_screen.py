@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
-"""저장된 화면 하나를 다시 빌드한다 — screens/<…>/screen.json 기준
+"""저장된 화면 하나를 다시 빌드한다 — screens/[수행RM]/_meta/<이름>.json 기준
 
-  python3 scripts/build_screen.py "screens/[수행RM]/설정/PM Monthly · 직책자 Dashboard 설정"          # 결과를 확인용 경로에 씀
-  python3 scripts/build_screen.py <화면 폴더> --write                                             # index.html 덮어쓰기 (사용자 확인 후에만)
+  python3 scripts/build_screen.py "screens/[수행RM]/설정>PM Monthly · 직책자 Dashboard 설정.html"   # 결과를 확인용 경로에 씀
+  python3 scripts/build_screen.py "<화면 파일 · Figma 이름 일부>" --write                          # 화면 파일 덮어쓰기 (사용자 확인 후에만)
 
 - 레이아웃 템플릿은 screen.json 의 layout_commit 시점 파일을 git 에서 꺼내 쓴다 → 레이아웃 키트가 바뀌어도 이 화면은 변하지 않는다.
 - frozen=true 화면은 --write 에 --confirmed 를 함께 줘야 한다 (README 규칙: 수정 전 사용자에게 다시 묻는다).
 """
 import json, os, re, subprocess, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from screens_lib import find  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def build(folder):
-    meta = json.load(open(os.path.join(folder, 'screen.json'), encoding='utf-8'))
-    src_dir = os.path.join(folder, 'src')
+def build(meta):
+    src_dir = meta['_src']
     sys.path.insert(0, src_dir)
     ICONS = {}
     if os.path.exists(os.path.join(src_dir, 'icons.py')):
@@ -55,22 +57,21 @@ def build(folder):
 
 
 if __name__ == '__main__':
-    folder = sys.argv[1].rstrip('/')
-    _m = json.load(open(os.path.join(folder, 'screen.json'), encoding='utf-8'))
+    _m = find(sys.argv[1].rstrip('/'))
     if _m.get('build', {}).get('mode') == 'standalone':
-        sys.exit('standalone 화면입니다 (src 소스 없이 완성 HTML로 저장). 다시 빌드하지 않습니다. index.html 을 직접 고치고 check_inline.py 로 검사하세요.')
-    meta, out = build(folder)
+        sys.exit('standalone 화면입니다 (src 소스 없이 완성 HTML로 저장). 다시 빌드하지 않습니다. 화면 파일을 직접 고치고 check_inline.py 로 검사하세요.')
+    meta, out = build(_m)
+    html = _m['_html']
     if '--write' in sys.argv:
         if meta.get('frozen') and '--confirmed' not in sys.argv:
             sys.exit('frozen 화면입니다. 사용자에게 수정 여부를 다시 확인한 뒤 --confirmed 를 붙이세요.')
-        path = os.path.join(folder, 'index.html')
+        path = html
     else:
         path = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'screen_build_check.html')
     open(path, 'w', encoding='utf-8').write(out)
-    same = os.path.exists(os.path.join(folder, 'index.html')) and open(os.path.join(folder, 'index.html'), encoding='utf-8').read() == out
-    print('written', path, len(out), '· index.html과 동일' if same else '· index.html과 다름')
+    same = os.path.exists(html) and open(html, encoding='utf-8').read() == out
+    print('written', path, len(out), '· 저장된 화면과 동일' if same else '· 저장된 화면과 다름')
     # 규칙 4: 인라인 단일 파일 검사
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from check_inline import check  # noqa: E402
     bad = check(path)
     if bad:

@@ -19,6 +19,6 @@ UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/ind
 - 신규 디자인 · 화면 워싱이 끝나면 폴더는 `[수행RM]` · `[사전RM]`까지만 만들고 그 아래 단계는 기호(`>`)로만 표시해 `screens/[수행RM]/1depth>2depth>3depth.html` 또는 `screens/[사전RM]/1depth>2depth>3depth.html`(`/`만 ` · `로)로 저장하고 `python3 scripts/sync_screens.py`로 목록을 갱신한다. 업데이트되면 같은 이름의 파일을 갱신한다.
 - 저장된 화면은 그대로 유지한다. 다른 화면 · 레이아웃 키트 · 토큰을 수정할 때 저장된 화면을 다시 빌드하거나 바꾸지 않는다 (`layout_commit` 고정).
 - 저장된 화면을 고쳐야 하면 고치기 전에 화면 이름과 바꿀 내용을 말하고 사용자에게 다시 묻는다.
-- 화면은 하나씩 완성해 이어 붙여 전체 프로토타입을 만든다. 화면 사이 이동은 각 화면 `screen.json`에 적는다.
+- 화면은 하나씩 완성해 이어 붙여 전체 프로토타입을 만든다. 화면 사이 이동은 각 화면 `_meta/<이름>.json`(screen.json)에 적는다.
 - 모든 워싱 화면 · 디자인 화면은 요소가 깨지지 않게 **인라인 단일 파일**로 저장 · 전달한다 (폰트 · 아이콘 · 이미지 · CSS · JS를 HTML 안에 넣고 외부 경로 · CDN을 쓰지 않음). 저장 · 전달 전 `python3 scripts/check_inline.py <html>`로 외부 참조 0건을 확인한다.
-- 「고객용 컨펌요청용 파일로 만들어줘」(컨펌용 · 컨펌 보내기용 내보내기) 요청은 묻지 않고 `python3 scripts/export_confirm.py [화면]`로 인라인 단일 파일을 만들어 저장소 `confirm/YYMMDD/`(screens와 같은 폴더 구조)와 `~/Downloads/AiPMO_컨펌_YYMMDD/`에 넣고 두 폴더를 Finder 창으로 연 뒤, 커밋하고 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin feat/screens-archive docs/design-md-1211`)을 안내한다 (screens/README.md 규칙 5).
+- 「고객용 컨펌요청용 파일로 만들어줘」(컨펌용 · 컨펌 보내기용 내보내기) 요청은 묻지 않고 `python3 scripts/export_confirm.py [화면]`로 인라인 단일 파일을 만들어 저장소 `confirm/YYMMDD/[수행RM]/` · `confirm/YYMMDD/[사전RM]/`(screens와 같은 규칙: 폴더는 [수행RM] · [사전RM]까지만)와 `~/Downloads/AiPMO_컨펌_YYMMDD/`에 넣고 두 폴더를 Finder 창으로 연 뒤, 커밋하고 현재 브랜치 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin HEAD`)을 안내한다 (screens/README.md 규칙 5).

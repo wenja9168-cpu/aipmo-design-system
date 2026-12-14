@@ -7,7 +7,8 @@
 import re, os, json
 
 W = os.path.dirname(os.path.abspath(__file__)) + '/'
-TOK = open(os.path.expanduser('~/Documents/aipmo-design-system/design-system/tokens/tokens.css'), encoding='utf-8').read()
+ROOT = os.path.abspath(os.path.join(W, '..', '..', '..', '..'))  # screens/[수행RM]/_src/<이름>/ → 저장소 루트
+TOK = open(os.path.join(ROOT, 'design-system', 'tokens', 'tokens.css'), encoding='utf-8').read()
 css = open(W + 'raw_screen.css', encoding='utf-8').read()
 js = open(W + 'raw_screen.js', encoding='utf-8').read()
 html = open(W + 'raw_screen.html', encoding='utf-8').read()

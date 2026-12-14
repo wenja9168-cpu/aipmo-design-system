@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""고객 컨펌용 내보내기 — 저장 화면(screens/**/index.html)을 인라인 단일 파일로 내보낸다 (screens/README.md 규칙 5)
+"""고객 컨펌용 내보내기 — 저장 화면(screens/[수행RM|사전RM]/*.html)을 인라인 단일 파일로 내보낸다 (screens/README.md 규칙 5)
 
   python3 scripts/export_confirm.py                      # 모든 저장 화면
-  python3 scripts/export_confirm.py "<화면 폴더 또는 Figma 이름 일부>" [...]
+  python3 scripts/export_confirm.py "<화면 파일 또는 Figma 이름 일부>" [...]
   옵션: --out <폴더>  (기본 ~/Downloads/AiPMO_컨펌_YYMMDD) · --no-repo (저장소에 넣지 않음) · --no-open (Finder 창 안 띄움)
 
-- 저장소: confirm/YYMMDD/{screens 와 같은 폴더 구조}/<파일> + confirm/YYMMDD/_컨펌목록.md → 커밋 · 푸시해 공유
+- 저장소: confirm/YYMMDD/[수행RM|사전RM]/<파일> + confirm/YYMMDD/_컨펌목록.md → 커밋 · 푸시해 공유 (폴더는 [수행RM] · [사전RM]까지만)
 
 - 파일 이름: [수행RM]설정_{화면명}_confirm_YYMMDD.html (Figma 이름 기준, 파일에 못 쓰는 문자는 ' · ')
 - 내보내기 전에 check_inline 으로 외부 참조 0건을 확인한다. 실패하면 내보내지 않는다.
-- index.html 을 그대로 복사한다 (따로 만들지 않음). 목록은 같은 폴더의 _컨펌목록.md
+- 저장된 화면 파일을 그대로 복사한다 (따로 만들지 않음). 목록은 같은 폴더의 _컨펌목록.md
 """
-import datetime, glob, json, os, re, shutil, sys
+import datetime, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_inline import check  # noqa: E402
+from screens_lib import all_screens, split_name  # noqa: E402
 
 args = sys.argv[1:]
 out = None
@@ -27,11 +28,9 @@ to_repo = '--no-repo' not in args
 args = [a for a in args if a not in ('--no-repo', '--no-open')]
 repo_out = os.path.join(ROOT, 'confirm', today)
 
-metas = []
-for p in sorted(glob.glob(os.path.join(ROOT, 'screens', '**', 'screen.json'), recursive=True)):
-    m = json.load(open(p, encoding='utf-8')); m['_dir'] = os.path.dirname(p); metas.append(m)
+metas = all_screens()
 if args:
-    metas = [m for m in metas if any(a in m['name'] or a in m['_dir'] for a in args)]
+    metas = [m for m in metas if any(a in m['name'] or a in m['_html'] for a in args)]
 if not metas:
     sys.exit('내보낼 화면이 없습니다.')
 
@@ -39,7 +38,7 @@ safe = lambda s: re.sub(r'\s*[/\\:*?"<>|]\s*', ' · ', s).strip()
 os.makedirs(out, exist_ok=True)
 rows, fail = [], 0
 for m in metas:
-    src = os.path.join(m['_dir'], 'index.html')
+    src = m['_html']
     bad = check(src)
     if bad:
         fail += 1; print(f'✗ {m["name"]} — 외부 참조 {len(bad)}건, 내보내지 않음: {bad[:3]}'); continue
@@ -48,7 +47,7 @@ for m in metas:
     dst = os.path.join(out, name)
     shutil.copyfile(src, dst)
     if to_repo:
-        rdir = os.path.join(repo_out, os.path.relpath(m['_dir'], os.path.join(ROOT, 'screens')))
+        rdir = os.path.join(repo_out, split_name(m['name'])[0])
         os.makedirs(rdir, exist_ok=True); shutil.copyfile(src, os.path.join(rdir, name))
     kb = os.path.getsize(dst) // 1024
     rows.append(f'| {m["name"]} | {name} | {kb:,} KB | {m.get("updated", "")} | {", ".join(m.get("test_params", [])) or "-"} | [{m["figma"]["node"]}]({m["figma"]["url"]}) |')

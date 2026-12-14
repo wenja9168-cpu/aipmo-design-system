@@ -1,7 +1,7 @@
 [
  {
-  "id": "screens/[수행RM]/설정/PM Monthly · 직책자 Dashboard 설정",
-  "slug": "b311c67133",
+  "id": "screens/[수행RM]/설정>PM Monthly · 직책자 Dashboard 설정",
+  "slug": "548bfaba49",
   "name": "[수행RM]설정>PM Monthly / 직책자 Dashboard 설정",
   "product": "수행RM",
   "depth": [
@@ -125,7 +125,7 @@
    "?pop=toast",
    "?chat=open"
   ],
-  "thumb": "site/screens/b311c67133.jpg",
+  "thumb": "site/screens/548bfaba49.jpg",
   "file": "screens/[수행RM]/설정>PM Monthly · 직책자 Dashboard 설정.html",
   "tokens": {
    "Color": [
@@ -1261,8 +1261,8 @@
   "size": 3221977
  },
  {
-  "id": "screens/[수행RM]/설정/단계・점검항목 설정",
-  "slug": "c0b290963f",
+  "id": "screens/[수행RM]/설정>단계・점검항목 설정",
+  "slug": "aa2e08a778",
   "name": "[수행RM]설정>단계・점검항목 설정",
   "product": "수행RM",
   "depth": [
@@ -1358,7 +1358,7 @@
   "params": [
    "?chat=open"
   ],
-  "thumb": "site/screens/c0b290963f.jpg",
+  "thumb": "site/screens/aa2e08a778.jpg",
   "file": "screens/[수행RM]/설정>단계・점검항목 설정.html",
   "tokens": {
    "Color": [
