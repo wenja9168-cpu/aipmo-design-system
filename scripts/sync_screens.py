@@ -1,27 +1,23 @@
 #!/usr/bin/env python3
-"""screens/**/screen.json → screens/index.md 목록 갱신 (Figma 네이밍 기준 정렬)
+"""screens/[수행RM|사전RM]/_meta/*.json → screens/index.md 목록 갱신 (Figma 네이밍 기준 정렬)
 
   python3 scripts/sync_screens.py
 """
-import json, os, glob, sys
+import os, sys
 from urllib.parse import quote
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCREENS = os.path.join(ROOT, 'screens')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from screens_lib import SCREENS, all_screens  # noqa: E402
+
 START, END = '<!-- screens-sync:start -->', '<!-- screens-sync:end -->'
+items = all_screens()
 
-items = []
-for p in glob.glob(os.path.join(SCREENS, '**', 'screen.json'), recursive=True):
-    m = json.load(open(p, encoding='utf-8'))
-    rel = os.path.relpath(os.path.dirname(p), SCREENS)
-    items.append((m['product'], m['name'], rel, m))
-items.sort(key=lambda x: (0 if x[0] == '사전RM' else 1, x[1]))
-
-rows = [START, f'| Figma 이름 | 유형 | 상태 | 고정 | Figma | 폴더 | 갱신 |', '|---|---|---|---|---|---|---|']
-for prod, name, rel, m in items:
+rows = [START, '| Figma 이름 | 유형 | 상태 | 고정 | Figma | 파일 | 갱신 |', '|---|---|---|---|---|---|---|']
+for m in items:
+    rel = os.path.relpath(m['_html'], SCREENS)
     link = '/'.join(quote(s) for s in rel.split(os.sep))
-    rows.append(f'| `{name}` | {m.get("type", "")} | {m.get("status", "")} | {"🔒" if m.get("frozen") else ""} | '
-                f'[{m["figma"]["node"]}]({m["figma"]["url"]}) | [{rel}]({link}/) | {m.get("updated", "")} |')
+    rows.append(f'| `{m["name"]}` | {m.get("type", "")} | {m.get("status", "")} | {"🔒" if m.get("frozen") else ""} | '
+                f'[{m["figma"]["node"]}]({m["figma"]["url"]}) | [{rel}]({link}) | {m.get("updated", "")} |')
 rows.append(END)
 block = '\n'.join(rows)
 
@@ -31,7 +27,10 @@ a, b = text.index(START), text.index(END) + len(END)
 open(path, 'w', encoding='utf-8').write(text[:a] + block + text[b:])
 print('screens', len(items))
 
+missing = [m['_html'] for m in items if not os.path.exists(m['_html'])]
+if missing:
+    sys.exit('✗ _meta 는 있는데 화면 파일이 없습니다: ' + ', '.join(missing))
+
 # 규칙 4: 모든 화면은 인라인 단일 파일 (외부 참조가 있으면 실패)
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from check_inline import main as check_inline  # noqa: E402
-sys.exit(check_inline([os.path.join(SCREENS, it[2], 'index.html') for it in items]))
+sys.exit(check_inline([m['_html'] for m in items]))

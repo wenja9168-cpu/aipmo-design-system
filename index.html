@@ -317,7 +317,7 @@ const compTitle = stem => (flat.find(i => i.comp === stem) || {}).title || stem;
 const compId = stem => (flat.find(i => i.comp === stem) || {}).id;
 function screenHTML(s) {
   const abs = p => new URL(p, location.href).href;
-  const live = !embedded && !CFG.repo ? abs(base + s.id.split('/').map(encodeURIComponent).join('/') + '/index.html') : '';
+  const live = !embedded && !CFG.repo ? abs(base + s.file.split('/').map(encodeURIComponent).join('/')) : '';
   const badge = (t, c) => t ? `<span class="badge ${c || ''}">${esc(t)}</span>` : '';
   const thumb = s.thumb ? `<img class="shot" src="${esc(s.thumb.startsWith('data:') ? s.thumb : abs(base + s.thumb))}" alt="${esc(s.name)} 화면">` : '<div class="shot none">썸네일 없음 · scripts/build_site.py --thumbs</div>';
   const comps = s.components.map(c => {
@@ -355,14 +355,14 @@ function screenHTML(s) {
   ${links ? `<h2>다른 화면으로 이동</h2><ul class="plain">${links}</ul>` : ''}
   <h2>정보</h2><div class="tw"><table><tbody>
     <tr><th>원본</th><td>${esc(s.source)}</td></tr><tr><th>레이아웃 고정 커밋</th><td><code>${esc(s.layout_commit)}</code></td></tr>
-    <tr><th>생성 · 수정</th><td>${esc(s.created)} · ${esc(s.updated)}</td></tr><tr><th>파일 (이름 규칙)</th><td><code>${esc(s.file)}</code></td></tr><tr><th>현재 저장 위치</th><td><code>${esc(s.id)}/</code> <small class="hint">이전 폴더 규칙 · 옮기기 전</small></td></tr></tbody></table></div>
+    <tr><th>생성 · 수정</th><td>${esc(s.created)} · ${esc(s.updated)}</td></tr><tr><th>파일</th><td><code>${esc(s.file)}</code></td></tr></tbody></table></div>
   ${hist ? `<h2>변경 이력</h2><div class="tw"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody>${hist}</tbody></table></div>` : ''}`;
 }
 
 async function fixScreenList(art) {
   const list = await loadScreens();
   art.querySelectorAll('table').forEach(t => {
-    const hd = [...t.rows[0].cells]; const ci = hd.findIndex(c => c.textContent.trim() === '폴더');
+    const hd = [...t.rows[0].cells]; const ci = hd.findIndex(c => ['폴더', '파일'].includes(c.textContent.trim()));
     if (ci < 0) return;
     hd[ci].textContent = '파일';
     [...t.rows].slice(1).forEach(r => {

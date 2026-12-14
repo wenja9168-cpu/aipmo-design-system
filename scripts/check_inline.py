@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """화면 HTML이 인라인 단일 파일인지 검사 — 외부 파일 · 네트워크 참조가 있으면 실패 (screens/README.md 규칙 4)
 
-  python3 scripts/check_inline.py                 # screens/**/index.html 전체
+  python3 scripts/check_inline.py                 # screens/[수행RM|사전RM]/*.html 전체
   python3 scripts/check_inline.py <html> [...]    # 지정 파일 (워싱 결과 · 다운로드 전달본 등)
 
 허용: data: URI · #앵커 · javascript: · JS 템플릿 문자열(${...}) 안의 값.
@@ -33,7 +33,7 @@ def check(path):
 
 
 def main(args):
-    files = args or sorted(glob.glob(os.path.join(ROOT, 'screens', '**', 'index.html'), recursive=True))
+    files = args or sorted(glob.glob(os.path.join(ROOT, 'screens', '*', '*.html')))
     fail = 0
     for f in files:
         bad = check(f)

@@ -992,12 +992,12 @@
     "group": "화면 템플릿",
     "items": [
       {
-        "id": "screens/[수행RM]/설정/PM Monthly · 직책자 Dashboard 설정",
+        "id": "screens/[수행RM]/설정>PM Monthly · 직책자 Dashboard 설정",
         "title": "[수행RM]설정>PM Monthly / 직책자 Dashboard 설정",
         "kind": "screen"
       },
       {
-        "id": "screens/[수행RM]/설정/단계・점검항목 설정",
+        "id": "screens/[수행RM]/설정>단계・점검항목 설정",
         "title": "[수행RM]설정>단계・점검항목 설정",
         "kind": "screen"
       }

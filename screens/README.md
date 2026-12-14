@@ -39,7 +39,7 @@
    - 폰트(Pretendard Variable)는 `@font-face` data URI, 아이콘은 인라인 SVG 또는 data URI, 이미지는 data URI, CSS · JS는 `<style>` · `<script>` 안에 넣습니다.
    - 외부 경로(`./img/a.png`, `../tokens.css`)나 네트워크(CDN 폰트 · 스크립트 · 이미지)로 불러오지 않습니다. 파일 하나만 옮기거나 메일로 보내도 같은 화면이 보여야 합니다.
    - 저장 · 전달 전에 `python3 scripts/check_inline.py <html>`로 검사합니다 (외부 참조 0건). `sync_screens.py` · `build_screen.py`도 같은 검사를 하고, 외부 참조가 있으면 실패합니다.
-   - 다운로드 폴더 등으로 전달하는 파일도 저장된 `index.html`을 그대로 복사합니다 (따로 만들지 않음).
+   - 다운로드 폴더 등으로 전달하는 파일도 저장된 화면 파일(`screens/[수행RM]/<이름>.html`)을 그대로 복사합니다 (따로 만들지 않음).
 5. **고객 컨펌용 내보내기**: 「고객용 컨펌요청용 파일로 만들어줘」(또는 「컨펌용 / 컨펌 보내기용으로 내보내줘」) 요청이 오면 따로 묻지 않고 인라인 단일 파일로 내보내고, 저장소에도 넣어 커밋합니다 (2026-12-11).
    - `python3 scripts/export_confirm.py` — 모든 저장 화면, 또는 `python3 scripts/export_confirm.py "<화면 이름 일부>"` — 지정 화면.
    - 결과 ① 저장소: `confirm/YYMMDD/[수행RM]` · `[사전RM]` 폴더 아래에 `[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `confirm/YYMMDD/_컨펌목록.md` → 커밋 후 현재 브랜치 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin HEAD`)을 안내합니다.
@@ -55,7 +55,7 @@
 
 ## 다시 빌드 (확인용)
 
-> 이름 규칙 변경(2026-12-14): 기존 화면 3개와 스크립트(`sync_screens.py` · `build_screen.py` · `export_confirm.py`)는 아직 폴더 구조(`screens/[수행RM]/{1depth}/{2depth}/`)를 씁니다. 새 이름 규칙으로 옮길 때 함께 바꿉니다.
+> 이전 폴더 구조(`screens/[수행RM]/{1depth}/{2depth}/index.html`)로 저장된 화면은 `python3 scripts/migrate_screens.py --apply`로 옮깁니다 (내용은 바꾸지 않음). 경로 규칙은 `scripts/screens_lib.py` 한 곳에서 정합니다.
 
 ```
 python3 scripts/build_screen.py "screens/[수행RM]/설정>PM Monthly · 직책자 Dashboard 설정.html"

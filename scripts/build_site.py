@@ -8,13 +8,15 @@
 - 메뉴 순서와 그룹은 GROUPS에서 정한다. 컴포넌트 폴더는 폴더째 지정하면 그 안의 md를 모두 넣는다.
 - 컴포넌트 프리뷰: Figma 원본 렌더 이미지(site/figma/<노드ID>.png, scripts/figma_previews.py 로 받음)를 문서 상단에 그대로 보여준다.
 - Figma 링크: design-system/index.md 매핑 표 + design-system/figma/components.json 에서 만든다.
-- 화면 템플릿: screens/**/screen.json 마다 화면 페이지를 만들고, index.html 을 읽어
+- 화면 템플릿: screens/[수행RM|사전RM]/_meta/*.json 마다 화면 페이지를 만들고, 화면 HTML 을 읽어
   사용 토큰 · 컴포넌트(자동 감지) · 아이콘을 뽑아 site/screens.json 에 적는다.
 """
 import base64, collections, hashlib, html, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from screens_lib import all_screens  # noqa: E402
 SITE = ROOT / "site"
 
 GROUPS = [
@@ -162,8 +164,8 @@ def token_kind(name, val):
     return "기타"
 
 
-def analyze_screen(folder: Path, tok):
-    raw = (folder / "index.html").read_text(encoding="utf-8")
+def analyze_screen(html_path: Path, tok):
+    raw = html_path.read_text(encoding="utf-8")
     t = re.sub(r"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+", "", raw)
     comments = " ".join(re.findall(r"/\*(.*?)\*/", t, re.S)) + " " + " ".join(re.findall(r"<!--(.*?)-->", t, re.S))
     classes = collections.Counter(c for m in re.findall(r'class="([^"]+)"', t) for c in m.split() if re.match(r"^[A-Za-z][\w-]*$", c))
@@ -209,26 +211,17 @@ def drop_excluded(md):
     return "\n".join(l for l in md.split("\n") if not (l.startswith("|") and any(k in l for k in keys)))
 
 
-def screen_file(name):
-    """이름 규칙: screens/[수행RM]/1depth>2depth>3depth.html (폴더는 [수행RM]·[사전RM]까지)"""
-    m = re.match(r"^(\[[^\]]+\])\s*(.*)$", name)
-    pre, rest = (m.group(1), m.group(2)) if m else ("", name)
-    rest = re.sub(r"\s*/\s*", " · ", rest)
-    return f"screens/{pre}/{rest}.html" if pre else f"screens/{rest}.html"
-
-
 def build_screens(take_thumbs=False):
     tok = tokens_table()
     out = []
-    for sj in sorted((ROOT / "screens").rglob("screen.json")):
-        folder = sj.parent
-        meta = json.loads(sj.read_text(encoding="utf-8"))
-        if not (folder / "index.html").exists():
+    for meta in all_screens():
+        html_path = Path(meta["_html"])
+        if not html_path.exists():
             continue
         if meta.get("name") in SCREEN_EXCLUDE:
             continue
-        fid = rel(folder)
-        slug = hashlib.sha1(fid.encode()).hexdigest()[:10]
+        fid = rel(html_path)[:-len(".html")]  # 사이트 주소용 id: screens/[수행RM]/설정>…
+        slug = hashlib.sha1(meta["name"].encode()).hexdigest()[:10]
         fg = meta.get("figma") or {}
         states = [{"name": k, "url": f"https://www.figma.com/design/{fg.get('file')}/?node-id={v.replace(':', '-')}"}
                   for k, v in (fg.get("states") or {}).items()]
@@ -241,9 +234,9 @@ def build_screens(take_thumbs=False):
             "created": meta.get("created"), "updated": meta.get("updated"),
             "params": meta.get("test_params") or [],
             "thumb": f"site/screens/{slug}.jpg",
-            "file": screen_file(meta.get("name") or fid),
+            "file": rel(html_path),
         }
-        item.update(analyze_screen(folder, tok))
+        item.update(analyze_screen(html_path, tok))
         out.append(item)
     if take_thumbs:
         shoot(out)
@@ -261,7 +254,7 @@ def shoot(screens):
         pg = b.new_page(viewport={"width": 1920, "height": 1080})
         pg.route(re.compile(r"^https?://"), lambda r: r.abort())  # 인라인 단일 파일이라 외부 요청 없음
         for s in screens:
-            pg.goto((ROOT / s["id"] / "index.html").as_uri())
+            pg.goto((ROOT / (s["id"] + ".html")).as_uri())
             pg.wait_for_timeout(1200)
             pg.screenshot(path=str(ROOT / s["thumb"]), type="jpeg", quality=72)
             print("  썸네일:", s["thumb"], s["name"])
