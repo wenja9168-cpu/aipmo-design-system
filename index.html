@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiPMO 디자인 시스템 문서</title>
+<meta name="claude:search" content="AiPMO 디자인 시스템 저장소의 마크다운 가이드를 읽어 문서 사이트로 보여주는 페이지. 왼쪽 메뉴에서 문서를 고르고, 상단에서 전체 본문을 검색하고, 오른쪽 목차로 이동한다. Docsify나 GitBook 같은 정적 문서 뷰어와 비슷하다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+@font-face{font-family:"Pretendard Variable";src:url(layout/font/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0f24);--ink:light-dark(#171b2e,#eef1ff);--sub:light-dark(#5a6075,#a9b0cc);--line:light-dark(#e3e6ef,#232a4a);--soft:light-dark(#f5f7fc,#141a36);--acc:light-dark(#2e4be6,#6684ff);--bar:#0b135e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}html{scroll-padding-top:80px}
+a{color:var(--acc)}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:60px}
+.brand{flex:none;letter-spacing:-.01em;font:800 22px/1 "Pretendard Variable",Pretendard,sans-serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand b{color:#94adff}
+@media(max-width:600px){.brand span,.brand b{display:none}}
+#menu{display:none;background:none;border:1px solid #2136bf;border-radius:8px;width:44px;height:44px;color:#fff;cursor:pointer}
+.search{position:relative;margin-left:auto;flex:1;max-width:360px}
+#q{width:100%;height:44px;border-radius:8px;border:1px solid #2136bf;background:#16258f;color:#fff;padding:0 14px;font-size:16px}
+#results{position:absolute;right:0;top:50px;width:min(440px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #0003;max-height:60vh;overflow:auto;display:none}
+#results a{display:block;padding:12px 14px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+#results a:hover,#results a:focus{background:var(--soft)}
+#results small{display:block;color:var(--sub);font-size:13px}
+#results mark{background:var(--acc);color:#fff;border-radius:2px}
+</style>
+<header>
+  <button id="menu" aria-label="메뉴 열기">☰</button>
+  <a class="brand" href="#" id="home">AiPMO<b>/</b><span>Design System</span></a>
+  <div class="search"><input id="q" type="search" placeholder="문서 검색" aria-label="문서 검색" autocomplete="off"><div id="results"></div></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr) 200px;max-width:1360px;margin:0 auto}
+nav{border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+nav h4{margin:20px 0 6px;font-size:13px;color:var(--sub);font-weight:600}
+nav h4:first-child{margin-top:0}
+nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--acc);color:#fff;font-weight:600}
+#toc{padding:32px 16px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;font-size:13px}
+#toc p{margin:0 0 8px;color:var(--sub);font-weight:600}
+#toc a{display:block;color:var(--sub);text-decoration:none;padding:4px 0}
+#toc a.h3{padding-left:12px}
+#toc a:hover{color:var(--acc)}
+@media(max-width:1180px){.wrap{grid-template-columns:240px minmax(0,1fr)}#toc{display:none}}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}#menu{display:block}nav{position:fixed;inset:60px 0 0 0;height:auto;background:var(--bg);z-index:9;display:none;border:0}body.open nav{display:block}.brand{font-size:22px}}
+</style>
+<div class="wrap">
+<nav id="nav" aria-label="문서 목록"></nav>
+
+<style>
+main{padding:32px clamp(16px,4vw,56px) 80px}
+#note{display:none;font-size:13px;color:var(--sub);background:var(--soft);border-radius:8px;padding:8px 12px;margin-bottom:20px}
+article h1{font:800 clamp(30px,4.4vw,46px)/1.15 "Pretendard Variable",Pretendard,sans-serif;margin:0 0 16px;letter-spacing:-.01em}
+article h2{font-size:24px;line-height:1.3;margin:48px 0 12px;padding-top:16px;border-top:2px solid var(--ink)}
+article h3{font-size:19px;margin:32px 0 8px}
+article p,article li{max-width:70ch}
+article :not(pre)>code{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em}
+.sw{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid #0002}
+.pre{position:relative;margin:16px 0}
+article pre{background:#0b135e;color:#eef1ff;border-radius:10px;padding:18px;margin:0}
+article pre code{font-size:13.5px}
+.copy{position:absolute;top:8px;right:8px;background:#2136bf;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;min-height:32px}
+.copy:hover{background:var(--acc)}
+.tw{overflow-x:auto;margin:16px 0}
+article table{border-collapse:collapse;width:100%;font-size:15px}
+article th{text-align:left;background:var(--soft);font-weight:600}
+article th,article td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top}
+article img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article blockquote{margin:16px 0;padding:4px 16px;border-left:4px solid var(--acc);color:var(--sub)}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:56px;padding-top:20px;border-top:1px solid var(--line)}
+.foot a{display:block;flex:1 1 200px;border:1px solid var(--line);border-radius:10px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.foot a:hover{border-color:var(--acc)}
+.foot small{display:block;color:var(--sub);font-size:13px}
+.foot .next{text-align:right}
+.edit{font-size:14px;margin-top:20px;display:inline-block}
+.err{color:var(--acc)}
+nav a .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:6px;vertical-align:2px}
+nav a.on .dot{background:#fff}
+.pv-card{margin:24px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+.pv-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.pv-head b{color:var(--ink);font-size:15px}
+.pv-tools{margin-left:auto;display:flex;gap:6px}
+.pv-tools button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:0 10px;min-height:32px;font-size:13px;cursor:pointer}
+.pv-tools button.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.meta-card{margin:24px 0 8px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.meta-body{padding:4px 16px 16px}
+.meta-card h4{font-size:16px;margin:20px 0 8px}.meta-card h4 small{font-weight:400;color:var(--sub);font-size:13px;margin-left:4px}
+table.kv th{width:110px;white-space:nowrap}
+.spc{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+.spc span{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);align-items:flex-start}
+.spc i{display:block;height:12px;background:var(--acc);border-radius:2px;opacity:.75}
+i.rd{display:inline-block;width:56px;height:36px;border:2px solid var(--acc);margin-right:8px;vertical-align:middle;background:var(--soft)}
+.pv-shots{padding:16px;display:flex;flex-direction:column;gap:20px;overflow-x:auto}
+.pv-fig{margin:0}
+.pv-fig img{display:block;max-width:none;height:auto;border:0;border-radius:0;background:#fff}
+.pv-fig figcaption{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-top:8px;font-size:13px;color:var(--sub)}
+.pv-fig figcaption b{color:var(--ink);font-size:14px}
+.pv-fig figcaption a{margin-left:auto}
+.pv-empty{padding:4px 0;color:var(--sub);font-size:14px;max-width:none}
+.pv-stage{padding:12px;overflow-x:auto}
+.pv-stage iframe{display:block;width:100%;max-width:1100px;min-width:600px;height:240px;border:0;border-radius:8px;background:#f9fafc;transition:max-width .2s}
+.pv-code{padding:0 12px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px;align-items:center}
+.pv-card .chips{border-top:1px solid var(--line);background:var(--bg)}
+.chips .lbl{font-size:13px;color:var(--sub);margin-right:4px}
+a.chip{display:inline-flex;gap:6px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--bg)}
+a.chip:hover{border-color:var(--acc);color:var(--acc)}
+a.chip small{color:var(--sub);font-size:12px}
+article .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--sub);font-size:14px;max-width:none}
+.badge{display:inline-block;border-radius:4px;padding:2px 8px;font-size:13px;font-weight:600;background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+.badge.ok{background:light-dark(#e6faf5,#0f2e27);border-color:transparent;color:light-dark(#047a5f,#5fe0c0)}
+.badge.lock{background:light-dark(#f0f3ff,#16204a);border-color:transparent;color:var(--acc)}
+.shotbox{margin:20px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.shot{display:block;width:100%;border:0;border-radius:0}
+.shot.none{padding:60px 16px;text-align:center;color:var(--sub);background:var(--soft)}
+.shotbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:var(--soft);border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+a.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+a.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpis b{display:block;font-size:30px;line-height:1.1;color:var(--acc)}
+.kpis span{font-size:13px;color:var(--sub)}
+.hint{font-size:14px;color:var(--sub)}
+ul.comps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-width:none}
+ul.comps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:none}
+ul.comps a,ul.comps b{font-weight:600;text-decoration:none}
+ul.comps li.weak{border-style:dashed;opacity:.8}
+ul.comps em{float:right;font-style:normal;font-size:11px;color:var(--sub)}
+ul.comps small{display:block;color:var(--sub);font-size:12px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+ul.plain{padding-left:18px}
+.swg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin:8px 0 16px}
+.swc{display:grid;grid-template-columns:36px minmax(0,1fr);gap:2px 10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px}
+.swc i{grid-row:span 2;width:36px;height:36px;border-radius:6px;border:1px solid #0001}
+.swc code{background:none;border:0;padding:0;font-size:12px}
+.swc small{font-size:11px;color:var(--sub);overflow-wrap:anywhere}
+article h3 small{font-weight:400;color:var(--sub);font-size:13px}
+details{margin:12px 0;font-size:14px}details summary{cursor:pointer;color:var(--sub)}
+.mono{font:12px/1.7 ui-monospace,Menlo,monospace;color:var(--sub);max-width:none}
+</style>
+<main>
+  <div id="note">미리보기예요. 저장소 main 브랜치의 md를 2026-12-12 기준으로 담았어요. GitHub Pages 주소에서는 항상 최신 md를 읽어요.</div>
+  <article id="doc"><p>문서를 불러오는 중…</p></article>
+  <div id="pager"></div>
+</main>
+
+<aside id="toc" aria-label="이 문서 목차"></aside>
+</div>
+
+<!--EMBED-->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+/* ===== 설정 =====
+   nav      : 메뉴 파일 (scripts/build_site.py 가 만들어요)
+   repo     : 'owner/repo' 를 넣으면 GitHub raw 주소에서 읽어요. 비우면 이 사이트와 같은 저장소에서 읽어요.
+   editRepo : 문서마다 "GitHub에서 편집" 링크를 만들 저장소 */
+const CFG = { nav: 'site/nav.json', screens: 'site/screens.json', repo: '', branch: 'main', editRepo: 'wenja9168-cpu/aipmo-design-system' };
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base = CFG.repo ? `https://raw.githubusercontent.com/${CFG.repo}/${CFG.branch}/` : './';
+const gh = CFG.editRepo || CFG.repo;
+const cache = {};
+let nav = [], flat = [], current = '', pending = '', embedded = false, screens = null;
+
+// 미리보기(단일 파일)에서는 페이지 안에 넣어 둔 파일을, 사이트에서는 저장소 파일을 읽어요
+async function getText(path) {
+  if (cache[path] != null) return cache[path];
+  const el = [...document.querySelectorAll('script[data-file]')].find(s => s.dataset.file === path);
+  if (el) return (cache[path] = el.textContent.replace(/^\n/, ''));
+  const r = await fetch(base + path.split('/').map(encodeURIComponent).join('/'), { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status);
+  return (cache[path] = await r.text());
+}
+const getDoc = id => getText(id + '.md');
+const itemOf = id => flat.find(i => i.id === id);
+
+async function loadNav() {
+  const e = document.getElementById('embed-nav');
+  if (e) { nav = JSON.parse(e.textContent); embedded = true; $('#note').style.display = 'block'; }
+  else {
+    try { nav = await (await fetch(base + CFG.nav, { cache: 'no-cache' })).json(); } catch (err) { nav = []; }
+  }
+  flat = nav.flatMap(g => g.items);
+  $('#nav').innerHTML = nav.map(g =>
+    `<h4>${esc(g.group)}</h4>` + g.items.map(i => `<a href="#${esc(i.id)}" data-id="${esc(i.id)}">${esc(i.title)}${(i.figma || []).some(f => f.img) ? '<i class="dot" title="프리뷰 있음"></i>' : ''}</a>`).join('')
+  ).join('');
+}
+
+const slug = t => t.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+const resolve = (href, from) => {
+  const u = new URL(href, 'https://r.local/' + from);
+  return { path: decodeURIComponent(u.pathname.slice(1)), hash: decodeURIComponent(u.hash.slice(1)) };
+};
+
+function enhance(art, from) {
+  const seen = {};
+  art.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h => {
+    if (h.id) return;
+    let s = slug(h.textContent); const n = seen[s] = (seen[s] ?? -1) + 1; if (n) s += '-' + n; h.id = s;
+  });
+  const hs = [...art.querySelectorAll('h2,h3')].filter(h => !h.closest('.pv-card'));
+  $('#toc').innerHTML = hs.length ? '<p>이 문서에서</p>' + hs.map(h =>
+    `<a href="javascript:void 0" data-t="${esc(h.id)}" class="${h.tagName.toLowerCase()}">${esc(h.textContent)}</a>`).join('') : '';
+  art.querySelectorAll('pre').forEach(pre => {
+    if (pre.closest('.pre')) return;
+    const box = document.createElement('div'); box.className = 'pre';
+    pre.replaceWith(box); box.append(pre);
+    const b = document.createElement('button'); b.className = 'copy'; b.textContent = 'Copy';
+    b.onclick = () => copy(pre.textContent, b, pre);
+    box.append(b);
+  });
+  art.querySelectorAll(':not(pre)>code').forEach(c => {
+    const v = c.textContent.trim();
+    if (/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(v)) {
+      const s = document.createElement('span'); s.className = 'sw'; s.style.background = v; c.prepend(s);
+    }
+  });
+  art.querySelectorAll('table').forEach(t => { if (t.parentElement.classList.contains('tw')) return; const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.append(t); });
+  art.querySelectorAll('img').forEach(img => {
+    const src = img.getAttribute('src') || '';
+    if (!/^(https?:|data:)/.test(src)) img.src = base + resolve(src, from).path;
+  });
+  art.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^(https?:|mailto:|#)/.test(h) || a.dataset.int) return;
+    const { path } = resolve(h, from);
+    if (/\.md$/i.test(path)) return;
+    a.dataset.ext = '1'; a.target = '_blank'; a.rel = 'noopener';
+    if (!CFG.repo && !embedded && (/\/$/.test(path) || /\.html?$/i.test(path))) a.href = base + path.split('/').map(encodeURIComponent).join('/');
+    else if (gh) a.href = `https://github.com/${gh}/blob/${CFG.branch}/${path}`;
+  });
+}
+
+async function copy(text, btn, sel) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = '복사됨'; }
+  catch (e) { if (sel) { const r = document.createRange(); r.selectNodeContents(sel); getSelection().removeAllRanges(); getSelection().addRange(r); } btn.textContent = '선택됨'; }
+  setTimeout(() => btn.textContent = 'Copy', 1500);
+}
+
+/* ---------- md 앞머리(front matter) → 정리된 요약 카드 ---------- */
+function splitFront(md) {
+  const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
+  if (!m) return { meta: null, body: md };
+  const meta = {}; let cur = null;
+  const val = v => {
+    v = v.trim();
+    if (/^\[.*\]$/.test(v)) return v.slice(1, -1).split(',').map(x => x.trim().replace(/^["']|["']$/g, ''));
+    if (/^\{.*\}$/.test(v)) return Object.fromEntries(v.slice(1, -1).split(',').map(p => p.split(':').map(x => x.trim().replace(/^["']|["']$/g, ''))));
+    return v.replace(/^["']|["']$/g, '');
+  };
+  for (const line of m[1].split(/\r?\n/)) {
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const top = line.match(/^([\w-]+):\s*(.*)$/);
+    if (top) { if (top[2].trim()) { meta[top[1]] = val(top[2]); cur = null; } else { meta[top[1]] = {}; cur = meta[top[1]]; } continue; }
+    const sub = line.match(/^\s+([\w-]+):\s*(.*?)(?:\s+#\s*(.*))?\s*$/);
+    if (sub && cur) cur[sub[1]] = { v: val(sub[2]), note: sub[3] || '' };
+  }
+  return { meta, body: md.slice(m[0].length) };
+}
+function metaCard(meta) {
+  const box = document.createElement('section'); box.className = 'meta-card';
+  const L = { name: '이름', version: '버전', description: '설명', source: '기준 문서', tokens: '토큰 파일' };
+  const rows = Object.keys(L).filter(k => typeof meta[k] === 'string').map(k => `<tr><th>${L[k]}</th><td>${/[\/.]md|\.css/.test(meta[k]) ? `<code>${esc(meta[k])}</code>` : esc(meta[k])}</td></tr>`).join('');
+  let h = `<div class="pv-head"><b>한눈에 보기</b><span>이 문서 앞머리(front matter)의 값을 정리했어요. 전체 값은 tokens.css 기준이에요.</span></div><div class="meta-body">`;
+  if (rows) h += `<div class="tw"><table class="kv"><tbody>${rows}</tbody></table></div>`;
+  const c = meta.colors;
+  if (c && typeof c === 'object') h += `<h4>컬러 <small>${Object.keys(c).length}개</small></h4><div class="swg">${Object.entries(c).map(([k, o]) => `<div class="swc"><i style="background:${/^(#|rgba?\()/.test(o.v) ? esc(o.v) : 'transparent'}"></i><code>--${esc(k)}</code><small>${esc(o.v)}</small></div>`).join('')}</div>`;
+  const t = meta.typography;
+  if (t && typeof t === 'object') {
+    const fam = t['font-family'] ? t['font-family'].v : '';
+    const lv = Object.entries(t).filter(([k]) => k !== 'font-family');
+    h += `<h4>타이포그래피 <small>${esc(fam)}</small></h4><div class="tw"><table><thead><tr><th>레벨</th><th>크기</th><th>행간</th></tr></thead><tbody>${lv.map(([k, o]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(o.v.size || '')}</td><td>${esc(o.v['line-height'] ? Math.round(o.v['line-height'] * 100) + '%' : '')}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  if (Array.isArray(meta.spacing)) h += `<h4>간격 <small>px</small></h4><div class="spc">${meta.spacing.map(v => `<span><i style="width:${Math.min(+v, 80)}px"></i>${esc(v)}</span>`).join('')}</div>`;
+  const r = meta.rounded;
+  if (r && typeof r === 'object') h += `<h4>Radius</h4><div class="tw"><table><thead><tr><th>토큰</th><th>값</th><th>용도</th></tr></thead><tbody>${Object.entries(r).map(([k, o]) => `<tr><td><i class="rd" style="border-radius:${esc(o.v)}"></i><code>--${esc(k)}</code></td><td>${esc(o.v)}</td><td>${esc(o.note)}</td></tr>`).join('')}</tbody></table></div>`;
+  box.innerHTML = h + '</div>';
+  return box;
+}
+
+/* ---------- 컴포넌트 프리뷰 (Figma 원본 렌더 그대로) ---------- */
+async function previewCard(it) {
+  const box = document.createElement('section'); box.className = 'pv-card';
+  const figs = it.figma || [];
+  const abs = p => new URL(base + p, location.href).href;
+  const shots = figs.filter(f => f.img);
+  const head = `<div class="pv-head"><b>프리뷰</b><span>Figma Design Library(v2.0) 원본 렌더 · 가공 없음</span></div>`;
+  const body = shots.length ? shots.map(f => `<figure class="pv-fig"><a href="${esc(abs(f.img))}" target="_blank" rel="noopener" data-ext="1"><img src="${esc(abs(f.img))}" alt="${esc(f.name)} 컴포넌트" loading="lazy" onload="this.style.width=Math.round(this.naturalWidth/2)+'px'"></a>
+      <figcaption><b>${esc(f.name)}</b>${f.variants > 1 ? `<small>${f.variants}개 변형</small>` : ''}<a href="${esc(f.url)}" target="_blank" rel="noopener" data-ext="1">Figma에서 열기</a></figcaption></figure>`).join('')
+    : `<p class="pv-empty">${figs.length ? 'Figma 이미지를 아직 받지 않았어요. <code>python3 scripts/figma_previews.py</code> 를 실행하면 원본 그대로 들어와요.' : '연결된 Figma 컴포넌트가 없어요.'}</p>`;
+  const rest = figs.filter(f => !f.img).map(f => `<a class="chip" href="${esc(f.url)}" target="_blank" rel="noopener" data-ext="1">${esc(f.name)}<small>${f.variants > 1 ? f.variants + '개 변형' : ''}</small></a>`).join('');
+  box.innerHTML = head + `<div class="pv-shots">${body}</div>` + (rest ? `<div class="chips"><span class="lbl">Figma 원본</span>${rest}</div>` : '');
+  return box;
+}
+
+/* ---------- 화면 템플릿 ---------- */
+async function loadScreens() {
+  if (screens) return screens;
+  try { screens = JSON.parse(await getText(CFG.screens)); } catch (e) { screens = []; }
+  return screens;
+}
+const compTitle = stem => (flat.find(i => i.comp === stem) || {}).title || stem;
+const compId = stem => (flat.find(i => i.comp === stem) || {}).id;
+function screenHTML(s) {
+  const abs = p => new URL(p, location.href).href;
+  const live = !embedded && !CFG.repo ? abs(base + s.id.split('/').map(encodeURIComponent).join('/') + '/index.html') : '';
+  const badge = (t, c) => t ? `<span class="badge ${c || ''}">${esc(t)}</span>` : '';
+  const thumb = s.thumb ? `<img class="shot" src="${esc(s.thumb.startsWith('data:') ? s.thumb : abs(base + s.thumb))}" alt="${esc(s.name)} 화면">` : '<div class="shot none">썸네일 없음 · scripts/build_site.py --thumbs</div>';
+  const comps = s.components.map(c => {
+    const id = compId(c.doc);
+    const weak = c.evidence.every(x => x.startsWith('주석'));
+    return `<li class="${weak ? 'weak' : ''}">${weak ? '<em>주석에만 언급</em>' : ''}${id ? `<a href="#${esc(id)}" data-int="1">${esc(compTitle(c.doc))}</a>` : `<b>${esc(c.doc)}</b>`}<small>${esc(c.evidence.join(' / '))}</small></li>`;
+  }).join('');
+  const order = ['Color', 'Typography', 'Spacing', 'Radius', 'Shadow', 'Gradient', 'Layout Scale', '기타'];
+  const tokens = order.filter(k => s.tokens[k]).map(k => {
+    const list = s.tokens[k];
+    if (k === 'Color' || k === 'Gradient') return `<h3>${k} <small>${list.length}개</small></h3><div class="swg">${list.map(t =>
+      `<div class="swc"><i style="background:${/^(#|rgba?\(|linear|radial)/.test(t.value) ? esc(t.value) : 'transparent'}"></i><code>${esc(t.name)}</code><small>${esc(t.value.slice(0, 40))} · ${t.count}회</small></div>`).join('')}</div>`;
+    return `<h3>${k} <small>${list.length}개</small></h3><div class="tw"><table><thead><tr><th>토큰</th><th>값</th><th>사용</th></tr></thead><tbody>${list.map(t =>
+      `<tr><td><code>${esc(t.name)}</code></td><td>${esc(t.value)}</td><td>${t.count}</td></tr>`).join('')}</tbody></table></div>`;
+  }).join('');
+  const extra = s.tokensExtra.length ? `<details><summary>tokens.css에 없는 변수 ${s.tokensExtra.length}개 (레이아웃 보조 값 등 화면 안에서 정의)</summary><p class="mono">${s.tokensExtra.map(t => `${esc(t.name)}×${t.count}`).join(' · ')}</p></details>` : '';
+  const icons = s.icons.length ? s.icons.map(i => `<li><code>${esc(i.name)}</code> ×${i.count}</li>`).join('') : '<li>주석·코드에 이름이 남은 아이콘이 없어요.</li>';
+  const states = s.states.map(x => `<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join('');
+  const links = s.links.map(l => {
+    const to = screens.find(o => o.name === l.to);
+    return `<li>${esc(l.trigger)} → ${to ? `<a href="#${esc(to.id)}" data-int="1">${esc(l.to)}</a>` : esc(l.to)}</li>`;
+  }).join('');
+  const hist = s.history.slice().reverse().map(h => `<tr><td>${esc(h.date)}</td><td>${esc(h.note)}</td></tr>`).join('');
+  return `<h1>${esc(s.name)}</h1>
+  <p class="meta">${badge(s.product)}${badge(s.type)}${badge(s.status, 'ok')}${s.frozen ? badge('고정(frozen)', 'lock') : ''}</p>
+  <div class="shotbox">${thumb}<div class="shotbar">${live ? `<a class="btn" href="${esc(live)}" target="_blank" rel="noopener">실제 화면 열기</a>` : '<span>실제 화면은 GitHub Pages 주소에서 열려요.</span>'}${s.figma ? `<a class="btn ghost" href="${esc(s.figma)}" target="_blank" rel="noopener">Figma에서 보기</a>` : ''}${live && s.params.length ? s.params.map(p => `<a class="btn ghost" href="${esc(live + p)}" target="_blank" rel="noopener">${esc(p)}</a>`).join('') : ''}</div></div>
+  <h2>디자인 요소 요약</h2>
+  <div class="kpis"><div><b>${s.components.length}</b><span>컴포넌트</span></div><div><b>${s.tokenCount}</b><span>사용 토큰·변수</span></div><div><b>${s.icons.length}</b><span>아이콘</span></div><div><b>${s.states.length}</b><span>Figma 상태</span></div></div>
+  <h2>사용 컴포넌트</h2>
+  <p class="hint">화면 HTML의 클래스명과 CSS 주석에서 자동으로 찾았어요. 근거를 함께 보여주니 틀린 항목은 무시해 주세요.</p>
+  <ul class="comps">${comps || '<li>감지된 컴포넌트가 없어요.</li>'}</ul>
+  <h2>사용 토큰</h2>${tokens}${extra}
+  <h2>아이콘</h2><ul class="plain">${icons}</ul>
+  ${states ? `<h2>Figma 상태별 화면</h2><div class="chips">${states}</div>` : ''}
+  ${links ? `<h2>다른 화면으로 이동</h2><ul class="plain">${links}</ul>` : ''}
+  <h2>정보</h2><div class="tw"><table><tbody>
+    <tr><th>원본</th><td>${esc(s.source)}</td></tr><tr><th>레이아웃 고정 커밋</th><td><code>${esc(s.layout_commit)}</code></td></tr>
+    <tr><th>생성 · 수정</th><td>${esc(s.created)} · ${esc(s.updated)}</td></tr><tr><th>파일 (이름 규칙)</th><td><code>${esc(s.file)}</code></td></tr><tr><th>현재 저장 위치</th><td><code>${esc(s.id)}/</code> <small class="hint">이전 폴더 규칙 · 옮기기 전</small></td></tr></tbody></table></div>
+  ${hist ? `<h2>변경 이력</h2><div class="tw"><table><thead><tr><th>날짜</th><th>내용</th></tr></thead><tbody>${hist}</tbody></table></div>` : ''}`;
+}
+
+async function fixScreenList(art) {
+  const list = await loadScreens();
+  art.querySelectorAll('table').forEach(t => {
+    const hd = [...t.rows[0].cells]; const ci = hd.findIndex(c => c.textContent.trim() === '폴더');
+    if (ci < 0) return;
+    hd[ci].textContent = '파일';
+    [...t.rows].slice(1).forEach(r => {
+      const name = r.cells[0].textContent.trim(), sc = list.find(x => x.name === name), cell = r.cells[ci];
+      const mm = name.match(/^(\[[^\]]+\])\s*(.*)$/), rest = (mm ? mm[2] : name).replace(/\s*\/\s*/g, ' · ');
+      const file = sc && sc.file ? sc.file : 'screens/' + (mm ? mm[1] + '/' : '') + rest + '.html';
+      cell.innerHTML = sc ? `<a href="#${esc(sc.id)}" data-int="1">${esc(file)}</a>` : esc(file);
+    });
+  });
+}
+
+function goAnchor(a) {
+  const el = a && document.getElementById(a);
+  if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+}
+
+async function show(id, anchor) {
+  if (!flat.length) { $('#doc').innerHTML = '<p class="err">메뉴 파일(site/nav.json)을 찾지 못했어요.</p>'; return; }
+  if (!itemOf(id)) { try { await getDoc(id); } catch (e) { id = flat[0].id; } }
+  if (id === current && document.getElementById(anchor)) { goAnchor(anchor); return; }
+  current = id;
+  const it = itemOf(id) || { id, title: id };
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.id === id));
+  document.querySelector('#nav a.on')?.scrollIntoView({ block: 'nearest' });
+  document.body.classList.remove('open');
+  const art = $('#doc');
+  try {
+    if (it.kind === 'screen') {
+      const s = (await loadScreens()).find(x => x.id === id);
+      art.innerHTML = s ? screenHTML(s) : '<p class="err">화면 정보를 찾지 못했어요.</p>';
+      enhance(art, id + '/');
+    } else {
+      const { meta, body } = splitFront(await getDoc(id));
+      art.innerHTML = DOMPurify.sanitize(marked.parse(body));
+      if (meta) { const m = metaCard(meta); const at = art.querySelector('h1 + blockquote') || art.querySelector('h1'); at ? at.after(m) : art.prepend(m); }
+      if (it.comp) {
+        const card = await previewCard(it);
+        const after = art.querySelector('h1 + blockquote') || art.querySelector('h1');
+        after ? after.after(card) : art.prepend(card);
+      }
+      if (id === 'screens/index') await fixScreenList(art);
+      enhance(art, id + '.md');
+    }
+  } catch (e) {
+    art.innerHTML = `<p class="err">${esc(id)} 을(를) 불러오지 못했어요.</p>`;
+    $('#toc').innerHTML = '';
+  }
+  const i = flat.findIndex(x => x.id === id), p = flat[i - 1], n = flat[i + 1];
+  $('#pager').innerHTML = (i < 0 ? '' : `<div class="foot">${p ? `<a href="#${esc(p.id)}"><small>이전</small>${esc(p.title)}</a>` : '<span></span>'}${n ? `<a class="next" href="#${esc(n.id)}"><small>다음</small>${esc(n.title)}</a>` : ''}</div>`)
+    + (gh && it.kind !== 'screen' ? `<a class="edit" href="https://github.com/${esc(gh)}/edit/${esc(CFG.branch)}/${esc(id)}.md">GitHub에서 이 문서 편집</a>` : '');
+  document.title = (it.title ? it.title + ' · ' : '') + 'AiPMO 디자인 시스템 문서';
+  goAnchor(anchor);
+}
+
+const route = () => {
+  const [id, a] = decodeURIComponent(location.hash.slice(1)).split('#');
+  show(id || '', a || pending); pending = '';
+};
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.dataset.t) { e.preventDefault(); document.getElementById(a.dataset.t)?.scrollIntoView({ behavior: 'smooth' }); return; }
+  if (a.id === 'home') { e.preventDefault(); location.hash = flat[0]?.id || ''; return; }
+  if (!a.closest('#doc') || a.dataset.ext || a.target === '_blank') return;
+  const h = a.getAttribute('href') || '';
+  if (/^(https?:|mailto:)/.test(h)) return;
+  e.preventDefault();
+  if (a.dataset.int) { location.hash = decodeURIComponent(h.slice(1)); return; }
+  if (h.startsWith('#')) { goAnchor(decodeURIComponent(h.slice(1))); return; }
+  const { path, hash } = resolve(h, current + '.md');
+  const id = path.replace(/\.md$/i, '');
+  if (id === current) { goAnchor(hash); return; }
+  pending = hash; location.hash = id;
+});
+$('#menu').onclick = () => document.body.classList.toggle('open');
+
+let allLoaded = false;
+const q = $('#q'), res = $('#results');
+q.addEventListener('input', async () => {
+  const k = q.value.trim().toLowerCase();
+  if (!k) { res.style.display = 'none'; return; }
+  const docs = flat.filter(i => i.kind !== 'screen');
+  if (!allLoaded) { res.innerHTML = '<a><small>문서를 읽는 중…</small></a>'; res.style.display = 'block'; await Promise.allSettled(docs.map(i => getDoc(i.id))); await loadScreens(); allLoaded = true; }
+  if (q.value.trim().toLowerCase() !== k) return;
+  const hits = [];
+  for (const it of flat) {
+    let body = '';
+    if (it.kind === 'screen') { const s = screens.find(x => x.id === it.id); body = s ? [s.name, ...s.components.map(c => compTitle(c.doc)), ...s.icons.map(i => i.name), ...s.history.map(h => h.note)].join('\n') : ''; }
+    else body = cache[it.id + '.md'] || '';
+    const lines = body.split('\n').filter(l => l.toLowerCase().includes(k));
+    if (it.title.toLowerCase().includes(k) || lines.length) hits.push({ it, n: lines.length, line: (lines[0] || '').replace(/[#*`|>]/g, ' ').replace(/\s+/g, ' ').trim() });
+  }
+  hits.sort((a, b) => (b.it.title.toLowerCase().includes(k)) - (a.it.title.toLowerCase().includes(k)) || b.n - a.n);
+  const ek = esc(k);
+  const hl = s => { const e = esc(s), i = e.toLowerCase().indexOf(ek); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + ek.length) + '</mark>' + e.slice(i + ek.length); };
+  const cut = s => { const i = s.toLowerCase().indexOf(k); return i > 40 ? '…' + s.slice(i - 30, i + 70) : s.slice(0, 100); };
+  res.innerHTML = hits.length ? hits.slice(0, 30).map(h => `<a href="#${esc(h.it.id)}">${hl(h.it.title)}${h.it.kind === 'screen' ? ' <small style="display:inline">· 화면</small>' : ''}${h.n ? ` <small style="display:inline">· ${h.n}곳</small>` : ''}<small>${hl(cut(h.line))}</small></a>`).join('') : '<a><small>검색 결과가 없어요</small></a>';
+  res.style.display = 'block';
+});
+res.addEventListener('click', () => { res.style.display = 'none'; q.value = ''; });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  if (e.key === 'Escape') { res.style.display = 'none'; q.blur(); }
+});
+document.addEventListener('click', e => { if (!e.target.closest('.search')) res.style.display = 'none'; });
+
+window.addEventListener('hashchange', route);
+loadNav().then(route);
+}
+</script>
+</body>
+</html>
