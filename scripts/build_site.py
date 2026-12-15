@@ -91,6 +91,18 @@ COMP_RULES = {
 }
 
 
+FIGMA_SLUG = {"QdSoU2FW4XqAOUNUerpOLv": "Design-Library--v2.0-"}
+
+
+def figma_url(key, node):
+    """파일 이름 자리가 빈 링크(/design/KEY/?node-id=)는 열리지 않아 이름을 넣는다"""
+    return f"https://www.figma.com/design/{key}/{FIGMA_SLUG.get(key, 'AiPMO')}?node-id={str(node).replace(':', '-')}"
+
+
+def fix_figma(url):
+    return re.sub(r"(figma\.com/(?:design|file)/([A-Za-z0-9]+))/\?", lambda m: f"{m.group(1)}/{FIGMA_SLUG.get(m.group(2), 'AiPMO')}?", url or "")
+
+
 def rel(p: Path) -> str:
     return p.relative_to(ROOT).as_posix()
 
@@ -129,7 +141,7 @@ def figma_map():
             if c:
                 nid = c["id"].replace(":", "-")
                 it = {"name": n, "variants": c.get("variants") or 1,
-                      "url": f"https://www.figma.com/design/{key}/?node-id={nid}"}
+                      "url": figma_url(key, nid)}
                 if (SITE / "figma" / f"{nid}.png").exists():
                     it["img"] = f"site/figma/{nid}.png"
                 items.append(it)
@@ -223,12 +235,12 @@ def build_screens(take_thumbs=False):
         fid = rel(html_path)[:-len(".html")]  # 사이트 주소용 id: screens/[수행RM]/설정>…
         slug = hashlib.sha1(meta["name"].encode()).hexdigest()[:10]
         fg = meta.get("figma") or {}
-        states = [{"name": k, "url": f"https://www.figma.com/design/{fg.get('file')}/?node-id={v.replace(':', '-')}"}
+        states = [{"name": k, "url": figma_url(fg.get('file'), v)}
                   for k, v in (fg.get("states") or {}).items()]
         item = {
             "id": fid, "slug": slug, "name": meta.get("name"), "product": meta.get("product"),
             "depth": meta.get("depth"), "type": meta.get("type"), "status": meta.get("status"),
-            "frozen": meta.get("frozen"), "figma": fg.get("url"), "states": states,
+            "frozen": meta.get("frozen"), "figma": fix_figma(fg.get("url")), "states": states,
             "source": meta.get("source"), "layout_commit": meta.get("layout_commit"),
             "links": [l for l in (meta.get("links") or []) if l.get("to") not in SCREEN_EXCLUDE], "history": meta.get("history") or [],
             "created": meta.get("created"), "updated": meta.get("updated"),

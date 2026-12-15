@@ -234,6 +234,11 @@ function enhance(art, from) {
     const src = img.getAttribute('src') || '';
     if (!/^(https?:|data:)/.test(src)) img.src = base + resolve(src, from).path;
   });
+  // 파일 이름 자리가 빈 Figma 링크(/design/KEY/?node-id=)는 열리지 않아 이름을 넣는다
+  art.querySelectorAll('a[href*="figma.com/"]').forEach(a => {
+    a.href = a.getAttribute('href').replace(/(figma\.com\/(?:design|file)\/([A-Za-z0-9]+))\/\?/, (m, p, k) => p + '/' + (k === 'QdSoU2FW4XqAOUNUerpOLv' ? 'Design-Library--v2.0-' : 'AiPMO') + '?');
+    a.target = '_blank'; a.rel = 'noopener'; a.dataset.ext = '1';
+  });
   art.querySelectorAll('a[href]').forEach(a => {
     const h = a.getAttribute('href');
     if (/^(https?:|mailto:|#)/.test(h) || a.dataset.int) return;
