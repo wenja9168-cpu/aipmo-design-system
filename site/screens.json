@@ -11,27 +11,27 @@
   "type": "워싱",
   "status": "확정",
   "frozen": true,
-  "figma": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491015",
+  "figma": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=18-491015",
   "states": [
    {
     "name": "설정 On",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491015"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=18-491015"
    },
    {
     "name": "설정 Off",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1971-148218"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1971-148218"
    },
    {
     "name": "월간보고 Filter",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1975-174365"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1975-174365"
    },
    {
     "name": "월간보고 메일 모달",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1972-149678"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1972-149678"
    },
    {
     "name": "빈 연도",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1971-149393"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1971-149393"
    }
   ],
   "source": "AiPMO_수행RM_대표사업기회통합_보고 HTML 기획서 #slide-12",
@@ -1272,31 +1272,31 @@
   "type": "워싱",
   "status": "확정",
   "frozen": true,
-  "figma": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491505",
+  "figma": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=18-491505",
   "states": [
    {
     "name": "편집(edit)",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=18-491505"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=18-491505"
    },
    {
     "name": "조회(view)",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=89-499894"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=89-499894"
    },
    {
     "name": "변경 이력 팝업",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=919-593249"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=919-593249"
    },
    {
     "name": "설정 탭 4단계",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=1989-568461"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1989-568461"
    },
    {
     "name": "주요 일정 관리 Case",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=841-501440"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=841-501440"
    },
    {
     "name": "단계 기준일 감지(red dot)",
-    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/?node-id=34-738127"
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=34-738127"
    }
   ],
   "source": "checklist_v13_confirm.html (HTML 프로토타입, 2026-12-07)",

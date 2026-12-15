@@ -48,7 +48,7 @@
           {
             "name": "Logo/AXgentixWire/PMO",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=463-4457"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=463-4457"
           }
         ],
         "comp": "logo"
@@ -65,22 +65,22 @@
           {
             "name": "Header/ButtonArea",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225669"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225669"
           },
           {
             "name": "Header/Tab",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244443"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-244443"
           },
           {
             "name": "Header/ActionBtn (new)",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-245354"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-245354"
           },
           {
             "name": "Header/Tit",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-245306"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-245306"
           }
         ],
         "comp": "header"
@@ -92,7 +92,7 @@
           {
             "name": "EmptyState",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=6446-22521"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=6446-22521"
           }
         ],
         "comp": "empty-state"
@@ -104,32 +104,32 @@
           {
             "name": "Gradient",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=6267-26023"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=6267-26023"
           },
           {
             "name": "Divider",
             "variants": 7,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=667-5276"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=667-5276"
           },
           {
             "name": "Drag",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2155-2746"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2155-2746"
           },
           {
             "name": "Scroll",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=676-8539"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=676-8539"
           },
           {
             "name": "Scroll/Btn/Arrow",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8650-113405"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=8650-113405"
           },
           {
             "name": "drag",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=11697-79547"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=11697-79547"
           }
         ],
         "comp": "utilities"
@@ -150,37 +150,37 @@
           {
             "name": "Button",
             "variants": 104,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=564-2231"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=564-2231"
           },
           {
             "name": "Button/Header",
             "variants": 24,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2215-2818"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2215-2818"
           },
           {
             "name": "Button/Actions",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=949-1106"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=949-1106"
           },
           {
             "name": "Button/Rounded",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=11514-224326"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=11514-224326"
           },
           {
             "name": "Button/ArrowCircle",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=667-5263"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=667-5263"
           },
           {
             "name": "Button/Outlink",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12942-236702"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12942-236702"
           },
           {
             "name": "Button/Back",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13763-85425"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13763-85425"
           }
         ],
         "comp": "button"
@@ -192,37 +192,37 @@
           {
             "name": "Input",
             "variants": 24,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1407-1233"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1407-1233"
           },
           {
             "name": "Input/Multi",
             "variants": 11,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1664-2399"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1664-2399"
           },
           {
             "name": "Input/Search",
             "variants": 12,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1568-9882"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1568-9882"
           },
           {
             "name": "Input/Multi/Item",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1614-2268"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1614-2268"
           },
           {
             "name": "Input/ValidationMessage",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12615-168553"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12615-168553"
           },
           {
             "name": "Input/Info/Risk",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-228617"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-228617"
           },
           {
             "name": "Input/Info/InputPlan",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-228733"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-228733"
           }
         ],
         "comp": "input"
@@ -234,7 +234,7 @@
           {
             "name": "TextField",
             "variants": 12,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=6459-11238"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=6459-11238"
           }
         ],
         "comp": "text-field"
@@ -246,7 +246,7 @@
           {
             "name": "SelectBox",
             "variants": 12,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2753-9063"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2753-9063"
           }
         ],
         "comp": "select-box"
@@ -258,7 +258,7 @@
           {
             "name": "DatePicker",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2627-7445"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2627-7445"
           }
         ],
         "comp": "date-picker"
@@ -270,7 +270,7 @@
           {
             "name": "CheckBox",
             "variants": 21,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=724-5174"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=724-5174"
           }
         ],
         "comp": "checkbox"
@@ -282,7 +282,7 @@
           {
             "name": "Radio",
             "variants": 12,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1661-2164"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1661-2164"
           }
         ],
         "comp": "radio"
@@ -294,7 +294,7 @@
           {
             "name": "ToggleSwitch",
             "variants": 8,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1001-662"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1001-662"
           }
         ],
         "comp": "toggle-switch"
@@ -306,7 +306,7 @@
           {
             "name": "SegmentSwitch",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1166-4414"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1166-4414"
           }
         ],
         "comp": "segment-switch"
@@ -318,7 +318,7 @@
           {
             "name": "Tab",
             "variants": 5,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=667-4479"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=667-4479"
           }
         ],
         "comp": "tab"
@@ -330,7 +330,7 @@
           {
             "name": "LoginContainer",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225296"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225296"
           }
         ],
         "comp": "login"
@@ -347,7 +347,7 @@
           {
             "name": "Lnb",
             "variants": 6,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=672-5540"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=672-5540"
           }
         ],
         "comp": "lnb"
@@ -359,7 +359,7 @@
           {
             "name": "TopNavigation",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2386-4556"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2386-4556"
           }
         ],
         "comp": "top-navigation"
@@ -371,12 +371,12 @@
           {
             "name": "Item/Depthbar",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=5934-11379"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=5934-11379"
           },
           {
             "name": "Item/Depthbar/Text",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=5934-11392"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=5934-11392"
           }
         ],
         "comp": "depthbar"
@@ -388,12 +388,12 @@
           {
             "name": "Stepper(large)",
             "variants": 9,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-246016"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-246016"
           },
           {
             "name": "Stepper(small)",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-246091"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-246091"
           }
         ],
         "comp": "stepper"
@@ -405,12 +405,12 @@
           {
             "name": "Pagination/Number",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1673-2214"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1673-2214"
           },
           {
             "name": "Pagination/Dot",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=667-4879"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=667-4879"
           }
         ],
         "comp": "pagination"
@@ -422,27 +422,27 @@
           {
             "name": "LNB/Todo/Process",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-234300"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-234300"
           },
           {
             "name": "Todo/List/Item",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-233247"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-233247"
           },
           {
             "name": "LNB/Todo/Card",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-233277"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-233277"
           },
           {
             "name": "LNB/Todo/Card/Detail",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-234258"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-234258"
           },
           {
             "name": "Todo/BottomInfo",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-234286"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-234286"
           }
         ],
         "comp": "todo"
@@ -459,17 +459,17 @@
           {
             "name": "DragDrop/Table",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12943-92845"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12943-92845"
           },
           {
             "name": "Table/Cell",
             "variants": 14,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=767-6567"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=767-6567"
           },
           {
             "name": "CellFloating",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12718-180391"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12718-180391"
           }
         ],
         "comp": "data-table"
@@ -481,57 +481,57 @@
           {
             "name": "Card/Outline",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=3411-68197"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=3411-68197"
           },
           {
             "name": "Card/Main",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-246994"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-246994"
           },
           {
             "name": "Card/Container",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-242414"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-242414"
           },
           {
             "name": "Container/List",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-242493"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-242493"
           },
           {
             "name": "Container/Skill",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-242504"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-242504"
           },
           {
             "name": "Card",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-242616"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-242616"
           },
           {
             "name": "Card/Main/Btn",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-242657"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-242657"
           },
           {
             "name": "Card/AI/Result",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-248404"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-248404"
           },
           {
             "name": "Card/AI/Text",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243717"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243717"
           },
           {
             "name": "Card/Report",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244055"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-244055"
           },
           {
             "name": "Total",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244366"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-244366"
           }
         ],
         "comp": "card"
@@ -543,92 +543,92 @@
           {
             "name": "Badge/Status",
             "variants": 5,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244219"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-244219"
           },
           {
             "name": "Tag",
             "variants": 28,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=694-4472"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=694-4472"
           },
           {
             "name": "Badge",
             "variants": 10,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=744-495"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=744-495"
           },
           {
             "name": "Badge/AI",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=2933-7556"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=2933-7556"
           },
           {
             "name": "State",
             "variants": 6,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=694-4498"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=694-4498"
           },
           {
             "name": "Chip",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1185-1160"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1185-1160"
           },
           {
             "name": "State/Navi",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12217-91353"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12217-91353"
           },
           {
             "name": "Tag/Description",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243687"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243687"
           },
           {
             "name": "Tag/Percentage",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243692"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243692"
           },
           {
             "name": "Label/Promis",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-250340"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-250340"
           },
           {
             "name": "Chip/Annotation",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243783"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243783"
           },
           {
             "name": "Chip/Email",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243809"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243809"
           },
           {
             "name": "dot",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243893"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243893"
           },
           {
             "name": "Badge/Small",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243874"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243874"
           },
           {
             "name": "Tag/Status",
             "variants": 5,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-244187"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-244187"
           },
           {
             "name": "Tag/Date",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243894"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243894"
           },
           {
             "name": "Badge/AiSummary",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12912-82144"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12912-82144"
           },
           {
             "name": "Badge/AI/Text",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13444-84232"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13444-84232"
           }
         ],
         "comp": "tag-badge"
@@ -640,57 +640,57 @@
           {
             "name": "List",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=4930-11762"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=4930-11762"
           },
           {
             "name": "Text/History",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=5812-38959"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=5812-38959"
           },
           {
             "name": "Text/SearchData",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=6006-11199"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=6006-11199"
           },
           {
             "name": "Bullet",
             "variants": 5,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7199-16695"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7199-16695"
           },
           {
             "name": "Text/Date",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12178-225526"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12178-225526"
           },
           {
             "name": "Treemenu",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225374"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225374"
           },
           {
             "name": "Bullet/Dia",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243803"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243803"
           },
           {
             "name": "Bullet/Summary",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243806"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243806"
           },
           {
             "name": "Text/Tit",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243826"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243826"
           },
           {
             "name": "Text/Description",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13341-244149"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13341-244149"
           },
           {
             "name": "Text/SubTit",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13369-265927"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13369-265927"
           }
         ],
         "comp": "text"
@@ -702,27 +702,27 @@
           {
             "name": "Floating/Download",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225911"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225911"
           },
           {
             "name": "Floating/Bar",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225720"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225720"
           },
           {
             "name": "Floating/Reference",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225977"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225977"
           },
           {
             "name": "FloatingGuide/ActionBtn",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-230644"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-230644"
           },
           {
             "name": "FloatingGuide/Popup",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-230705"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-230705"
           }
         ],
         "comp": "floating"
@@ -739,7 +739,7 @@
           {
             "name": "Alert",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=949-4071"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=949-4071"
           }
         ],
         "comp": "modal"
@@ -751,7 +751,7 @@
           {
             "name": "Toast",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=9804-17511"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=9804-17511"
           }
         ],
         "comp": "toast"
@@ -763,12 +763,12 @@
           {
             "name": "Tooltip",
             "variants": 12,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=1674-3314"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=1674-3314"
           },
           {
             "name": "cursor tooltip",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=898-487"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=898-487"
           }
         ],
         "comp": "tooltip"
@@ -780,17 +780,17 @@
           {
             "name": "Notification/Inline",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=849-381"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=849-381"
           },
           {
             "name": "Notification/Ai",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-243695"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-243695"
           },
           {
             "name": "Notification/Stack",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13663-85412"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13663-85412"
           }
         ],
         "comp": "notification"
@@ -802,17 +802,17 @@
           {
             "name": "DataLoader",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=9804-17592"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=9804-17592"
           },
           {
             "name": "DataLoader/Icon/Filled/Status",
             "variants": 4,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=9804-17781"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=9804-17781"
           },
           {
             "name": "Skeleton",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7050-16520"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7050-16520"
           }
         ],
         "comp": "loading"
@@ -824,7 +824,7 @@
           {
             "name": "CheckList",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13663-85353"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13663-85353"
           }
         ],
         "comp": "check-list"
@@ -841,52 +841,52 @@
           {
             "name": "ChatContainer(new)",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7716-108722"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7716-108722"
           },
           {
             "name": "Chat/GlassBox",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7705-93922"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7705-93922"
           },
           {
             "name": "Chat/GlassBox/Item",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7705-104073"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7705-104073"
           },
           {
             "name": "Chat/Ai/Text",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7705-94394"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7705-94394"
           },
           {
             "name": "Chat/Inputfield",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8421-65432"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=8421-65432"
           },
           {
             "name": "Chat/Answer",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7691-90553"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7691-90553"
           },
           {
             "name": "Chat/Hedging/History",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225566"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225566"
           },
           {
             "name": "Chat/Hedging/List",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=8421-31611"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=8421-31611"
           },
           {
             "name": "Chat/Hedging/Button",
             "variants": 6,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=694-4502"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=694-4502"
           },
           {
             "name": "Chat/Hedging/Icon/Chevron",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=7655-17218"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=7655-17218"
           }
         ],
         "comp": "chat"
@@ -903,22 +903,22 @@
           {
             "name": "Card/Accordion",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-235908"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-235908"
           },
           {
             "name": "Accordion/Faq",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-238577"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-238577"
           },
           {
             "name": "Accordion/CheckBox",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-238938"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-238938"
           },
           {
             "name": "Accordion/CostInfo",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-239865"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-239865"
           }
         ],
         "comp": "accordion"
@@ -930,7 +930,7 @@
           {
             "name": "FileUpload",
             "variants": 3,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225355"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225355"
           }
         ],
         "comp": "file-upload"
@@ -942,12 +942,12 @@
           {
             "name": "Info/Card/Neutral",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-227127"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-227127"
           },
           {
             "name": "Info/Card",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13393-255706"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=13393-255706"
           }
         ],
         "comp": "info-card"
@@ -959,12 +959,12 @@
           {
             "name": "Banner",
             "variants": 2,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12882-225527"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12882-225527"
           },
           {
             "name": "ContainerArea",
             "variants": 1,
-            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=12887-234320"
+            "url": "https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/Design-Library--v2.0-?node-id=12887-234320"
           }
         ],
         "comp": "template"
