@@ -20,18 +20,21 @@
       "워싱 결과 (빈 상태)": "1938:143033"
     }
   },
-  "source": "~/Downloads/대표사업기회통합_반영정보_washed.html (2026-12-10 워싱 결과물)",
+  "source": "~/Downloads/수행RM설정_대표_사업기회_선정_및_통합_confirm_261216_디자인반영_261218.html (기획검토_261218 반영본, 설계검토 표기 제외)",
   "layout_commit": null,
   "build": {
     "mode": "standalone",
     "note": "src/screen_part.* 소스 없이 완성 HTML로 저장. build_screen.py 재빌드 대상 아님. 원본(CDN 폰트 버전)은 src/washed_261210_cdn-font.html"
   },
   "test_params": [
-    "#empty"
+    "?state=pre",
+    "?state=on",
+    "?view=home",
+    "?res=loss"
   ],
   "links": [],
   "created": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "history": [
     {
       "date": "2026-12-10",
@@ -48,6 +51,10 @@
     {
       "date": "2026-12-12",
       "note": "레이아웃 템플릿 68e59b4까지 반영 — 컨테이너 반경 Scale/radius/container 24 · 16 · 16 (Result Container · Chat), Result Container 스크롤바 Chat 스타일. Full/Sticky 레이아웃 변경(9d13cc8 · 57359d9)은 이 화면이 이미 헤더 고정 · Result Container 안 스크롤 구조라 해당 없음 (사용자 요청)"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "기획검토_261218 반영본으로 교체 — 설계서 «대표 통합 프로젝트»(5392:69714) 반영, Alert 하단 [확인] · Toast 30자 · Notification 단일 배너, 홈 헤더 탭 모서리 Scale/radius/container, D12 아이콘 2종(Figma 2068:161022). 설계검토 표기 제외"
     }
   ]
 }

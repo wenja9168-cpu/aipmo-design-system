@@ -1351,10 +1351,14 @@
    {
     "date": "2026-12-12",
     "note": "레이아웃 템플릿 68e59b4 반영 (사용자 승인) — 컨테이너 반경 해상도별 Scale/radius/container 24 · 16 · 16 (Result Container · Chat Container)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "Monthly 감지 배너를 단일 Notification으로 정리(Figma 1667:549500 · 1667:549630) — 배너 안 버튼 · 질문 · [원본 메일 보기] 삭제, 원본 메일 팝업 코드 제거"
    }
   ],
   "created": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "params": [
    "?chat=open"
   ],
