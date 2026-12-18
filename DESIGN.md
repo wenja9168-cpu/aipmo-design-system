@@ -2,7 +2,7 @@
 name: AiPMO Design
 version: 2.0
 description: SKAX AiPMO 2.0 — B2B 엔터프라이즈 AI 프로젝트 관리 플랫폼의 디자인 판단 기준
-source: docs/DESIGN_LIBRARY.md (최종 수정 2026-12-04)
+source: docs/DESIGN_LIBRARY.md (최종 수정 2026-12-18)
 tokens: design-system/tokens/tokens.css
 colors:
   fg-label-strong: "#101828"
@@ -114,7 +114,9 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 합계 행은 `bg-table-total` 배경과 기본 텍스트 색. 링크처럼 보이는 Primary 텍스트를 쓰지 않습니다. **[관찰]**
   - 한 셀의 Badge는 1개 원칙. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다. **[관찰]**
 - **Modal** ([modal.md](design-system/components/feedback/modal.md))
-  - 2줄 이내 확인은 Alert, 그 이상은 Modal. 하단은 2버튼.
+  - 2줄 이내 확인은 Alert, 그 이상은 Modal. Modal 하단은 2버튼(1버튼 금지)입니다.
+  - Alert는 하단 CTA가 필수입니다. 결정이 필요하면 2버튼, 안내만 하면 [확인] 1개(Alert Single)를 둡니다. X만 있는 Alert는 쓰지 않습니다.
+- **Toast** ([toast.md](design-system/components/feedback/toast.md)): 한 문장 안내 · 완료 알림. 1줄 30자 이내(공백 포함)로 쓰고, 30자를 넘으면 Toast 대신 Alert(하단 [확인])로 띄웁니다.
   - 되돌릴 수 없는 행동의 확정 버튼은 "확인"이 아니라 **행동 이름**(통합 · 삭제)으로 쓰고, 경고 문구를 본문 첫 줄에 둡니다. 실행 전 대상과 결과(건수 · 합계)를 요약해 보여줍니다. **[관찰]**
   - 조회 전용 팝업(원본 메일 보기 · 이력 조회 등)은 확정 액션이 없으므로 하단 [닫기]를 두지 않고 우측 상단 X로만 닫습니다. **[관찰]**
 - **SelectBox**: 필터 · 뷰 전환은 Inline, 폼 입력은 Block. 선택지 이름이 길거나 비슷하면 보조 정보(번호 · 기간)를 함께 보여줍니다. **[관찰]**
@@ -122,9 +124,12 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 - **Input · DatePicker**: 기간은 Multi DatePicker(Input/Multi). 표 안은 small.
   - 외부 보고(Monthly 등)로 값 변경이 감지된 칸은 Stroke `Red/400` + 값 옆 red dot(5×5, `Red/400`)으로 표시합니다. 점은 값 텍스트 끝에서 2, 윗선은 달력 아이콘 윗선에 맞춥니다 (Figma 34:738127). **[관찰]**
   - HTML: 입력 글자는 Input 높이 전체를 기준으로 세로 가운데 정렬합니다. 글자 줄 높이만큼의 상자를 가운데 두면 1배율 화면에서 글자가 아이콘보다 1~2px 떠 보입니다. **[관찰]**
-- **Notification**: 관련 영역 바로 위. 상태별 Status를 씁니다 — 변경 감지·확인 요청은 `warning`, 반영 완료는 `complete`. **[관찰]**
+- **Notification** ([notification.md](design-system/components/feedback/notification.md)): 관련 영역 바로 위. 상태별 Status를 씁니다 — 변경 감지·확인 요청은 `warning`, 반영 완료는 `complete`. **[관찰]**
+  - 아이콘 + 안내 문구만 있는 **단일 배너**로 씁니다. 배너 안에 버튼 · 체크박스 · 변경 전후 목록을 넣지 않고, `Notification/Stack`은 쓰지 않습니다. 반영 · 유지 같은 행동은 배너 밖 버튼 → Modal(2버튼)로 처리합니다.
   - `complete` 아이콘은 라이브러리 원본 `Icon/Mono/Line/Alert/Check`(`Green/600`)를 씁니다. 체크 아이콘을 직접 그리지 않습니다.
-  - 반영 완료 알림에는 저장 전이라는 안내(「저장하면 … 확정됩니다」)와 되돌리기([반영 취소])를 함께 둡니다. **[관찰]**
+  - 반영 완료 알림에는 저장 전이라는 안내(「저장하면 … 확정됩니다」)를 둡니다. 배너 안 [반영 취소] 버튼은 두지 않고, 감지된 칸을 원래 값으로 되돌리면 감지 상태로 돌아갑니다 (2026-12-18, Figma 1667:549630). **[관찰]**
+  - Monthly 감지 배너: 감지는 `warning`(「…변경이 **감지**되어 적용되었습니다.」 + 변경 전 → 후), 사용자가 감지 칸을 직접 수정하면 `complete`(「…로 반영했습니다.」 + 「**저장**하면 변경 사유 입력 후 확정됩니다.」). [원본 메일 보기] · 질문 문구 · 버튼은 넣지 않습니다 (Figma 1667:549500 · 1667:549630). [현재 기준일 유지] · [원본 메일 보기] 기능은 삭제로 확정했습니다 (2026-12-18 기획 확인). **[관찰]**
+- **Header/Tab · Result Container 모서리**: 컨테이너 모서리에 붙는 요소(헤더 탭 왼쪽 버튼 영역 등)는 `Scale/radius/container`(1920 24 · 1536 16 · 1300 16)를 같이 씁니다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹칩니다. **[관찰]**
 - **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
 - **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
 

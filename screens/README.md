@@ -42,7 +42,7 @@
    - 다운로드 폴더 등으로 전달하는 파일도 저장된 화면 파일(`screens/[수행RM]/<이름>.html`)을 그대로 복사합니다 (따로 만들지 않음).
 5. **고객 컨펌용 내보내기**: 「고객용 컨펌요청용 파일로 만들어줘」(또는 「컨펌용 / 컨펌 보내기용으로 내보내줘」) 요청이 오면 따로 묻지 않고 인라인 단일 파일로 내보내고, 저장소에도 넣어 커밋합니다 (2026-12-11).
    - `python3 scripts/export_confirm.py` — 모든 저장 화면, 또는 `python3 scripts/export_confirm.py "<화면 이름 일부>"` — 지정 화면.
-   - 결과 ① 저장소: `confirm/YYMMDD/[수행RM]` · `[사전RM]` 폴더 아래에 `[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `confirm/YYMMDD/_컨펌목록.md` → 커밋 후 현재 브랜치 푸시 명령(`! cd ~/Documents/aipmo-design-system && git push -u origin HEAD`)을 안내합니다.
+   - 결과 ① 저장소: `confirm/YYMMDD/[수행RM]` · `[사전RM]` 폴더 아래에 `[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `confirm/YYMMDD/_컨펌목록.md` → 커밋 후 현재 브랜치 푸시 명령(`! cd ~/Documents/"SKAX AiPMO"/aipmo-design-system && git push -u origin HEAD`)을 안내합니다.
    - 결과 ② 다운로드: `~/Downloads/AiPMO_컨펌_YYMMDD/` (같은 파일 + `_컨펌목록.md` — 목록은 내부용, 고객에게는 HTML만 보냄).
    - 끝나면 두 폴더(저장소 `confirm/YYMMDD/`, 다운로드)를 Finder 창으로 엽니다.
    - 내보내기 전에 인라인 검사를 하고, 외부 참조가 있으면 내보내지 않습니다. 내보낸 뒤 인터넷을 막은 상태로 열어 폰트 · 오류를 확인합니다.

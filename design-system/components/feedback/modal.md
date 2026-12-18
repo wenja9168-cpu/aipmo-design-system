@@ -23,8 +23,9 @@
 | 딤 | `Bg/Common/Dimmed` (#000000 / 40%) | |
 | Header 배경 | `Bg/Popup/Header` | |
 | 콘텐츠 간격 | 밀접 8px · 독립 · 강조 16px · Divider 상 · 하 12px | §2.6 |
-| 하단 Action | **2버튼만** · `Button/Actions` 배치 Split 1:2 · Split 1:1 · Compact | 1버튼 금지 |
-| 닫기 | 우측 상단 X | 확정 액션이 없으면 하단 버튼 영역 없이 X로만 닫음 |
+| 하단 Action (Modal) | **2버튼만** · `Button/Actions` 배치 Split 1:2 · Split 1:1 · Compact | 1버튼 금지 |
+| 하단 Action (Alert) | **CTA 필수** · 결정이 필요하면 2버튼, 안내만 하면 [확인] 1개 (Alert Single · `Button/Actions` Sub button 끔) | X만 있는 Alert 금지 (Figma 2243:591428 Don't) |
+| 닫기 | 우측 상단 X | 확정 액션이 없는 Modal은 하단 버튼 영역 없이 X로만 닫음. Alert는 하단 CTA가 있어야 함 |
 
 ## 3. 언제 쓰는가
 
@@ -34,7 +35,8 @@
 | Alert | 즉각 의사결정이 필요한 단순 확인. 문구 **2줄 이내** |
 
 - 하단 2버튼의 Color는 [button.md](../controls/button.md)를 따릅니다. 확정은 `primary` 또는 `submit`, 되돌릴 수 없는 행동은 `danger`, 취소는 `alternative`.
-- 조회 전용 팝업(확정 액션 없음)은 하단 버튼 없이 X로만 닫습니다.
+- 조회 전용 Modal(확정 액션 없음)은 하단 버튼 없이 X로만 닫습니다.
+- Alert는 하단 CTA가 필수입니다. 안내 · 완료만 알리는 Alert는 [확인] 1개를 둡니다.
 
 ## 4. 올바른 사용
 
@@ -60,7 +62,9 @@
 |---|---|---|
 | 팝업에 그림자 적용 | Shadow 미적용 규칙 (§2.5) | `Bg/Common/Dimmed` 딤 |
 | Radius 12 · 16 등 | 기준 불일치 | `Radius/20R` |
-| 하단 [확인] 버튼 1개 | 1버튼 사용 금지 (§4.6) | 2버튼, 또는 X로만 닫기 |
+| Modal 하단 [확인] 버튼 1개 | Modal 1버튼 금지 (§4.6) | 2버튼, 또는 X로만 닫기 |
+| 하단 버튼 없이 X만 있는 Alert | Alert 하단 CTA 필수 (§4.6) | [확인] 1개 (Alert Single) |
+| 30자를 넘는 안내를 Toast로 | Toast 1줄 30자 이내 (§4.6 Toast) | Alert + 하단 [확인] |
 | 본문 중앙 정렬 | §4.6 Don't | 좌측 정렬 |
 | 내용이 늘어 버튼이 화면 밖으로 | §4.6 Don't | 콘텐츠 높이 제한 + 헤더 · 하단 버튼 고정 |
 | Alert에 3줄 이상 문구 · 입력 폼 | 용도 불일치 | Modal |
@@ -78,7 +82,8 @@
 - [ ] Modal / Alert 용도가 맞는가 (Alert 2줄 이내)
 - [ ] Width가 6종 중 하나인가
 - [ ] Radius 20R, Shadow 없음, 딤 `Bg/Common/Dimmed`인가
-- [ ] 하단 버튼이 2개인가 (또는 버튼 없이 X)
+- [ ] Modal 하단 버튼이 2개인가 (조회 전용은 버튼 없이 X)
+- [ ] Alert에 하단 CTA가 있는가 (안내만 하면 [확인] 1개)
 - [ ] 본문이 좌측 정렬이고, 길면 스크롤 + 헤더 · 버튼 고정인가
 - [ ] `role="dialog"`와 포커스 이동이 처리됐는가
 
