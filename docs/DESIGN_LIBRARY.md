@@ -826,7 +826,7 @@ LNB는 폭만 줄이는 것이 아니라 **해상도(1920 · 1536 · 1300)마다
 | Case | 규칙 |
 |---|---|
 | Contents (세로) | 콘텐츠 내부. 상단·우측에서 4px padding |
-| Container (세로) | 컨테이너·팝업 우측 상단. 스크롤바에 padding 4px. 모양은 Library `Scroll`(676:8539)만 · track 선 · 배경 없음 **[절대 규칙]**. **Result Container는 스크롤바를 보이지 않게** (스크롤은 유지, 2026-12-18) **[관찰]** · **전체 스크롤(화면 · Result Container · 모달 몸통) 막대 미노출, 콘텐츠 상자 스크롤에만 노출 · 겹치면 안쪽 1개만 [절대 규칙]** |
+| Container (세로) | 컨테이너·팝업 우측 상단. 스크롤바에 padding 4px. 모양은 Library `Scroll`(676:8539)만 · track 선 · 배경 없음 **[절대 규칙]**. **Result Container는 스크롤바를 보이지 않게** (스크롤은 유지, 2026-12-18) **[관찰]** · **전체 스크롤(화면 · Result Container · 모달 몸통) 막대 미노출, 콘텐츠 상자 스크롤에만 노출 · 겹치면 안쪽 1개만 [절대 규칙]** · **스크롤 내용은 상자 안에서 crop(상자 `overflow:hidden` + 안쪽 요소 스크롤) [절대 규칙]** |
 | Card (가로) | 카드 하단. 기본은 반응형, 중요한 카드만 가로 스크롤. 상하 padding 4px |
 | Table (세로) | **Body 셀 영역** 우측 상단. padding 4px |
 | Table (가로) | 테이블 하단. 테이블과 스크롤바를 한 프레임으로 묶고 상하 padding 4px |
@@ -1313,6 +1313,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-18 | DataTable 선택 행 글자 굵기: Radio · CheckBox로 행 전체 선택 시 셀 글자 weight 한 단계 ↑ (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 제외) — data-table.md [관찰] · 설정 화면 4종 컨펌 파일 적용 | 원정아 |
 | v2.0 | 2026-12-18 | 구성원 검색 Input 선택 결과 · Chip 표현 2가지 등록: ① Search Input(1명) Input 안 값 + Badge/Changed · Chip 없음 ② Multi Input(여러 명) Input 안 「부서 > 이름 외 N명」 + 아래 Chip 1줄 + 「N명 더보기」→ 모달, 모달 선택된 구성원 패널 2명 이상 체크 칩 (input.md · tag-badge.md [관찰]) | 원정아 |
 | v2.0 | 2026-12-18 | 대표 핀 Disabled = Filled 아이콘 Neutral/250 · 바탕 없음, 홈 Header/Tab + 열림(×) 아이콘 Neutral/700, 홈에서 고른 사업기회 → 설정 Header/Tit 맞춤 (DESIGN.md · header.md [관찰]) | 원정아 |
+| v2.0 | 2026-12-18 | [절대 규칙] 스크롤 내용 상자 안 crop — 여백 · 테두리 상자는 overflow hidden, 안쪽 요소만 스크롤 (권한 및 메일 설정 구성원 모달 검색결과 표 · utilities.md · modal.md · DESIGN.md · README · WORK_RULES) | 원정아 |
 | v2.0 | 2026-12-18 | [절대 규칙] 전체 스크롤 막대 미노출 — 화면 · Result Container · 모달 전체 스크롤은 막대 숨김(스크롤 유지), 콘텐츠 상자 스크롤에만 노출, 겹치면 안쪽 1개만 (utilities.md · modal.md · DESIGN.md · README · WORK_RULES) | 원정아 |
 | v2.0 | 2026-12-18 | [절대 규칙] 버튼 텍스트 정가운데(잉크 상하 · 좌우 차이 0.5px 이하, 1배율 보정만 미디어쿼리, `scripts/qa/button_center` 검사) · [절대 규칙] 스크롤바 Library `Scroll`(676:8539)만, 스크롤 영역 선 미노출 (button.md · utilities.md · DESIGN.md · README) | 원정아 |
 | v2.0 | 2026-12-18 | Header/Tab/Chip 상태 반영 (Figma 2181:625759): 고를 때 Hover 바탕 Primary/20 · 누르면 바로 Active · 패널 접고 이동, Active 바탕 Primary/20 · SemiBold, Normal 글자 Neutral/800, 칩 숫자 Bold (header.md) | 원정아 |

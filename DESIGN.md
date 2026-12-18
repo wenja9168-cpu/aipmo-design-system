@@ -139,6 +139,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 - **헤더 우측 컨트롤**: Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼은 같은 높이(1920 36 / 1536 · 1300 32, 버튼은 정사각형)로 `--scale-header-control`이 자동 조정합니다. FloatingGuide 아이콘 버튼은 수행 단계가 활성화되어 있으면 숨깁니다 (2026-12-18). **[관찰]**
 - **ScrollBar [절대 규칙]**: 모달 · 팝업 · 표 · 목록 스크롤은 Library `Scroll`(Figma 676:8539) 모양만 씁니다 — bar 4px · radius full · Neutral/250(+Primary/400 6%), 4px 여백, **스크롤 영역(track) 선 · 배경 없음**. 임의 스크롤(thin · 다른 색 · 너비) 금지 ([utilities.md](design-system/components/layout/utilities.md), 2026-12-18).
 - **전체 스크롤 막대 미노출 [절대 규칙]**: 화면 · Result Container · 모달 전체를 넘기는 스크롤은 막대를 숨기고(스크롤 유지), 콘텐츠 상자(표 · 목록 · 입력 · 메뉴 · Chat) 스크롤에만 막대를 보입니다. 겹치면 안쪽 1개만 (2026-12-18).
+- **스크롤 내용 상자 안 crop [절대 규칙]**: 여백 · 테두리가 있는 상자 자체를 스크롤시키지 않고, 안쪽 감싼 요소만 스크롤합니다. 고정 머리글 위 · 아래 여백으로 내용이 비치면 안 됩니다 (2026-12-18).
 - **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
 - **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
 
