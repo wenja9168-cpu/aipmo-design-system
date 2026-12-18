@@ -4,6 +4,9 @@
 
 - 디자인에서 전달한 SVG 원본만 씁니다. 다른 아이콘 라이브러리로 대체하거나 path를 수정하지 않습니다.
 - 사이즈 8 / 10 / 12 / 16 / 24 · 선 두께 0.76 · Round cap · Mono는 `currentColor`.
+- Figma에서 가져올 때는 MCP(`get_design_context`) 에셋 SVG를 그대로 씁니다. 색만 `currentColor`로 바꾸고 모양 · 크기 · viewBox는 그대로 둡니다. 원본을 못 보면 짐작해서 그리지 않습니다 (2026-12-18).
+- 한 HTML 안에 같은 아이콘이 여러 번 들어가면 SVG 안 `filter` · `clipPath` · `mask` id가 겹치지 않게 접두어를 붙입니다 (예: `d12up_`, `d12inf_`).
+- 테이블 헤더 · 버튼 안 보조 아이콘은 10px를 씁니다 → [data-table.md](../data-display/data-table.md) §3, [button.md](../controls/button.md) §2. **[관찰]**
 
 <!-- figma-sync:start -->
 ## 아이콘 목록 (자동 생성)

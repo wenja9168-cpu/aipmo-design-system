@@ -113,10 +113,14 @@
    {
     "date": "2026-12-12",
     "note": "레이아웃 템플릿 68e59b4 반영 (사용자 승인) — 컨테이너 반경 해상도별 Scale/radius/container 24 · 16 · 16 (Result Container · Chat Container)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "설정 헤더 정렬 (사용자 승인) — 1536 · 1300 안쪽 여백 16 (대표 사업기회 · 단계・점검항목과 같은 위치)"
    }
   ],
   "created": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "params": [
    "?state=off",
    "?year=2027",
@@ -614,7 +618,7 @@
     {
      "name": "--spacing-16",
      "value": "16px",
-     "count": 28
+     "count": 29
     },
     {
      "name": "--spacing-12",
@@ -1258,7 +1262,7 @@
     "count": 1
    }
   ],
-  "size": 3221977
+  "size": 3222183
  },
  {
   "id": "screens/[수행RM]/설정>단계・점검항목 설정",
@@ -1355,6 +1359,10 @@
    {
     "date": "2026-12-18",
     "note": "Monthly 감지 배너를 단일 Notification으로 정리(Figma 1667:549500 · 1667:549630) — 배너 안 버튼 · 질문 · [원본 메일 보기] 삭제, 원본 메일 팝업 코드 제거"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "설정 헤더 정렬 (사용자 승인) — 「설정」 제목 T1 20 · 뒤로 아이콘을 Button-Back과 같은 원본 SVG로 · 탭 패딩 8/8/10 + 투명 하단선 · 안쪽 여백 16/24/24, 1536 · 1300은 16 (대표 사업기회 · PM Monthly와 같은 위치)"
    }
   ],
   "created": "2026-12-11",
@@ -1374,7 +1382,7 @@
     {
      "name": "--neutral-700",
      "value": "#444B59",
-     "count": 51
+     "count": 52
     },
     {
      "name": "--neutral-400",
@@ -1780,6 +1788,11 @@
      "name": "--primary-5",
      "value": "#FBFCFF",
      "count": 1
+    },
+    {
+     "name": "--bg-button-assistive-hover",
+     "value": "#F9FAFC",
+     "count": 1
     }
    ],
    "Typography": [
@@ -1867,6 +1880,68 @@
      "name": "--line-height-b4",
      "value": "1.5",
      "count": 1
+    },
+    {
+     "name": "--font-size-t1",
+     "value": "20px",
+     "count": 1
+    }
+   ],
+   "Spacing": [
+    {
+     "name": "--spacing-16",
+     "value": "16px",
+     "count": 18
+    },
+    {
+     "name": "--spacing-8",
+     "value": "8px",
+     "count": 13
+    },
+    {
+     "name": "--spacing-4",
+     "value": "4px",
+     "count": 12
+    },
+    {
+     "name": "--spacing-12",
+     "value": "12px",
+     "count": 10
+    },
+    {
+     "name": "--spacing-6",
+     "value": "6px",
+     "count": 9
+    },
+    {
+     "name": "--spacing-10",
+     "value": "10px",
+     "count": 7
+    },
+    {
+     "name": "--spacing-24",
+     "value": "24px",
+     "count": 6
+    },
+    {
+     "name": "--spacing-2",
+     "value": "2px",
+     "count": 6
+    },
+    {
+     "name": "--spacing-32",
+     "value": "32px",
+     "count": 2
+    },
+    {
+     "name": "--spacing-56",
+     "value": "56px",
+     "count": 1
+    },
+    {
+     "name": "--spacing-80",
+     "value": "80px",
+     "count": 1
     }
    ],
    "Radius": [
@@ -1878,7 +1953,7 @@
     {
      "name": "--radius-4",
      "value": "4px",
-     "count": 13
+     "count": 14
     },
     {
      "name": "--radius-8",
@@ -1914,63 +1989,6 @@
      "name": "--radius-20",
      "value": "20px",
      "count": 2
-    }
-   ],
-   "Spacing": [
-    {
-     "name": "--spacing-16",
-     "value": "16px",
-     "count": 16
-    },
-    {
-     "name": "--spacing-8",
-     "value": "8px",
-     "count": 13
-    },
-    {
-     "name": "--spacing-4",
-     "value": "4px",
-     "count": 12
-    },
-    {
-     "name": "--spacing-12",
-     "value": "12px",
-     "count": 10
-    },
-    {
-     "name": "--spacing-6",
-     "value": "6px",
-     "count": 9
-    },
-    {
-     "name": "--spacing-10",
-     "value": "10px",
-     "count": 7
-    },
-    {
-     "name": "--spacing-2",
-     "value": "2px",
-     "count": 6
-    },
-    {
-     "name": "--spacing-24",
-     "value": "24px",
-     "count": 4
-    },
-    {
-     "name": "--spacing-32",
-     "value": "32px",
-     "count": 2
-    },
-    {
-     "name": "--spacing-56",
-     "value": "56px",
-     "count": 1
-    },
-    {
-     "name": "--spacing-80",
-     "value": "80px",
-     "count": 1
     }
    ],
    "Shadow": [
@@ -2098,7 +2116,7 @@
   "tokensExtra": [
    {
     "name": "--size-8",
-    "count": 103
+    "count": 106
    },
    {
     "name": "--size-4",
@@ -2106,7 +2124,7 @@
    },
    {
     "name": "--size-2",
-    "count": 80
+    "count": 81
    },
    {
     "name": "--size-6",
@@ -2114,7 +2132,7 @@
    },
    {
     "name": "--size-10",
-    "count": 60
+    "count": 61
    },
    {
     "name": "--stroke-width",
@@ -2126,7 +2144,7 @@
    },
    {
     "name": "--size-12",
-    "count": 48
+    "count": 49
    },
    {
     "name": "--size-24",
@@ -2229,7 +2247,7 @@
     "count": 1
    }
   ],
-  "tokenCount": 176,
+  "tokenCount": 178,
   "components": [
    {
     "doc": "button",
@@ -2391,6 +2409,1549 @@
     "count": 1
    }
   ],
-  "size": 3419399
+  "size": 3419942
+ },
+ {
+  "id": "screens/[수행RM]/설정>대표 사업기회 선정 및 통합",
+  "slug": "c9b0a2f283",
+  "name": "[수행RM]설정>대표 사업기회 선정 및 통합",
+  "product": "수행RM",
+  "depth": [
+   "설정",
+   "대표 사업기회 선정 및 통합"
+  ],
+  "type": "워싱",
+  "status": "확정",
+  "frozen": true,
+  "figma": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1809-131106",
+  "states": [
+   {
+    "name": "기본",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1809-131106"
+   },
+   {
+    "name": "Chat Open",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1912-571037"
+   },
+   {
+    "name": "통합 팝업",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1834-888988"
+   },
+   {
+    "name": "워싱 결과 (반영정보)",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1933-141632"
+   },
+   {
+    "name": "워싱 결과 (빈 상태)",
+    "url": "https://www.figma.com/design/DATKVnRygrMzvAE8HXMabn/AiPMO?node-id=1938-143033"
+   }
+  ],
+  "source": "~/Downloads/수행RM설정_대표_사업기회_선정_및_통합_confirm_261216_디자인반영_261218.html (기획검토_261218 반영본, 설계검토 표기 제외)",
+  "layout_commit": null,
+  "links": [],
+  "history": [
+   {
+    "date": "2026-12-10",
+    "note": "워싱 결과물 작성 (반영정보 · 일배치)"
+   },
+   {
+    "date": "2026-12-11",
+    "note": "인라인 단일 파일로 변환 (Pretendard Variable CDN → @font-face data URI, 규칙 4) 후 screens 저장"
+   },
+   {
+    "date": "2026-12-12",
+    "note": "레이아웃 템플릿 9e26bc6 변경분 반영 (LNB · Chat 해상도별: LNB 1536·1300 패딩·간격·사업기회 관리 세로 목록, Chat 답변 여백 16 · 사용자 메시지 여백 토큰, 답변 그라데이션 #0066FF·#23ACFA, Chat 카드 항목명 위쪽 정렬, 답변 표 1300 순서 열 hug) — standalone이라 템플릿 diff를 직접 적용 (사용자 요청)"
+   },
+   {
+    "date": "2026-12-12",
+    "note": "레이아웃 템플릿 68e59b4까지 반영 — 컨테이너 반경 Scale/radius/container 24 · 16 · 16 (Result Container · Chat), Result Container 스크롤바 Chat 스타일. Full/Sticky 레이아웃 변경(9d13cc8 · 57359d9)은 이 화면이 이미 헤더 고정 · Result Container 안 스크롤 구조라 해당 없음 (사용자 요청)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "기획검토_261218 반영본으로 교체 — 설계서 «대표 통합 프로젝트»(5392:69714) 반영, Alert 하단 [확인] · Toast 30자 · Notification 단일 배너, 홈 헤더 탭 모서리 Scale/radius/container, D12 아이콘 2종(Figma 2068:161022). 설계검토 표기 제외"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "편집 중 [재통합] 숨김 (사용자 결정) — 설계 매트릭스 ⑥ 비활성 → 숨김. 한 영역 Primary 1개([저장]) · 편집 중 사용 불가"
+   }
+  ],
+  "created": "2026-12-11",
+  "updated": "2026-12-18",
+  "params": [
+   "?state=pre",
+   "?state=on",
+   "?view=home",
+   "?res=loss"
+  ],
+  "thumb": "site/screens/c9b0a2f283.jpg",
+  "file": "screens/[수행RM]/설정>대표 사업기회 선정 및 통합.html",
+  "tokens": {
+   "Color": [
+    {
+     "name": "--common-100",
+     "value": "#FFFFFF",
+     "count": 123
+    },
+    {
+     "name": "--primary-500",
+     "value": "#3D63FF",
+     "count": 45
+    },
+    {
+     "name": "--neutral-600",
+     "value": "#5F6675",
+     "count": 44
+    },
+    {
+     "name": "--neutral-500",
+     "value": "#7C8390",
+     "count": 35
+    },
+    {
+     "name": "--neutral-700",
+     "value": "#444B59",
+     "count": 33
+    },
+    {
+     "name": "--fg-label-alternative",
+     "value": "#5F6675",
+     "count": 29
+    },
+    {
+     "name": "--neutral-20",
+     "value": "#F7F8FA",
+     "count": 28
+    },
+    {
+     "name": "--fg-label-normal",
+     "value": "#2B313D",
+     "count": 27
+    },
+    {
+     "name": "--primary-400",
+     "value": "#6684FF",
+     "count": 22
+    },
+    {
+     "name": "--neutral-200",
+     "value": "#DCE0E5",
+     "count": 21
+    },
+    {
+     "name": "--neutral-900",
+     "value": "#101828",
+     "count": 20
+    },
+    {
+     "name": "--neutral-800",
+     "value": "#2B313D",
+     "count": 19
+    },
+    {
+     "name": "--neutral-5",
+     "value": "#FCFDFF",
+     "count": 18
+    },
+    {
+     "name": "--transparent-primary-400-2",
+     "value": "rgba(102,132,255,0.02)",
+     "count": 18
+    },
+    {
+     "name": "--neutral-100",
+     "value": "#EDF0F3",
+     "count": 17
+    },
+    {
+     "name": "--orange-500",
+     "value": "#FF7300",
+     "count": 17
+    },
+    {
+     "name": "--bg-button-assistive-hover",
+     "value": "#F9FAFC",
+     "count": 17
+    },
+    {
+     "name": "--neutral-150",
+     "value": "#E4E7EB",
+     "count": 16
+    },
+    {
+     "name": "--fg-label-neutral",
+     "value": "#444B59",
+     "count": 15
+    },
+    {
+     "name": "--neutral-400",
+     "value": "#9AA1AD",
+     "count": 15
+    },
+    {
+     "name": "--fg-label-inverse",
+     "value": "#FFFFFF",
+     "count": 15
+    },
+    {
+     "name": "--red-500",
+     "value": "#F22F2F",
+     "count": 14
+    },
+    {
+     "name": "--primary-20",
+     "value": "#F7F9FF",
+     "count": 14
+    },
+    {
+     "name": "--green-600",
+     "value": "#03A27D",
+     "count": 12
+    },
+    {
+     "name": "--fg-label-strong",
+     "value": "#101828",
+     "count": 12
+    },
+    {
+     "name": "--fg-label-assistive03",
+     "value": "#9AA1AD",
+     "count": 12
+    },
+    {
+     "name": "--bg-table-selected",
+     "value": "rgba(102,132,255,0.08)",
+     "count": 12
+    },
+    {
+     "name": "--orange-600",
+     "value": "#D36114",
+     "count": 11
+    },
+    {
+     "name": "--neutral-250",
+     "value": "#CCD1D7",
+     "count": 11
+    },
+    {
+     "name": "--fg-label-assistive02",
+     "value": "#808FAD",
+     "count": 10
+    },
+    {
+     "name": "--primary-100",
+     "value": "#E0E7FF",
+     "count": 10
+    },
+    {
+     "name": "--fg-primary-normal",
+     "value": "#3D63FF",
+     "count": 10
+    },
+    {
+     "name": "--transparent-gray-4",
+     "value": "rgba(154,161,173,0.04)",
+     "count": 10
+    },
+    {
+     "name": "--transparent-purple-300-2",
+     "value": "rgba(178,122,255,0.02)",
+     "count": 10
+    },
+    {
+     "name": "--primary-50",
+     "value": "#F0F3FF",
+     "count": 9
+    },
+    {
+     "name": "--blue-500",
+     "value": "#005CFF",
+     "count": 9
+    },
+    {
+     "name": "--stroke-button-assistive",
+     "value": "#DCE0E5",
+     "count": 9
+    },
+    {
+     "name": "--bg-control-normal",
+     "value": "#FFFFFF",
+     "count": 9
+    },
+    {
+     "name": "--stroke-control-active",
+     "value": "#6684FF",
+     "count": 9
+    },
+    {
+     "name": "--red-50",
+     "value": "#FEEDED",
+     "count": 8
+    },
+    {
+     "name": "--stroke-neutral-assistive",
+     "value": "#EDF0F3",
+     "count": 8
+    },
+    {
+     "name": "--bg-button-assistive",
+     "value": "#FFFFFF",
+     "count": 8
+    },
+    {
+     "name": "--stroke-control-normal",
+     "value": "#E4E7EB",
+     "count": 8
+    },
+    {
+     "name": "--primary-200",
+     "value": "#C2D1FF",
+     "count": 7
+    },
+    {
+     "name": "--green-50",
+     "value": "#E6FAF5",
+     "count": 7
+    },
+    {
+     "name": "--green-500",
+     "value": "#05B088",
+     "count": 7
+    },
+    {
+     "name": "--bg-table-focused",
+     "value": "rgba(102,132,255,0.06)",
+     "count": 7
+    },
+    {
+     "name": "--neutral-40",
+     "value": "#F5F7F9",
+     "count": 6
+    },
+    {
+     "name": "--cyan-400",
+     "value": "#2EC0E3",
+     "count": 6
+    },
+    {
+     "name": "--orange-50",
+     "value": "#FFF1E5",
+     "count": 6
+    },
+    {
+     "name": "--fg-label-assistive01",
+     "value": "#7C8390",
+     "count": 6
+    },
+    {
+     "name": "--purple-500",
+     "value": "#7F22FE",
+     "count": 6
+    },
+    {
+     "name": "--orange-800",
+     "value": "#975C47",
+     "count": 6
+    },
+    {
+     "name": "--bg-table-total",
+     "value": "#E6F1FF",
+     "count": 6
+    },
+    {
+     "name": "--fg-status-error",
+     "value": "#F22F2F",
+     "count": 6
+    },
+    {
+     "name": "--blue-50",
+     "value": "#E6F1FF",
+     "count": 5
+    },
+    {
+     "name": "--stroke-neutral-normal",
+     "value": "#DCE0E5",
+     "count": 5
+    },
+    {
+     "name": "--blue-600",
+     "value": "#004ED6",
+     "count": 5
+    },
+    {
+     "name": "--bg-button-disabled",
+     "value": "#EDF0F3",
+     "count": 5
+    },
+    {
+     "name": "--orange-200",
+     "value": "#FFC799",
+     "count": 5
+    },
+    {
+     "name": "--orange-40",
+     "value": "#FFF8F2",
+     "count": 5
+    },
+    {
+     "name": "--stroke-table-normal",
+     "value": "#EDF0F3",
+     "count": 5
+    },
+    {
+     "name": "--fg-primary-strong",
+     "value": "#2136BF",
+     "count": 5
+    },
+    {
+     "name": "--transparent-primary-400-8",
+     "value": "rgba(102,132,255,0.08)",
+     "count": 5
+    },
+    {
+     "name": "--bg-common-normal",
+     "value": "#F9FAFC",
+     "count": 4
+    },
+    {
+     "name": "--transparent-white-40",
+     "value": "rgba(255,255,255,0.4)",
+     "count": 4
+    },
+    {
+     "name": "--purple-400",
+     "value": "#994EFE",
+     "count": 4
+    },
+    {
+     "name": "--green-200",
+     "value": "#8BE6D2",
+     "count": 4
+    },
+    {
+     "name": "--neutral-10",
+     "value": "#F9FAFC",
+     "count": 4
+    },
+    {
+     "name": "--stroke-button-disabled",
+     "value": "#EDF0F3",
+     "count": 4
+    },
+    {
+     "name": "--neutral-350",
+     "value": "#ABB1BB",
+     "count": 4
+    },
+    {
+     "name": "--transparent-primary-400-6",
+     "value": "rgba(102,132,255,0.06)",
+     "count": 4
+    },
+    {
+     "name": "--red-600",
+     "value": "#D52525",
+     "count": 4
+    },
+    {
+     "name": "--neutral-300",
+     "value": "#BCC1CA",
+     "count": 3
+    },
+    {
+     "name": "--orange-400",
+     "value": "#FF8F33",
+     "count": 3
+    },
+    {
+     "name": "--bg-common-neutral",
+     "value": "#F7F8FA",
+     "count": 3
+    },
+    {
+     "name": "--stroke-brand-primary",
+     "value": "#E0E7FF",
+     "count": 3
+    },
+    {
+     "name": "--red-200",
+     "value": "#FBAEAE",
+     "count": 3
+    },
+    {
+     "name": "--blue-400",
+     "value": "#3385FF",
+     "count": 3
+    },
+    {
+     "name": "--orange-700",
+     "value": "#B58270",
+     "count": 3
+    },
+    {
+     "name": "--green-40",
+     "value": "#F2FCFA",
+     "count": 3
+    },
+    {
+     "name": "--green-800",
+     "value": "#025E49",
+     "count": 3
+    },
+    {
+     "name": "--bg-control-disabled",
+     "value": "#F5F7F9",
+     "count": 3
+    },
+    {
+     "name": "--stroke-control-disabled",
+     "value": "#E4E7EB",
+     "count": 3
+    },
+    {
+     "name": "--bg-table-add",
+     "value": "#FFFCF4",
+     "count": 3
+    },
+    {
+     "name": "--stroke-button-danger-out",
+     "value": "#DCE0E5",
+     "count": 3
+    },
+    {
+     "name": "--bg-button-danger-out",
+     "value": "#FFFFFF",
+     "count": 3
+    },
+    {
+     "name": "--primary-5",
+     "value": "#FBFCFF",
+     "count": 3
+    },
+    {
+     "name": "--neutral-80",
+     "value": "#F1F3F5",
+     "count": 3
+    },
+    {
+     "name": "--primary-300",
+     "value": "#94ADFF",
+     "count": 3
+    },
+    {
+     "name": "--primary-900",
+     "value": "#0B135E",
+     "count": 3
+    },
+    {
+     "name": "--blue-100",
+     "value": "#C2DAFF",
+     "count": 2
+    },
+    {
+     "name": "--blue-300",
+     "value": "#66A3FF",
+     "count": 2
+    },
+    {
+     "name": "--purple-100",
+     "value": "#E5D1FF",
+     "count": 2
+    },
+    {
+     "name": "--purple-300",
+     "value": "#B27AFF",
+     "count": 2
+    },
+    {
+     "name": "--yellow-600",
+     "value": "#DD9F28",
+     "count": 2
+    },
+    {
+     "name": "--yellow-100",
+     "value": "#FFF1D5",
+     "count": 2
+    },
+    {
+     "name": "--yellow-400",
+     "value": "#FFC557",
+     "count": 2
+    },
+    {
+     "name": "--yellow-500",
+     "value": "#FFB72D",
+     "count": 2
+    },
+    {
+     "name": "--yellow-300",
+     "value": "#FFD481",
+     "count": 2
+    },
+    {
+     "name": "--orange-100",
+     "value": "#FFE3CC",
+     "count": 2
+    },
+    {
+     "name": "--orange-300",
+     "value": "#FFAB66",
+     "count": 2
+    },
+    {
+     "name": "--red-40",
+     "value": "#FFF7F7",
+     "count": 2
+    },
+    {
+     "name": "--blue-20",
+     "value": "#FAFCFF",
+     "count": 2
+    },
+    {
+     "name": "--stroke-table-total",
+     "value": "#E4E7EB",
+     "count": 2
+    },
+    {
+     "name": "--transparent-black-80",
+     "value": "rgba(0,0,0,0.8)",
+     "count": 2
+    },
+    {
+     "name": "--bg-common-dimmed",
+     "value": "rgba(0,0,0,0.4)",
+     "count": 2
+    },
+    {
+     "name": "--transparent-primary-700-6",
+     "value": "rgba(33,54,191,0.06)",
+     "count": 2
+    },
+    {
+     "name": "--bg-button-danger",
+     "value": "#F22F2F",
+     "count": 2
+    },
+    {
+     "name": "--bg-button-danger-hover",
+     "value": "#B81C1C",
+     "count": 2
+    },
+    {
+     "name": "--stroke-button-alternative",
+     "value": "#DCE0E5",
+     "count": 2
+    },
+    {
+     "name": "--bg-button-alternative",
+     "value": "#FFFFFF",
+     "count": 2
+    },
+    {
+     "name": "--purple-40",
+     "value": "#F9F5FF",
+     "count": 2
+    },
+    {
+     "name": "--purple-200",
+     "value": "#CCA5FF",
+     "count": 2
+    },
+    {
+     "name": "--purple-700",
+     "value": "#5917B2",
+     "count": 2
+    },
+    {
+     "name": "--neutral-750",
+     "value": "#373E4B",
+     "count": 2
+    },
+    {
+     "name": "--primary-800",
+     "value": "#16258F",
+     "count": 2
+    },
+    {
+     "name": "--primary-700",
+     "value": "#2136BF",
+     "count": 2
+    },
+    {
+     "name": "--purple-50",
+     "value": "#F2E9FF",
+     "count": 2
+    },
+    {
+     "name": "--red-700",
+     "value": "#B81C1C",
+     "count": 1
+    },
+    {
+     "name": "--cyan-500",
+     "value": "#00A9D1",
+     "count": 1
+    },
+    {
+     "name": "--bg-button-primary-out",
+     "value": "#FFFFFF",
+     "count": 1
+    },
+    {
+     "name": "--stroke-button-primary-out",
+     "value": "#6684FF",
+     "count": 1
+    },
+    {
+     "name": "--bg-button-primary-out-hover",
+     "value": "#F7F9FF",
+     "count": 1
+    },
+    {
+     "name": "--transparent-black-4",
+     "value": "rgba(0,0,0,0.04)",
+     "count": 1
+    },
+    {
+     "name": "--stroke-control-danger",
+     "value": "#F55959",
+     "count": 1
+    },
+    {
+     "name": "--transparent-white-80",
+     "value": "rgba(255,255,255,0.8)",
+     "count": 1
+    },
+    {
+     "name": "--bg-common-blue-20",
+     "value": "#FAFCFF",
+     "count": 1
+    },
+    {
+     "name": "--bg-table-disabled",
+     "value": "rgba(0,0,0,0.04)",
+     "count": 1
+    },
+    {
+     "name": "--bg-popup-header",
+     "value": "#F0F3FF",
+     "count": 1
+    },
+    {
+     "name": "--stroke-neutral-neutral",
+     "value": "#E4E7EB",
+     "count": 1
+    },
+    {
+     "name": "--purple-600",
+     "value": "#6C1DDA",
+     "count": 1
+    },
+    {
+     "name": "--cyan-50",
+     "value": "#E3F8FD",
+     "count": 1
+    },
+    {
+     "name": "--cyan-700",
+     "value": "#01677F",
+     "count": 1
+    },
+    {
+     "name": "--bg-button-alternative-hover",
+     "value": "#F7F9FF",
+     "count": 1
+    },
+    {
+     "name": "--bg-button-danger-out-hover",
+     "value": "#F9FAFC",
+     "count": 1
+    },
+    {
+     "name": "--red-400",
+     "value": "#F55959",
+     "count": 1
+    },
+    {
+     "name": "--primary-600",
+     "value": "#2E4BE6",
+     "count": 1
+    }
+   ],
+   "Spacing": [
+    {
+     "name": "--spacing-4",
+     "value": "4px",
+     "count": 116
+    },
+    {
+     "name": "--spacing-8",
+     "value": "8px",
+     "count": 101
+    },
+    {
+     "name": "--spacing-16",
+     "value": "16px",
+     "count": 76
+    },
+    {
+     "name": "--spacing-2",
+     "value": "2px",
+     "count": 73
+    },
+    {
+     "name": "--spacing-6",
+     "value": "6px",
+     "count": 69
+    },
+    {
+     "name": "--spacing-12",
+     "value": "12px",
+     "count": 63
+    },
+    {
+     "name": "--spacing-10",
+     "value": "10px",
+     "count": 41
+    },
+    {
+     "name": "--spacing-24",
+     "value": "24px",
+     "count": 27
+    },
+    {
+     "name": "--spacing-20",
+     "value": "20px",
+     "count": 12
+    },
+    {
+     "name": "--spacing-14",
+     "value": "14px",
+     "count": 7
+    },
+    {
+     "name": "--spacing-32",
+     "value": "32px",
+     "count": 4
+    },
+    {
+     "name": "--spacing-56",
+     "value": "56px",
+     "count": 2
+    },
+    {
+     "name": "--spacing-80",
+     "value": "80px",
+     "count": 2
+    },
+    {
+     "name": "--spacing-40",
+     "value": "40px",
+     "count": 1
+    }
+   ],
+   "Typography": [
+    {
+     "name": "--font-size-c1",
+     "value": "12px",
+     "count": 40
+    },
+    {
+     "name": "--font-size-b4",
+     "value": "13px",
+     "count": 40
+    },
+    {
+     "name": "--line-height-c1",
+     "value": "1.5",
+     "count": 39
+    },
+    {
+     "name": "--line-height-b4",
+     "value": "1.5",
+     "count": 31
+    },
+    {
+     "name": "--font-size-c2",
+     "value": "11px",
+     "count": 21
+    },
+    {
+     "name": "--line-height-t4",
+     "value": "1.3",
+     "count": 20
+    },
+    {
+     "name": "--font-size-t4",
+     "value": "14px",
+     "count": 19
+    },
+    {
+     "name": "--font-size-b3",
+     "value": "14px",
+     "count": 18
+    },
+    {
+     "name": "--line-height-b3",
+     "value": "1.5",
+     "count": 16
+    },
+    {
+     "name": "--font-size-t3",
+     "value": "16px",
+     "count": 10
+    },
+    {
+     "name": "--line-height-t3",
+     "value": "1.3",
+     "count": 10
+    },
+    {
+     "name": "--line-height-c2",
+     "value": "1.5",
+     "count": 9
+    },
+    {
+     "name": "--font-size-c3",
+     "value": "10px",
+     "count": 8
+    },
+    {
+     "name": "--line-height-c3",
+     "value": "1.5",
+     "count": 8
+    },
+    {
+     "name": "--font-size-b2",
+     "value": "16px",
+     "count": 7
+    },
+    {
+     "name": "--font-size-t2",
+     "value": "18px",
+     "count": 6
+    },
+    {
+     "name": "--line-height-t2",
+     "value": "1.3",
+     "count": 6
+    },
+    {
+     "name": "--line-height-b2",
+     "value": "1.5",
+     "count": 6
+    },
+    {
+     "name": "--font-size-t1",
+     "value": "20px",
+     "count": 3
+    },
+    {
+     "name": "--line-height-t1",
+     "value": "1.3",
+     "count": 3
+    },
+    {
+     "name": "--font-family",
+     "value": "'Pretendard Variable', Pretendard, -apple-system, sans-serif",
+     "count": 2
+    },
+    {
+     "name": "--font-size-t5",
+     "value": "13px",
+     "count": 2
+    },
+    {
+     "name": "--line-height-t5",
+     "value": "1.3",
+     "count": 2
+    }
+   ],
+   "Radius": [
+    {
+     "name": "--radius-full",
+     "value": "9999px",
+     "count": 31
+    },
+    {
+     "name": "--radius-4",
+     "value": "4px",
+     "count": 25
+    },
+    {
+     "name": "--radius-8",
+     "value": "8px",
+     "count": 23
+    },
+    {
+     "name": "--radius-12",
+     "value": "12px",
+     "count": 20
+    },
+    {
+     "name": "--scale-radius-container",
+     "value": "var(--radius-24)",
+     "count": 17
+    },
+    {
+     "name": "--radius-24",
+     "value": "24px",
+     "count": 14
+    },
+    {
+     "name": "--radius-6",
+     "value": "6px",
+     "count": 11
+    },
+    {
+     "name": "--radius-16",
+     "value": "16px",
+     "count": 4
+    },
+    {
+     "name": "--radius-20",
+     "value": "20px",
+     "count": 2
+    }
+   ],
+   "Shadow": [
+    {
+     "name": "--shadow-focus",
+     "value": "0 0 0 4px #6DAAFB, 0 0 0 2px #FFFFFF",
+     "count": 15
+    },
+    {
+     "name": "--sha06",
+     "value": "0px 2px 10px 0px rgba(15,23,42,0.1), 0px 4px 20px 0px rgba(102,132,255,0.2)",
+     "count": 8
+    },
+    {
+     "name": "--sha01",
+     "value": "0px 10px 40px 0px rgba(15,23,42,0.04)",
+     "count": 5
+    },
+    {
+     "name": "--sha02",
+     "value": "0px 8px 30px 0px rgba(15,23,42,0.06), 0px 2px 10px 0px rgba(15,23,42,0.1)",
+     "count": 5
+    },
+    {
+     "name": "--sha05",
+     "value": "0px 0px 100px 0px rgba(51,133,255,0.04), 0px 20px 80px 0px rgba(55,62,75,0.06), 0px 4px 20px 0px rgba(102,132,255,0.16)",
+     "count": 2
+    }
+   ],
+   "기타": [
+    {
+     "name": "--bg-button-primary",
+     "value": "var(--gradient-btn-primary)",
+     "count": 8
+    },
+    {
+     "name": "--bg-button-primary-hover",
+     "value": "var(--gradient-btn-primary-hover)",
+     "count": 7
+    },
+    {
+     "name": "--stroke-button-primary",
+     "value": "var(--gradient-stroke-btn-primary)",
+     "count": 6
+    },
+    {
+     "name": "--stroke-brand-ai",
+     "value": "var(--gradient-stroke-ai)",
+     "count": 1
+    }
+   ],
+   "Layout Scale": [
+    {
+     "name": "--scale-lnb-expand",
+     "value": "256px",
+     "count": 4
+    },
+    {
+     "name": "--scale-lnb-fold",
+     "value": "60px",
+     "count": 2
+    },
+    {
+     "name": "--scale-chat-small",
+     "value": "512px",
+     "count": 2
+    },
+    {
+     "name": "--scale-chat-padding-answer",
+     "value": "var(--spacing-56)",
+     "count": 2
+    },
+    {
+     "name": "--scale-chat-padding-question",
+     "value": "var(--spacing-80)",
+     "count": 2
+    }
+   ],
+   "Gradient": [
+    {
+     "name": "--gradient-btn-primary",
+     "value": "linear-gradient(171deg, rgba(255,255,255,0.2) 0%, rgba(51,133,255,0.2) 54%, rgba(0,92,255,0.2) 100%), #3D63FF",
+     "count": 2
+    },
+    {
+     "name": "--gradient-btn-primary-hover",
+     "value": "linear-gradient(171deg, rgba(255,255,255,0.2) 0%, rgba(51,133,255,0.2) 54%, rgba(0,92,255,0.2) 100%), #2E4BE6",
+     "count": 2
+    },
+    {
+     "name": "--gradient-ai",
+     "value": "linear-gradient(300deg, rgba(245,89,89,0.2) 0%, rgba(255,143,51,0.2) 100%)",
+     "count": 2
+    },
+    {
+     "name": "--gradient-brand",
+     "value": "linear-gradient(124deg, #7BCDFC 0%, #676CFA 61%, #8BA2FD 100%)",
+     "count": 2
+    },
+    {
+     "name": "--gradient-chat",
+     "value": "linear-gradient(115deg, #FFFFFF 0%, rgba(255,255,255,0) 100%), linear-gradient(136deg, rgba(35,172,250,0.06) 0%, rgba(0,6,247,0.048) 20%, rgba(35,172,250,0.06) 40%, rgba(0,6,247,0.03) 70%), #FFFFFF",
+     "count": 2
+    },
+    {
+     "name": "--gradient-green",
+     "value": "linear-gradient(313deg, rgba(5,176,136,0.06) 0%, rgba(5,176,136,0) 100%), #F2FCFA",
+     "count": 2
+    },
+    {
+     "name": "--gradient-neutral",
+     "value": "linear-gradient(143deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 100%), rgba(233,236,242,0.4)",
+     "count": 2
+    },
+    {
+     "name": "--gradient-orange",
+     "value": "linear-gradient(305deg, rgba(255,115,0,0.06) 0%, rgba(255,115,0,0) 100%), #FFF8F2",
+     "count": 2
+    },
+    {
+     "name": "--gradient-primary",
+     "value": "linear-gradient(313deg, rgba(148,173,255,0.04) 0%, rgba(148,173,255,0) 100%), #F7F9FF",
+     "count": 2
+    },
+    {
+     "name": "--gradient-purple",
+     "value": "linear-gradient(313deg, rgba(178,122,255,0.04) 0%, rgba(178,122,255,0) 100%), #F9F5FF",
+     "count": 2
+    },
+    {
+     "name": "--gradient-red",
+     "value": "linear-gradient(313deg, rgba(245,89,177,0.06) 0%, rgba(245,89,177,0) 100%), #FFF7F7",
+     "count": 2
+    },
+    {
+     "name": "--gradient-skeleton",
+     "value": "linear-gradient(90deg, #DFEFFF 0%, #E4EAFF 50%, #F1FAFF 100%)",
+     "count": 2
+    },
+    {
+     "name": "--gradient-yellow",
+     "value": "linear-gradient(305deg, rgba(255,183,45,0.06) 0%, rgba(255,183,45,0) 100%), #FFF8E9",
+     "count": 2
+    },
+    {
+     "name": "--gradient-stroke-ai",
+     "value": "linear-gradient(90deg, rgba(0,6,247,0.3) 0%, rgba(35,172,250,0.3) 30%, rgba(35,172,250,0.3) 70%, rgba(0,6,247,0.3) 100%)",
+     "count": 2
+    },
+    {
+     "name": "--gradient-stroke-btn-primary",
+     "value": "linear-gradient(90deg, rgba(102,132,255,0.2) 0%, rgba(102,132,255,0.6) 100%)",
+     "count": 2
+    },
+    {
+     "name": "--bg-gradient-primary",
+     "value": "var(--gradient-primary)",
+     "count": 2
+    },
+    {
+     "name": "--bg-gradient-orange",
+     "value": "var(--gradient-orange)",
+     "count": 1
+    }
+   ]
+  },
+  "tokensExtra": [
+   {
+    "name": "--stroke-width",
+    "count": 134
+   },
+   {
+    "name": "--size-10",
+    "count": 116
+   },
+   {
+    "name": "--size-8",
+    "count": 86
+   },
+   {
+    "name": "--size-12",
+    "count": 78
+   },
+   {
+    "name": "--size-24",
+    "count": 71
+   },
+   {
+    "name": "--size-4",
+    "count": 68
+   },
+   {
+    "name": "--size-80",
+    "count": 67
+   },
+   {
+    "name": "--size-20",
+    "count": 66
+   },
+   {
+    "name": "--size-16",
+    "count": 65
+   },
+   {
+    "name": "--size-6",
+    "count": 59
+   },
+   {
+    "name": "--size-2",
+    "count": 51
+   },
+   {
+    "name": "--size-14",
+    "count": 51
+   },
+   {
+    "name": "--size-36",
+    "count": 47
+   },
+   {
+    "name": "--size-40",
+    "count": 38
+   },
+   {
+    "name": "--size-28",
+    "count": 31
+   },
+   {
+    "name": "--size-32",
+    "count": 26
+   },
+   {
+    "name": "--st-dur",
+    "count": 24
+   },
+   {
+    "name": "--st-ease",
+    "count": 24
+   },
+   {
+    "name": "--size-48",
+    "count": 22
+   },
+   {
+    "name": "--size-18",
+    "count": 22
+   },
+   {
+    "name": "--size-64",
+    "count": 12
+   },
+   {
+    "name": "--size-56",
+    "count": 10
+   },
+   {
+    "name": "--col-check",
+    "count": 6
+   },
+   {
+    "name": "--layout-min-width",
+    "count": 4
+   },
+   {
+    "name": "--g",
+    "count": 4
+   },
+   {
+    "name": "--st-label",
+    "count": 4
+   },
+   {
+    "name": "--st-sub",
+    "count": 4
+   },
+   {
+    "name": "--tab-underline-weight",
+    "count": 4
+   },
+   {
+    "name": "--col-pin",
+    "count": 4
+   },
+   {
+    "name": "--ind-x",
+    "count": 2
+   },
+   {
+    "name": "--st-bg",
+    "count": 2
+   },
+   {
+    "name": "--st-stroke",
+    "count": 2
+   },
+   {
+    "name": "--st-num",
+    "count": 2
+   },
+   {
+    "name": "--col-period",
+    "count": 2
+   },
+   {
+    "name": "--toast-width",
+    "count": 2
+   },
+   {
+    "name": "--date-w",
+    "count": 2
+   },
+   {
+    "name": "--col-type",
+    "count": 1
+   },
+   {
+    "name": "--col-amt",
+    "count": 1
+   },
+   {
+    "name": "--col-res",
+    "count": 1
+   },
+   {
+    "name": "--popup-xsmall",
+    "count": 1
+   }
+  ],
+  "tokenCount": 263,
+  "components": [
+   {
+    "doc": "button",
+    "evidence": [
+     "주석 Button",
+     "클래스 .Button×15 · .Button--outline-primary-xsmall×10 · .Button-Large×5"
+    ]
+   },
+   {
+    "doc": "input",
+    "evidence": [
+     "주석 Input"
+    ]
+   },
+   {
+    "doc": "select-box",
+    "evidence": [
+     "주석 SelectBox"
+    ]
+   },
+   {
+    "doc": "date-picker",
+    "evidence": [
+     "주석 DatePicker"
+    ]
+   },
+   {
+    "doc": "checkbox",
+    "evidence": [
+     "주석 CheckBox"
+    ]
+   },
+   {
+    "doc": "radio",
+    "evidence": [
+     "주석 Radio"
+    ]
+   },
+   {
+    "doc": "toggle-switch",
+    "evidence": [
+     "주석 ToggleSwitch"
+    ]
+   },
+   {
+    "doc": "tab",
+    "evidence": [
+     "주석 Tab"
+    ]
+   },
+   {
+    "doc": "header",
+    "evidence": [
+     "주석 Header/Item · Header/Tab · Header/Tit",
+     "클래스 .Header-Item-Tab×4 · .Header-Item-Tab__text×3 · .htit×1"
+    ]
+   },
+   {
+    "doc": "lnb",
+    "evidence": [
+     "주석 LNB · Lnb",
+     "클래스 .lnb-btn×3 · .lnb×1 · .lnbx×1"
+    ]
+   },
+   {
+    "doc": "stepper",
+    "evidence": [
+     "주석 Stepper",
+     "클래스 .Stepper-shape×4 · .Stepper-shape__fill×4 · .Stepper-shape__stroke×4"
+    ]
+   },
+   {
+    "doc": "pagination",
+    "evidence": [
+     "주석 Pagination"
+    ]
+   },
+   {
+    "doc": "data-table",
+    "evidence": [
+     "주석 DataTable · Table/Cell"
+    ]
+   },
+   {
+    "doc": "card",
+    "evidence": [
+     "주석 Card",
+     "클래스 .ccard×2"
+    ]
+   },
+   {
+    "doc": "tag-badge",
+    "evidence": [
+     "주석 Badge · Chip · Tag",
+     "클래스 .tag×9"
+    ]
+   },
+   {
+    "doc": "modal",
+    "evidence": [
+     "주석 Modal · Popup · 팝업"
+    ]
+   },
+   {
+    "doc": "toast",
+    "evidence": [
+     "주석 Toast"
+    ]
+   },
+   {
+    "doc": "tooltip",
+    "evidence": [
+     "주석 Tooltip"
+    ]
+   },
+   {
+    "doc": "notification",
+    "evidence": [
+     "주석 Notification"
+    ]
+   },
+   {
+    "doc": "loading",
+    "evidence": [
+     "주석 DataLoader"
+    ]
+   },
+   {
+    "doc": "empty-state",
+    "evidence": [
+     "주석 EmptyState"
+    ]
+   },
+   {
+    "doc": "chat",
+    "evidence": [
+     "주석 Chat",
+     "클래스 .chat-off×1 · .chat-open×1 · .chat×1"
+    ]
+   },
+   {
+    "doc": "utilities",
+    "evidence": [
+     "주석 Divider · Drag"
+    ]
+   },
+   {
+    "doc": "info-card",
+    "evidence": [
+     "주석 Card/Info · Info/Card"
+    ]
+   },
+   {
+    "doc": "accordion",
+    "evidence": [
+     "주석 Accordion"
+    ]
+   },
+   {
+    "doc": "file-upload",
+    "evidence": [
+     "주석 FileUpload"
+    ]
+   }
+  ],
+  "icons": [
+   {
+    "name": "Icon/Mono/Line/Expand",
+    "count": 4
+   },
+   {
+    "name": "Icon/Mono/Line/Special/Upload",
+    "count": 3
+   },
+   {
+    "name": "Icon/Mono/Line/Alert/Info",
+    "count": 3
+   },
+   {
+    "name": "Icon/Mono/Line/Cube",
+    "count": 2
+   },
+   {
+    "name": "Icon/Color/Tint/Data",
+    "count": 2
+   },
+   {
+    "name": "Icon/Mono/Line/Layers",
+    "count": 2
+   },
+   {
+    "name": "Icon/Mono/Line/Special/Add",
+    "count": 2
+   },
+   {
+    "name": "Icon/Mono/Line/Outlink",
+    "count": 1
+   },
+   {
+    "name": "Icon/Mono/Line/Pin",
+    "count": 1
+   },
+   {
+    "name": "Icon/Mono/Filled/Pin",
+    "count": 1
+   },
+   {
+    "name": "Icon/Mono/Filled/Ai",
+    "count": 1
+   }
+  ],
+  "size": 3957923
  }
 ]

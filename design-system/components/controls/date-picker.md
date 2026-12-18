@@ -9,7 +9,9 @@
 
 ## 2. 규칙
 
-`[확인 필요]`
+- 기간 입력은 Multi DatePicker(`Input/Multi`)를 씁니다. Single 두 개를 나열하지 않습니다. 표 안은 `small`.
+- 변경 감지 칸(Stroke `Red/400` + red dot)과 감지 → 직접 수정 시 반영 상태 전환은 [input.md](input.md) §2를 따릅니다. red dot 윗선은 달력 아이콘 윗선에 맞춥니다 (Figma 34:738127). **[관찰]**
+- 그 밖의 규칙 `[확인 필요]`
 
 ## 3. HTML
 

@@ -36,6 +36,7 @@
 
 - 테이블 안 Input · TextField · SelectBox는 **`small`** 만 씁니다 (행 높이 불규칙 방지).
 - CheckBox는 `Variant=Table`(Header · Row 전용), Radio는 `Variant=Table`(행 선택 전용, Label 없음)을 씁니다.
+- 헤더 라벨 옆 안내 아이콘은 `Icon/Mono/Line/Alert/Info` 10px를 라벨 뒤 `--spacing-2` 간격, 색 `Neutral/600`으로 둡니다. 설명은 Tooltip으로 보여줍니다 (2026-12-18 · 대표 사업기회 「기 사용내역」 D12). **[관찰]**
 
 ## 4. 행 상태 (배경 토큰)
 
