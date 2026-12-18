@@ -68,7 +68,8 @@
 
 - `screens/`의 저장된 화면은 고치기 전에 화면 이름과 바꿀 내용을 말하고 확인을 받는다.
 - 가이드를 바꾸면 `DESIGN_LIBRARY.md` 최종 수정일과 §6 변경 이력을 갱신하고, 토큰이 바뀌면 `gen_tokens.py`로 `tokens.css`를 다시 만든다.
-- 작업은 `docs/…` · `fix/…` 브랜치에 커밋하고 PR 본문 파일(`~/Downloads/PR_<브랜치>.md`)을 함께 만든다. 이 Mac에는 GitHub 자격 증명이 없을 수 있으므로 push는 사용자가 터미널에서 실행하도록 안내한다.
+- 가이드 md · 화면을 바꾸면 **항상** `python3 scripts/build_site.py`를 실행한다. 사이트 목록(`site/nav.json` · `screens.json`)과 오프라인 문서 `~/Downloads/AiPMO 디자인 시스템 문서.html`(`scripts/build_offline_doc.py`, 인라인 단일 파일)이 함께 갱신된다. 커밋할 때도 post-commit 훅(`scripts/hooks/post-commit`, `git config core.hooksPath scripts/hooks`)이 자동으로 다시 만든다.
+- 작업은 `docs/…` · `fix/…` 브랜치에 커밋하고 PR 본문 파일(`~/Downloads/PR_<브랜치>.md`)을 함께 만든다. push는 키체인 자격 증명으로 한다(없으면 사용자가 터미널에서 실행하도록 안내). PR 병합은 사용자가 한다.
 
 ## 8. 컨펌 파일 — 프로토타입 연결
 

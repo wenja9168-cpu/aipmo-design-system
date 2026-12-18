@@ -335,6 +335,11 @@ def main():
         dest.write_text(page.replace("<!--EMBED-->", "\n".join(parts)), encoding="utf-8")
         print(f"미리보기: {dest}")
 
+    # 가이드가 바뀌면 오프라인 문서(~/Downloads/AiPMO 디자인 시스템 문서.html)도 항상 다시 만든다
+    if "--preview" not in sys.argv and "--no-offline" not in sys.argv:
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "build_offline_doc.py")], cwd=ROOT)
+
 
 if __name__ == "__main__":
     main()
