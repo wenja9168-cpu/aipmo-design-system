@@ -33,6 +33,16 @@ window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stri
 </script>
 """
 NAV_A = "location.href = encodeURI("
+# 헤더 우측 컨트롤 규칙 (레이아웃 템플릿 2026-12-18과 같게): Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼 높이 1920 36 / 1536 · 1300 32,
+# FloatingGuide 아이콘 버튼은 수행(exec) 단계에서 미노출 · 영업 · 입찰 · 계약에서 노출. 화면 안 srcdoc 문자열에도 들어가므로 줄바꿈 · 큰따옴표 없이 넣는다
+HC_A = "@media (max-width:1919px){.Stepper-large{width:calc(286px * 32 / 36);height:var(--size-32)}.Stepper-large__in{transform:scale(calc(32 / 36))}}"
+HC_CSS = ":root{--scale-header-control:var(--size-36)}@media (max-width:1919px){:root{--scale-header-control:var(--size-32)}}.guide-btn,.chat-open{width:var(--scale-header-control);height:var(--scale-header-control)}.guide-btn[hidden]{display:none}"
+HC_B = "setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));"
+HC_JS = " document.querySelectorAll('.guide-btn').forEach(g => { g.hidden = c === 'exec'; });"
+def header_controls(s):
+    s = s.replace(HC_A + HC_CSS, HC_A).replace(HC_A, HC_A + HC_CSS)
+    return s.replace(HC_B + HC_JS, HC_B).replace(HC_B, HC_B + HC_JS)
+
 files = [f for f in glob.glob(os.path.join(glob.escape(D), "*_confirm_*.html")) if "통합 프로토타입" not in f]
 have = {os.path.basename(f) for f in files}
 MAP = "const MAP = {" + ", ".join(f"'{t}': {json.dumps(n, ensure_ascii=False)}" for t, n in TABS if n in have) + "};"
@@ -45,6 +55,7 @@ for f in sorted(files):
     blk = blk[:i] + MAP + blk[j:]
     blk = blk.replace("aipmoNavMark(); " + NAV_A, NAV_A).replace(NAV_A, "aipmoNavMark(); " + NAV_A)
     s = s[:a] + blk + s[b:]
+    s = header_controls(s)
     if "(aipmoNav)" not in s:
         h = s.index("<head>") + len("<head>")
         s = s[:h] + "\n" + HEAD + s[h:]
