@@ -2,11 +2,29 @@
 한 파일(통합 프로토타입)로 묶는다. 각 화면은 iframe srcdoc으로 넣고, 설정 탭 · 뒤로(<) 버튼 이동을
 파일 안에서 처리한다. 인라인 단일 파일 (docs/WORK_RULES.md §8).
 
-    python3 scripts/combine_confirm.py 261218
+    python3 scripts/combine_confirm.py 261218            # 컨펌용 (설계검토 표기 포함) → confirm/YYMMDD
+    python3 scripts/combine_confirm.py 261218 --final    # 컨펌 완료 후 확정본 → screens/[수행RM]/설정>통합 프로토타입.html
+--final: 각 화면의 설계검토 표기([설계 S#] · [설계와 다름] 스크립트)를 빼고 [디자인 추가 필요] 패널은 숨긴다.
+설정 탭 · 뒤로(<) 이동은 이 파일의 기능이라 그대로 둔다 (finalize_screen.py와 다른 점).
 """
 import sys
-YMD = sys.argv[1] if len(sys.argv) > 1 else __import__("datetime").date.today().strftime("%y%m%d")
+FINAL = '--final' in sys.argv
+_a = [x for x in sys.argv[1:] if not x.startswith('--')]
+YMD = _a[0] if _a else __import__("datetime").date.today().strftime("%y%m%d")
 import html, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from finalize_screen import HIDE  # noqa: E402
+
+
+def strip_marks(s):
+    """설계검토 표기만 뺀다 (탭 · 뒤로 연결은 유지)."""
+    s = re.sub(r'<script\b[^>]*>(?:(?!</script>).)*?const SPECS(?:(?!</script>).)*?</script>\n?', '', s, flags=re.S)
+    if ('Need-Panel' in s or 'Need-Design' in s) and '.Need-Panel,.Need-Design{display:none!important}' not in s:
+        s = s.replace('</head>', HIDE + '\n</head>', 1)
+    assert 'const SPECS' not in s and 'Spec-Panel__btn' not in s
+    return s
+
+
 D = f"confirm/{YMD}/[수행RM]"
 F = {"rep": f"[수행RM]설정_대표 사업기회 선정 및 통합_confirm_{YMD}.html",
      "phase": f"[수행RM]설정_단계・점검항목 설정_confirm_{YMD}.html",
@@ -17,6 +35,8 @@ frames = []
 OFF = 'class="is-off" '
 for k, n in F.items():
     s = open(os.path.join(D, n), encoding="utf-8").read()
+    if FINAL:
+        s = strip_marks(s)
     a = "location.href = encodeURI(href);"
     assert s.count(a) == 1, n
     s = s.replace(a, "parent.postMessage({aipmoGo: ({%s})[href]}, '*');" % ",".join(f"{json.dumps(v, ensure_ascii=False)}:'{kk}'" for v, kk in KEY.items()))
@@ -29,12 +49,13 @@ for k, n in F.items():
         i = s.rindex("</body>"); s = s[:i] + hook + s[i:]
     off = '' if k == 'rep' else OFF
     frames.append(f'<iframe id="f-{k}" title="{html.escape(n[:-5])}" {off}srcdoc="{html.escape(s, quote=True)}"></iframe>')
+TITLE = f"[수행RM]설정_통합 프로토타입 (확정 {YMD})" if FINAL else f"[수행RM]설정_통합 프로토타입_confirm_{YMD}"
 page = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>[수행RM]설정_통합 프로토타입_confirm_{YMD}</title>
+<title>{TITLE}</title>
 <style>
 html,body{{margin:0;height:100%;overflow:hidden}}
 iframe{{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}}
@@ -65,6 +86,9 @@ iframe.is-off{{visibility:hidden;pointer-events:none}}
 </body>
 </html>
 """
+if FINAL:
+    p = os.path.join("screens", "[수행RM]", "설정>통합 프로토타입.html")
+    open(p, "w", encoding="utf-8").write(page); print(p, len(page) // 1024, "KB (확정본 · 표기 없음)"); sys.exit(0)
 p = os.path.join(D, OUT); open(p, "w", encoding="utf-8").write(page)
 dl = os.path.expanduser(f"~/Downloads/AiPMO_컨펌_{YMD}")
 if os.path.isdir(dl):
