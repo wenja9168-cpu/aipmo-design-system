@@ -15,8 +15,8 @@
 - [관찰] FloatingGuide 아이콘 버튼은 **수행(exec) 단계가 활성화되어 있으면 미노출**한다. 템플릿 `setStepper`가 단계에 따라 자동으로 숨기고 보인다 (2026-12-18).
 - [관찰] 홈 Header/Tab 오른쪽 `Button/ArrowCircle`(+)을 눌러 전체 사업기회가 열리면(× 아이콘) 아이콘 색은 `Neutral/700` — 왼쪽 이동 버튼(‹ ›) 활성 색과 같게 둡니다. 닫힘(+)은 `Neutral/600` (2026-12-18).
 - [관찰] 홈에서 사업기회(탭)를 고른 뒤 설정으로 들어가면 설정 화면 Header/Tit의 사업기회 번호 · 이름은 홈에서 고른 사업기회와 같아야 합니다 (대표 · 종속 · 일반 모두, 2026-12-18).
-- [관찰] 홈 Header/Tab 전체 사업기회 패널 칩 `Header/Tab/Chip` (Figma 2181:625759, Hover 상태 추가 2026-12-18): Normal 바탕 `Common/100` · Stroke `Neutral/200` · 글자 B4 Medium `Neutral/800` → Hover는 표시하지 않음(사용자 요청 2026-12-18) → Active 바탕 `Primary/20` · Stroke `Primary/500` · 글자 SemiBold `Primary/500`. 칩 끝 숫자는 Bold.
-- [관찰] 칩을 누르면 바로 Active로 바뀌고 칩 패널을 접으며 곧바로 그 사업기회 탭으로 이동합니다. 대기 시간 없음 (2026-12-18).
+- [관찰] 홈 Header/Tab 전체 사업기회 패널 칩 `Header/Tab/Chip` (Figma 2181:625759, Hover 상태 추가 2026-12-18): Normal 바탕 `Common/100` · Stroke `Neutral/200` · 글자 B4 Medium `Neutral/800` → **Hover 바탕 `Primary/20`**(Stroke 그대로, 고르는 중) → Active 바탕 `Primary/20` · Stroke `Primary/500` · 글자 SemiBold `Primary/500`. 칩 끝 숫자는 Bold.
+- [관찰] 칩을 고르는 동안(마우스 올림)은 Hover를 보여 주고, 누르면 바로 Active로 바뀌고 칩 패널을 접으며 곧바로 그 사업기회 탭으로 이동합니다. 대기 시간 없음 (2026-12-18).
 - 그 밖의 규칙 `[확인 필요]`
 
 ## 3. HTML
