@@ -5,11 +5,16 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+헤더 우측에서 사업 단계(영업 · 입찰 · 계약 · 수행)의 현재 위치를 보여 줄 때 씁니다. **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 
-`[확인 필요]`
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- Active는 한 단계에만. 지나간 단계를 Pending으로 두지 않습니다 (README §4).
+- 헤더 우측 Stepper(large) 높이는 `--scale-header-control`(1920 36 · 1536 · 1300 32)로 FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼과 같게 자동 조정합니다 ([header.md](../layout/header.md)).
+- 수행RM 화면은 Stepper 전체를 누를 수 없게(disabled) 둡니다 (PM Monthly 2026-12-11).
+
 
 ## 3. HTML
 

@@ -5,11 +5,15 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+첨부 파일을 올리거나 목록으로 보여 줄 때 씁니다. **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 
-`[확인 필요]`
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- Active=true · horizontal: 바탕 `Primary/20` · `Primary/300` 점선 · 12R · 8/12 (PM Monthly 메일 모달).
+- 파일 항목(`FileUpload-Item-List`): Common/100 · Neutral/150 선, 파일명 말줄임 + 확장자 고정.
+- 목록이 넘치면 높이 고정 + 세로 스크롤(Library `Scroll`).
 
 ## 3. HTML
 

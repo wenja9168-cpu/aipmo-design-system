@@ -5,7 +5,7 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+Divider(영역 구분) · Drag(Result ↔ Chat 너비 조절) · Scroll(모든 스크롤바) · Gradient(AI 표현)에 씁니다. **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 

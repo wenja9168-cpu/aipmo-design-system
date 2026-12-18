@@ -5,11 +5,15 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+Floating/Bar: 화면 주요 결정(선택 + 합계 + 실행)을 Result Container 하단에 모을 때. FloatingGuide: 영업 · 입찰 · 계약 단계 안내. **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 
-`[확인 필요]`
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- `Floating/Bar`는 Result Container 하단에 고정. 강조 수치만 Primary, 기준 수치는 Assistive. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다 (README §4).
+- `FloatingGuide/ActionBtn`(헤더 우측 아이콘 버튼)은 **수행 단계에서 숨기고** 영업 · 입찰 · 계약에서 보입니다. 크기는 `--scale-header-control`(1920 36 · 1536 · 1300 32)로 Stepper와 같게 (2026-12-18, [header.md](../layout/header.md)).
+
 
 ## 3. HTML
 
