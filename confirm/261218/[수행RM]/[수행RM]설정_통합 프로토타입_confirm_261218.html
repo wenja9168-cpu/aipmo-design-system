@@ -6,8 +6,9 @@
 <title>[수행RM]설정_통합 프로토타입_confirm_261218</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden}
-iframe{display:block;width:100%;height:100%;border:0}
-iframe[hidden]{display:none}
+iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+/* 화면 전환: display:none 대신 visibility만 바꿔 다시 그리지 않음 → 깜빡임 · 등장 애니메이션 재생 없음 */
+iframe.is-off{visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3202,7 +3203,7 @@ window.__HOME_TPL = &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;ko\&quot;&
 &lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.data &amp;&amp; e.data.aipmoHome) { const b = document.querySelector(&#x27;.Button-Back&#x27;); b &amp;&amp; b.click(); } });&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
-<iframe id="f-phase" title="[수행RM]설정_단계・점검항목 설정_confirm_261218" hidden srcdoc="&lt;!DOCTYPE html&gt;
+<iframe id="f-phase" title="[수행RM]설정_단계・점검항목 설정_confirm_261218" class="is-off" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ko&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -6781,7 +6782,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 &lt;/style&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
-<iframe id="f-dash" title="[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218" hidden srcdoc="&lt;!DOCTYPE html&gt;
+<iframe id="f-dash" title="[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218" class="is-off" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ko&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -8452,7 +8453,7 @@ ${m.replace(&#x27;.&#x27;, &#x27;년 &#x27;)}월 월간보고 송부드립니다
 (() => {
   const fr = k => document.getElementById('f-' + k);
   const show = (k, home) => {
-    ['rep', 'phase', 'dash'].forEach(x => fr(x).hidden = x !== k);
+    ['rep', 'phase', 'dash'].forEach(x => fr(x).classList.toggle('is-off', x !== k));
     if (home) {
       const f = fr('rep'), go = () => f.contentWindow.postMessage({aipmoHome: true}, '*');
       f.contentDocument && f.contentDocument.readyState === 'complete' ? go() : f.addEventListener('load', go, {once: true});

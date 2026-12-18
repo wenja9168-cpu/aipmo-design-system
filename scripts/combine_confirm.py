@@ -14,6 +14,7 @@ F = {"rep": f"[수행RM]설정_대표 사업기회 선정 및 통합_confirm_{YM
 KEY = {v: k for k, v in F.items()}
 OUT = f"[수행RM]설정_통합 프로토타입_confirm_{YMD}.html"
 frames = []
+OFF = 'class="is-off" '
 for k, n in F.items():
     s = open(os.path.join(D, n), encoding="utf-8").read()
     a = "location.href = encodeURI(href);"
@@ -26,7 +27,8 @@ for k, n in F.items():
     else:
         hook = "<script>addEventListener('message', e => { if (e.data && e.data.aipmoHome) { const b = document.querySelector('.Button-Back'); b && b.click(); } });</script>\n"
         i = s.rindex("</body>"); s = s[:i] + hook + s[i:]
-    frames.append(f'<iframe id="f-{k}" title="{html.escape(n[:-5])}" {"" if k == "rep" else "hidden "}srcdoc="{html.escape(s, quote=True)}"></iframe>')
+    off = '' if k == 'rep' else OFF
+    frames.append(f'<iframe id="f-{k}" title="{html.escape(n[:-5])}" {off}srcdoc="{html.escape(s, quote=True)}"></iframe>')
 page = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -35,8 +37,9 @@ page = f"""<!DOCTYPE html>
 <title>[수행RM]설정_통합 프로토타입_confirm_{YMD}</title>
 <style>
 html,body{{margin:0;height:100%;overflow:hidden}}
-iframe{{display:block;width:100%;height:100%;border:0}}
-iframe[hidden]{{display:none}}
+iframe{{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}}
+/* 화면 전환: display:none 대신 visibility만 바꿔 다시 그리지 않음 → 깜빡임 · 등장 애니메이션 재생 없음 */
+iframe.is-off{{visibility:hidden;pointer-events:none}}
 </style>
 </head>
 <body>
@@ -48,7 +51,7 @@ iframe[hidden]{{display:none}}
 (() => {{
   const fr = k => document.getElementById('f-' + k);
   const show = (k, home) => {{
-    ['rep', 'phase', 'dash'].forEach(x => fr(x).hidden = x !== k);
+    ['rep', 'phase', 'dash'].forEach(x => fr(x).classList.toggle('is-off', x !== k));
     if (home) {{
       const f = fr('rep'), go = () => f.contentWindow.postMessage({{aipmoHome: true}}, '*');
       f.contentDocument && f.contentDocument.readyState === 'complete' ? go() : f.addEventListener('load', go, {{once: true}});
