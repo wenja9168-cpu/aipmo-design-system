@@ -1318,6 +1318,7 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-18 | DataTable 선택 행 글자 굵기: Radio · CheckBox로 행 전체 선택 시 셀 글자 weight 한 단계 ↑ (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 제외) — data-table.md [관찰] · 설정 화면 4종 컨펌 파일 적용 | 원정아 |
 | v2.0 | 2026-12-18 | 구성원 검색 Input 선택 결과 · Chip 표현 2가지 등록: ① Search Input(1명) Input 안 값 + Badge/Changed · Chip 없음 ② Multi Input(여러 명) Input 안 「부서 > 이름 외 N명」 + 아래 Chip 1줄 + 「N명 더보기」→ 모달, 모달 선택된 구성원 패널 2명 이상 체크 칩 (input.md · tag-badge.md [관찰]) | 원정아 |
 | v2.0 | 2026-12-18 | 대표 핀 Disabled = Filled 아이콘 Neutral/250 · 바탕 없음, 홈 Header/Tab + 열림(×) 아이콘 Neutral/700, 홈에서 고른 사업기회 → 설정 Header/Tit 맞춤 (DESIGN.md · header.md [관찰]) | 원정아 |
+| v2.0 | 2026-12-18 | [절대 규칙] Chevron 화살표 rotate로만 방향 전환 · 누락 금지, Radio selected 흰 점 지름 14→4 · 16→5 · 18→6 (권한 및 메일 설정 구성원 모달 조직도 · 검색결과 표 수정, icons.md · radio.md · README · DESIGN.md · WORK_RULES) | 원정아 |
 | v2.0 | 2026-12-18 | 작업 방식: screens/에 최종 컨펌 html을 저장하면 그 작업의 규칙을 가이드(컴포넌트 계약 · 절대 규칙 · 이 문서 · 변경 이력 · 컨펌목록)에 자동 반영, 오프라인 문서는 ~/Downloads와 저장소 루트 사본 두 곳에 생성(pre-commit 훅이 커밋에 포함) ([WORK_RULES.md](WORK_RULES.md) §7) | 원정아 |
 | v2.0 | 2026-12-18 | [절대 규칙] EmptyState 아이콘 — 정보 없음 common · 검색/조건 결과 없음 paper, Figma 원본 SVG만 (대표 사업기회 이력관리 구분 탭 0건 「반영정보가 없습니다.」 · 단계 변경 이력 · 권한 구성원 검색 · PM Monthly 빈 연도 적용) | 원정아 |
 | v2.0 | 2026-12-18 | [절대 규칙] 스크롤 내용 상자 안 crop — 여백 · 테두리 상자는 overflow hidden, 안쪽 요소만 스크롤 (권한 및 메일 설정 구성원 모달 검색결과 표 · utilities.md · modal.md · DESIGN.md · README · WORK_RULES) | 원정아 |

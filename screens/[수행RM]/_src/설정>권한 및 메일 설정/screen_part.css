@@ -173,7 +173,7 @@ svg{shape-rendering:geometricPrecision}
 .Tree ul{list-style:none;margin:0;padding:0}
 .Tree__row{display:flex;align-items:center;padding:var(--spacing-2) var(--spacing-4) var(--spacing-2) calc(var(--spacing-4) + var(--size-20) * var(--lv, 0));min-height:var(--size-24)}
 .Tree__tog{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-20);height:var(--size-20);padding:0;border:0;background:none;color:var(--neutral-600);cursor:pointer;border-radius:var(--radius-4)}
-.Tree__tog svg{width:var(--size-8);height:var(--size-10);transform:scaleY(-1);transition:transform .15s}
+.Tree__tog svg{width:var(--size-8);height:var(--size-10);transform:rotate(180deg);transition:transform .15s}   /* 펼침 ∨ · 접힘 > 모두 rotate — scale과 rotate를 섞으면 전환 중 화살표가 납작해져 깨져 보임 */
 .Tree__tog[aria-expanded="false"] svg{transform:rotate(90deg)}
 .Tree__tog--leaf{visibility:hidden}
 .Tree__lab{display:inline-flex;align-items:center;gap:var(--spacing-4);cursor:pointer;font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:500;color:var(--neutral-700);white-space:nowrap}
@@ -183,8 +183,8 @@ svg{shape-rendering:geometricPrecision}
 .Radio,.Check{appearance:none;-webkit-appearance:none;flex:none;margin:0;display:inline-grid;place-items:center;background:var(--common-100);border:var(--stroke-width) solid var(--neutral-250);cursor:pointer}
 .Radio{width:var(--size-16);height:var(--size-16);border-radius:var(--radius-full)}
 .Radio--lg{width:var(--size-18);height:var(--size-18)}
-.Radio:checked{border-color:var(--primary-500);background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-6) / 2 - .5px),var(--primary-500) calc(var(--size-6) / 2))}
-.Radio:not(.Radio--lg):checked{background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-4) / 2),var(--primary-500) calc(var(--size-4) / 2 + .5px))}
+.Radio:checked{border-color:var(--primary-500);background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-6) / 2 - .25px),var(--primary-500) calc(var(--size-6) / 2 + .25px))}   /* Library Radio large selected: 흰 점 지름 6 (Figma 1661:2164) */
+.Radio:not(.Radio--lg):checked{background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-10) / 4 - .25px),var(--primary-500) calc(var(--size-10) / 4 + .25px))}   /* medium selected: 흰 점 지름 5 (Figma 1661:2164) */
 .Check{position:relative;width:var(--size-18);height:var(--size-18);border-color:var(--neutral-150);border-radius:var(--radius-4)}
 .Check-Wrap{position:relative;display:inline-grid;place-items:center}
 .Check-Wrap svg{position:absolute;width:var(--size-10);height:var(--size-10);color:var(--neutral-600);pointer-events:none;opacity:0}

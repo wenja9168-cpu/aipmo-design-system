@@ -69,6 +69,10 @@
     {
       "date": "2026-12-18",
       "note": "EmptyState 아이콘 절대 규칙 — 정보 없음 common · 검색/조건 결과 없음 paper (설정 4화면 반영)"
+    },
+    {
+      "date": "2026-12-18",
+      "note": "권한 및 메일 설정 구성원 모달 Chevron rotate · Radio selected 흰 점 Library 크기 반영"
     }
   ]
 }
