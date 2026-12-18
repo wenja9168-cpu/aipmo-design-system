@@ -59,6 +59,7 @@
 | 스크롤바 **(절대 규칙)** | Library `Scroll`(Figma 676:8539)만: bar 4px · radius full · Neutral/250(+Primary/400 6%) · 4px 여백 · 스크롤 영역(track) 선 · 배경 없음. 모달 · 팝업 포함, `scrollbar-width:thin` 등 임의 스크롤 금지 (컨펌 파일은 `link_confirm.py` `scrollStd`) |
 | 전체 스크롤 막대 **(절대 규칙)** | 화면(`lx-main`) · Result Container · 모달 전체(`Popup` · `Popup__body` · `Popup__content`) 스크롤은 막대 미노출, 스크롤은 유지. 막대는 콘텐츠 상자(표 · 목록 · 입력 · 메뉴 · Chat) 스크롤에만, 겹치면 안쪽 1개만 (`link_confirm.py` `scrollStd`) |
 | 스크롤 내용 crop **(절대 규칙)** | 여백 · 테두리 상자는 `overflow:hidden`, 안쪽 감싼 요소(`Pick__scroll` 등)만 스크롤. 모달 작업 시 표 · 목록을 끝까지 내려 스크린샷으로 상자 밖 비침이 없는지 확인 |
+| EmptyState 아이콘 **(절대 규칙)** | 정보 자체 없음(이력 0건 · 구분 탭 0건 · 빈 연도) → `common` 6721:93646 · 검색 · 조건 검색 결과 없음 → `paper` 5800:38893. Figma 원본 SVG만, 문구 1줄, 표 안에서도 아이콘 + 문구로 목록 가운데 |
 | 컨테이너와 맞닿는 모서리 | 헤더 탭 왼쪽 버튼 영역처럼 Result Container 모서리에 붙는 요소는 고정 반경 대신 `--scale-radius-container`(1920 24 · 1536 16 · 1300 16)를 쓴다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹친다 |
 
 문구 길이는 공백 포함으로 센다. 길이 판단이 걸린 문구는 보고에 글자 수를 함께 적는다.

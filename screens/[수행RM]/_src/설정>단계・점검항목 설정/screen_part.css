@@ -615,6 +615,7 @@
   /* 변경 이력 없음 — EmptyState (Figma 1326:152202 / 1326:153131) */
   .hnodata{height:208px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--size-4);padding:21px;border:var(--stroke-width) solid var(--neutral-100);border-radius:var(--radius-12);background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-5)}
   .hnodata .ic{width:var(--size-40);height:var(--size-40);display:flex;align-items:center;justify-content:center}
+  .hnodata .ic svg{display:block;width:var(--size-40);height:var(--size-40)}
   .hnodata .ic i{width:var(--size-28);height:var(--size-28);border-radius:var(--size-40);display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-100)}
   .hnodata .ic svg{display:block}
   .hnodata p{margin:0;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--neutral-500);text-align:center;white-space:nowrap}

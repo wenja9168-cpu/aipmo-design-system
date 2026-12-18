@@ -1437,7 +1437,8 @@
   }
   function rsnCancel(){ const h = hs.edit; hs.edit = null; histRender(); const e = $(`#histList [data-rsnedit="${hist.indexOf(h)}"]`); if (e) e.focus(); }
   /* EmptyState (Figma 1326:153131) — 변경 이력 · 설정 확정 공통 */
-  const noDataHTML = t => `<div class="hnodata" role="status"><span class="ic"><i><svg width="12.6" height="2.2" viewBox="0 0 12.6 2.2" fill="none" aria-hidden="true"><circle cx="1.1" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/><circle cx="6.3" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/><circle cx="11.5" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/></svg></i></span><p>${t}</p></div>`;
+  // [가이드 · 절대 규칙] 정보 자체가 없음 → EmptyState common 아이콘 원본 (Figma 6721:93646)
+  const noDataHTML = t => `<div class="hnodata" role="status"><span class="ic"><svg class="es-common" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 20C6 12.268 12.268 6 20 6C27.732 6 34 12.268 34 20C34 27.732 27.732 34 20 34C12.268 34 6 27.732 6 20Z" fill="#E0E7FF"/><path d="M6 20C6 12.268 12.268 6 20 6C27.732 6 34 12.268 34 20C34 27.732 27.732 34 20 34C12.268 34 6 27.732 6 20Z" fill="#6684FF" fill-opacity="0.02"/><circle cx="14.8" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="14.8" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/><circle cx="19.9999" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="19.9999" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/><circle cx="25.2" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="25.2" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/></svg></span><p>${t}</p></div>`;
   function histRender(){
     histPendRender();
     $('#histTabs').innerHTML = HT_TABS.map(([k,l]) => `<button type="button" class="htab ${hs.tab===k?'on':''}" role="tab" aria-selected="${hs.tab===k}" data-htab="${k}">${l}</button>`).join('');

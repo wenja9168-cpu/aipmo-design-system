@@ -150,7 +150,7 @@
         ? `<span class="Check-Wrap"><input type="checkbox" class="Check" data-id="${p.id}"${on ? ' checked' : ''} aria-label="${esc(p.team)} ${esc(p.name)} 선택">${ICON.check}</span>`
         : `<input type="radio" class="Radio Radio--lg" name="pkOne" data-id="${p.id}"${on ? ' checked' : ''} aria-label="${esc(p.team)} ${esc(p.name)} 선택">`;
       return `<tr data-id="${p.id}" class="${on ? 'is-on' : ''}"><td>${ctl}</td><td title="${esc(p.team)}">${esc(p.team)}</td><td title="${esc(p.pos)}">${esc(p.pos)}</td><td>${esc(p.name)}</td></tr>`;
-    }).join('') : `<tr><td colspan="4" class="Tbl-Empty">검색 결과가 없습니다.</td></tr>`;
+    }).join('') : `<tr><td colspan="4" class="Tbl-Empty"><div class="EmptyState" role="status"><span class="EmptyState__icon" aria-hidden="true">${ICON['empty-paper']}</span><p class="EmptyState__tit">검색 결과가 없습니다.</p></div></td></tr>`;
     const all = $('#pkAll', dim);
     if (all) { const n = list.filter(p => M.sel.includes(p.id)).length; all.checked = !!list.length && n === list.length; all.indeterminate = n > 0 && n < list.length; }
     $('#pkOk', dim).disabled = false;

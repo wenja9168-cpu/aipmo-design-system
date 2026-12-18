@@ -204,6 +204,15 @@ svg{shape-rendering:geometricPrecision}
 .Tbl__sort svg{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
 .Tbl__sort[aria-sort="descending"] svg{transform:scaleY(-1)}
 .Tbl-Empty{padding:var(--spacing-40) 0;text-align:center;font-size:var(--font-size-b4);line-height:var(--line-height-b4);color:var(--fg-label-assistive03)}
+/* [가이드 · 절대 규칙] 검색 · 조건 결과 없음 → EmptyState paper 아이콘 원본 (Figma 5800:38893) · 정보 자체 없음은 common */
+.Tbl tbody tr:has(.Tbl-Empty){cursor:default}
+.Pick__scroll:has(.Tbl-Empty) .Tbl{height:100%}
+.Tbl-Empty{height:100%}
+.Tbl tbody tr:has(.Tbl-Empty) td{background:none}
+.Tbl-Empty .EmptyState{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4)}
+.Tbl-Empty .EmptyState__icon{display:block;width:var(--size-40);height:var(--size-40)}
+.Tbl-Empty .EmptyState__icon svg{display:block;width:100%;height:100%}
+.Tbl-Empty .EmptyState__tit{margin:0;font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--neutral-500);white-space:normal}
 .Pick__box--tbl{display:flex;flex-direction:column;padding-bottom:var(--spacing-8);overflow:hidden}.Pick__scroll{flex:1;min-height:0;overflow:auto}
 
 /* 선택된 구성원 (Figma 1552:566099 · 1548:524363)
