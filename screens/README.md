@@ -45,6 +45,7 @@
    - 결과 ① 저장소: `confirm/YYMMDD/[수행RM]` · `[사전RM]` 폴더 아래에 `[수행RM]{1depth}_{2depth}_confirm_YYMMDD.html` + `confirm/YYMMDD/_컨펌목록.md` → 커밋 후 현재 브랜치 푸시 명령(`! cd ~/Documents/"SKAX AiPMO"/aipmo-design-system && git push -u origin HEAD`)을 안내합니다.
    - 결과 ② 다운로드: `~/Downloads/AiPMO_컨펌_YYMMDD/` (같은 파일 + `_컨펌목록.md` — 목록은 내부용, 고객에게는 HTML만 보냄).
    - 끝나면 두 폴더(저장소 `confirm/YYMMDD/`, 다운로드)를 Finder 창으로 엽니다.
+   - 같은 폴더의 컨펌 파일끼리 설정 탭 · 뒤로(<) 버튼(→ 홈)을 연결합니다. 설계검토 표기는 넣지 않습니다 ([docs/WORK_RULES.md](../docs/WORK_RULES.md) §8, 2026-12-18).
    - 내보내기 전에 인라인 검사를 하고, 외부 참조가 있으면 내보내지 않습니다. 내보낸 뒤 인터넷을 막은 상태로 열어 폰트 · 오류를 확인합니다.
 
 ## 이어 붙이기 (전체 프로토타입)
