@@ -1070,7 +1070,7 @@ svg{shape-rendering:geometricPrecision}
    칩 wrap gap 2/4 · 항상 1줄 + 「N명 더보기」 칩(Primary/50 · stroke 없음 · Add 10) → 누르면 구성원 모달 */
 .Sel{display:flex;flex-direction:column}
 .Sel[hidden]{display:none}
-.Sel__card{padding:var(--spacing-8);border-radius:var(--radius-8);background:var(--neutral-10)}
+.Sel__card{padding:var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;border-radius:var(--radius-8);background:var(--neutral-10)}   /* 261218: 첫 칩을 Input 시작점(왼쪽 끝)에 맞춤 — 왼쪽 padding 0 */
 .Sel__more:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:var(--radius-4)}
 .Sel__chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--spacing-2) var(--spacing-4)}
 .Sel__chips .Chip[hidden]{display:none}
