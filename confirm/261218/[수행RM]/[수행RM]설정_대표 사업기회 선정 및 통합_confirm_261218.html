@@ -1192,9 +1192,15 @@ tbody tr.is-checked.is-rep .Table-Cell{background:linear-gradient(var(--bg-table
 .Button-Small:disabled{border-color:var(--bg-button-disabled);background:var(--bg-button-disabled);color:var(--fg-label-assistive03);cursor:default}
 
 /* ── 버튼 텍스트 수직 중앙 보정 (사용자 요청 261215) — Pretendard 한글 글리프가 박스 중앙보다 위에 렌더링됨 → 텍스트만 1px 내림, 아이콘은 제자리 ── */
-.Button{padding-top:var(--spacing-2);padding-bottom:0}
-.Button__prefix{margin-top:calc(var(--spacing-2) * -1)}
-.Button-Large{padding-top:calc(var(--spacing-12) + var(--stroke-width));padding-bottom:calc(var(--spacing-12) - var(--stroke-width))}
+/* 261218 절대 규칙 (버튼 텍스트 가운데): 화면 배율별로 글자 래스터 위치가 달라 한 값으로는 한쪽이 흔들림 → 배율로 나눠 맞춤.
+   2배율 이상(Retina): 위 · 아래 padding 같게(0) = 글자 잉크 상하 여백 같음 · 1배율: 한글 글리프가 위로 뜨므로 텍스트만 1px 내림(아이콘 제자리) */
+.Button{padding-top:0;padding-bottom:0}
+.Button-Large{padding-top:var(--spacing-12);padding-bottom:var(--spacing-12)}
+@media (max-resolution:1.49dppx){
+  .Button{padding-top:var(--spacing-2)}
+  .Button__prefix{margin-top:calc(var(--spacing-2) * -1)}
+  .Button-Large{padding-top:calc(var(--spacing-12) + var(--stroke-width));padding-bottom:calc(var(--spacing-12) - var(--stroke-width))}
+}
 
 /* ── 사업기회 검색 (단건 선택) — Figma 2069:169053 · Modal XL 1200 ── */
 .Popup--modal-xlarge{width:calc(var(--size-80) * 15)}    /* 1200 */
@@ -1535,7 +1541,7 @@ tr.is-sum .Table-Cell__desc .Table-Cell__text{overflow:hidden;text-overflow:elli
 .Hist__box .Popup-Table--detail tr.is-sum td.Popup-Table__cell--right:nth-last-child(n) .Hd__desc{text-align:right}
 </style><style>/* 261217 통합 확인 모달: 타이틀 안 대표 사업기회명 강조 = Primary/800 */
 .Popup-Lead__q em.Popup-Lead__rep{font-style:normal;color:var(--primary-800)}
-</style><style>/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}</style></head>
+</style><style>/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}</style><style>/* (scrollStd) ScrollBar — [가이드 · 절대 규칙] Library Scroll (Figma QdSoU2FW4XqAOUNUerpOLv 676:8539). 모달 · 팝업 · 표 · 목록 스크롤은 이 모양만 쓴다 (임의 스크롤 금지, 2026-12-18): bar 4px · radius full · Transparent/Primary/400/6% 위 Neutral/250 · track(스크롤 영역) 선 · 배경 없음 · 주변 4px 여백. scrollbar-width · scrollbar-color(Chrome에서 쓰면 webkit 모양이 무시됨)는 Firefox 대체로만 */@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--neutral-250) transparent}}::-webkit-scrollbar{width:calc(var(--size-4) * 3);height:calc(var(--size-4) * 3)}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-thumb{border:var(--size-4) solid transparent;border-radius:var(--radius-full);background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250);background-clip:padding-box}</style></head>
 <body>
 <div class="app chat-off">
 <!-- ===== [고정] LNB ===== -->

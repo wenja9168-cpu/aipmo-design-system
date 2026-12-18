@@ -55,6 +55,8 @@
 | Notification | 아이콘 + 문구 단일 배너만. 배너 안 버튼 · 체크박스 · 링크 · 질문 금지, Notification/Stack 미사용. 행동이 필요하면 배너 밖 버튼 + Modal(2버튼) 또는 해당 칸을 직접 수정 |
 | Monthly 감지 배너 | 감지(주황 `…감지되어 적용되었습니다.` + 변경 전 → 후) → 사용자가 감지 칸을 직접 수정하면 반영(초록 `…로 반영했습니다.` + `저장하면 변경 사유 입력 후 확정됩니다.`). Figma 1667:549500 · 1667:549630. [현재 기준일 유지] · [원본 메일 보기] 기능은 삭제 확정 (2026-12-18) |
 | 테이블 선택 행 | Radio · CheckBox로 행 전체가 선택되면 배경 `Bg/Table/Selected` + 셀 글자 weight 한 단계 ↑ (Regular → Medium → SemiBold → Bold). Tag · Badge · Chip · 버튼 · 입력 제외, 모달 표 포함. 워싱 · 반영 때마다 확인한다 (컨펌 파일은 `link_confirm.py`가 `selWeight` 블록으로 맞춤) |
+| 버튼 텍스트 가운데 **(절대 규칙)** | 글자 잉크 상하 · 좌우 차이 0.5px 이하. 위 · 아래 padding 같게, 화면별 밀어 맞추기 금지, 1배율 보정만 `@media (max-resolution:1.49dppx)`. 버튼을 건드린 수정 뒤에는 항상 `scripts/qa/button_center/run.sh`(K=1 · 2)로 잰다 |
+| 스크롤바 **(절대 규칙)** | Library `Scroll`(Figma 676:8539)만: bar 4px · radius full · Neutral/250(+Primary/400 6%) · 4px 여백 · 스크롤 영역(track) 선 · 배경 없음. 모달 · 팝업 포함, `scrollbar-width:thin` 등 임의 스크롤 금지 (컨펌 파일은 `link_confirm.py` `scrollStd`) |
 | 컨테이너와 맞닿는 모서리 | 헤더 탭 왼쪽 버튼 영역처럼 Result Container 모서리에 붙는 요소는 고정 반경 대신 `--scale-radius-container`(1920 24 · 1536 16 · 1300 16)를 쓴다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹친다 |
 
 문구 길이는 공백 포함으로 센다. 길이 판단이 걸린 문구는 보고에 글자 수를 함께 적는다.

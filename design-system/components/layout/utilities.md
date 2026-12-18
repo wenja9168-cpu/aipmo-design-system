@@ -9,6 +9,8 @@
 
 ## 2. 규칙
 
+- **[절대 규칙] 스크롤바는 Library `Scroll`(Figma 676:8539)만 쓴다 (2026-12-18)**: bar 4px · radius full · `Transparent/Primary/400/6%` 위 `Neutral/250`, 주변 4px 여백. **track(스크롤 영역)에는 선 · 배경을 넣지 않는다.** 모달 · 팝업 · 표 · 목록 모두 같은 모양이고, `scrollbar-width:thin` · `scrollbar-color`(Chrome에서 쓰면 브라우저 기본 모양 + 영역 선이 나옴)나 임의 너비 · 색을 쓰지 않는다. 컨펌 파일은 `link_confirm.py`가 `scrollStd` 블록으로 넣는다. 숨김(Result Container · 드롭다운 메뉴)과 Chat 위치(우측 8px)만 예외.
+
 `[확인 필요]`
 - Result Container(세로 스크롤): 높이가 길어지면 스크롤은 되지만 **우측 스크롤바는 보이지 않게** 한다 — `.ResultContainer{scrollbar-width:none}` · `.ResultContainer::-webkit-scrollbar{display:none}` (2026-12-18). Chat · 테이블 · 팝업 스크롤바는 기존 규칙 그대로. **[관찰]**
 

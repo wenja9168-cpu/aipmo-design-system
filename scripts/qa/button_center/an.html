@@ -1,0 +1,6 @@
+<pre id="M">x</pre><script>
+const P=new URLSearchParams(location.search),R=JSON.parse(decodeURIComponent(P.get('r'))),k=+(P.get('k')||3);const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const o=[];
+for(const [t,x,y,w,h] of R){const X=Math.round((x+2)*k),Y=Math.round((y+2)*k),W=Math.round((w-4)*k),H=Math.round((h-4)*k);const d=g.getImageData(X,Y,W,H).data;const q=(Math.floor(H/2)*W)*4,bg=[d[q],d[q+1],d[q+2]];let t0=1e9,b0=-1,l0=1e9,r0=-1;
+for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;if(Math.abs(d[p]-bg[0])+Math.abs(d[p+1]-bg[1])+Math.abs(d[p+2]-bg[2])>90){t0=Math.min(t0,j);b0=Math.max(b0,j);l0=Math.min(l0,i);r0=Math.max(r0,i)}}
+const top=t0/k,bot=(H-1-b0)/k,lft=l0/k,rgt=(W-1-r0)/k;o.push(t+'  ink top '+top.toFixed(2)+' bottom '+bot.toFixed(2)+' (dy '+((bot-top)/2).toFixed(2)+')  left '+lft.toFixed(2)+' right '+rgt.toFixed(2)+' (dx '+((rgt-lft)/2).toFixed(2)+')')}
+document.getElementById('M').textContent=o.join('\n')};im.src=P.get('img')</script>

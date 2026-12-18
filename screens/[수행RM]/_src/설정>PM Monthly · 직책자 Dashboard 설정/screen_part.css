@@ -261,12 +261,12 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
   margin-right:calc((var(--spacing-12) - var(--stroke-width)) * -1);overflow-y:auto;scrollbar-gutter:stable}
 .Popup--modal-medium .FileUpload .FileUpload-Item-List{flex:none;width:100%;height:var(--size-36)}
 .Popup--modal-medium .FileUpload-Group::-webkit-scrollbar{width:calc(var(--spacing-12) - var(--stroke-width))}
-.Popup--modal-medium .FileUpload-Group::-webkit-scrollbar-thumb{background:var(--neutral-250);background-clip:padding-box;border:0 solid transparent;border-left-width:var(--size-4);border-right-width:calc(var(--size-4) - var(--stroke-width));border-radius:var(--radius-full)}
+.Popup--modal-medium .FileUpload-Group::-webkit-scrollbar-thumb{background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250);background-clip:padding-box;border:0 solid transparent;border-left-width:var(--size-4);border-right-width:calc(var(--size-4) - var(--stroke-width));border-radius:var(--radius-full)}
 /* 메일 내용 TextField: 스크롤 막대 자리(7)만큼 오른쪽 여백을 줄여 텍스트 폭 572 유지 */
 .Popup--modal-medium .Mail-Body{padding:calc(var(--spacing-8) - var(--stroke-width)) calc(var(--spacing-14) - var(--stroke-width) - var(--size-8) + var(--stroke-width)) calc(var(--spacing-8) - var(--stroke-width)) calc(var(--spacing-14) - var(--stroke-width));scrollbar-gutter:stable}
 .Popup--modal-medium .Mail-Body::-webkit-scrollbar{width:calc(var(--size-8) - var(--stroke-width))}
 .Popup--modal-medium .Mail-Body::-webkit-scrollbar-track{margin:calc(var(--size-4) - var(--stroke-width)) 0}
-.Popup--modal-medium .Mail-Body::-webkit-scrollbar-thumb{background:var(--neutral-250);background-clip:padding-box;border:0 solid transparent;border-right-width:calc(var(--size-4) - var(--stroke-width));border-radius:var(--radius-full)}
+.Popup--modal-medium .Mail-Body::-webkit-scrollbar-thumb{background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250);background-clip:padding-box;border:0 solid transparent;border-right-width:calc(var(--size-4) - var(--stroke-width));border-radius:var(--radius-full)}
 .Popup--modal-medium .FileUpload-Group::-webkit-scrollbar-track,.Popup--modal-medium .Mail-Body::-webkit-scrollbar-track{background:transparent}
 /* 모달 1003 이 1080 화면에 다 들어가도록 위아래 여백 32 (높이 제한 100vh - 64) */
 .Popup{max-height:calc(100vh - var(--size-64))}

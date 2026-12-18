@@ -71,6 +71,11 @@
 </div>
 ```
 
+- **[절대 규칙] 텍스트 정가운데 (2026-12-18)**: 버튼 글자는 박스 정가운데에 둔다. 글자 잉크의 위 · 아래 여백과 좌 · 우 여백 차이가 **0.5px 이하**여야 한다 (모든 버튼 · 모든 화면).
+  - 세로: `display:inline-flex; align-items:center; justify-content:center`, Size 높이 토큰, **위 · 아래 padding 같게(0)**. 화면마다 padding-top · margin · transform으로 글자를 밀어 맞추지 않는다.
+  - 1배율 화면만 Pretendard 한글이 위로 뜨므로 `@media (max-resolution:1.49dppx)` 안에서만 텍스트를 1px(`--spacing-2` padding-top) 내리고 아이콘은 제자리. 2배율 이상(Retina)에는 보정을 넣지 않는다 — 한 값으로 두 배율을 맞추려 하면 수정할 때마다 한쪽이 흔들린다.
+  - 수정한 뒤에는 반드시 `scripts/qa/button_center/run.sh`(K=1 · 2)로 잉크 위치를 재서 확인한다. 1배율은 부모 위치가 소수점(px)이면 ±1px 오차가 남을 수 있어 2배율 결과를 기준으로 한다.
+
 ## 5. 이렇게 쓰지 않는다
 
 | 반례 | 이유 | 대신 |
@@ -91,6 +96,8 @@
 - 라벨이 길어지면 버튼 크기를 늘리지 말고 문구를 줄입니다 `[확인 필요: 말줄임 허용 여부]`.
 
 ## 7. 확인 체크리스트
+
+- [ ] 버튼 글자 잉크 상하 · 좌우 차이 0.5px 이하 (`scripts/qa/button_center/run.sh`, K=2) — 절대 규칙
 
 - [ ] 영역마다 `primary`는 1개 이하인가
 - [ ] Color가 용도(§3 표)와 맞는가

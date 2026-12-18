@@ -107,6 +107,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
   - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
   - 편집 모드에서 쓸 수 없는 Primary 처리 버튼(재통합 등)은 비활성으로 두지 않고 숨겨, 한 영역의 Primary를 [저장] 하나로 유지합니다 (2026-12-18 · 대표 사업기회). **[관찰]**
+  - **[절대 규칙]** 버튼 글자는 박스 정가운데(잉크 상하 · 좌우 차이 0.5px 이하). 위 · 아래 padding을 같게 두고 화면별로 글자를 밀어 맞추지 않으며, 1배율 보정은 `@media (max-resolution:1.49dppx)` 안에서만 합니다 ([button.md](design-system/components/controls/button.md), 2026-12-18).
   - Radius는 Size로 정해집니다: large · medium `8R` · small `6R` · xsmall `4R`. 같은 영역의 버튼은 같은 Size로 맞춥니다.
 - **DataTable** ([data-table.md](design-system/components/data-display/data-table.md))
   - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
@@ -136,6 +137,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - Monthly 감지 배너: 감지는 `warning`(「…변경이 **감지**되어 적용되었습니다.」 + 변경 전 → 후), 사용자가 감지 칸을 직접 수정하면 `complete`(「…로 반영했습니다.」 + 「**저장**하면 변경 사유 입력 후 확정됩니다.」). [원본 메일 보기] · 질문 문구 · 버튼은 넣지 않습니다 (Figma 1667:549500 · 1667:549630). [현재 기준일 유지] · [원본 메일 보기] 기능은 삭제로 확정했습니다 (2026-12-18 기획 확인). **[관찰]**
 - **Header/Tab · Result Container 모서리**: 컨테이너 모서리에 붙는 요소(헤더 탭 왼쪽 버튼 영역 등)는 `Scale/radius/container`(1920 24 · 1536 16 · 1300 16)를 같이 씁니다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹칩니다. **[관찰]**
 - **헤더 우측 컨트롤**: Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼은 같은 높이(1920 36 / 1536 · 1300 32, 버튼은 정사각형)로 `--scale-header-control`이 자동 조정합니다. FloatingGuide 아이콘 버튼은 수행 단계가 활성화되어 있으면 숨깁니다 (2026-12-18). **[관찰]**
+- **ScrollBar [절대 규칙]**: 모달 · 팝업 · 표 · 목록 스크롤은 Library `Scroll`(Figma 676:8539) 모양만 씁니다 — bar 4px · radius full · Neutral/250(+Primary/400 6%), 4px 여백, **스크롤 영역(track) 선 · 배경 없음**. 임의 스크롤(thin · 다른 색 · 너비) 금지 ([utilities.md](design-system/components/layout/utilities.md), 2026-12-18).
 - **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
 - **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
 

@@ -55,6 +55,14 @@ HC_CSS = ":root{--scale-header-control:var(--size-36)}@media (max-width:1919px){
 HC_B = "setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));"
 HC_JS = " document.querySelectorAll('.guide-btn').forEach(g => { g.hidden = c === 'exec'; });"
 SELW = '<style>' + '/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}' + '</style>'
+SCROLL = '<style>/* (scrollStd) ScrollBar — [가이드 · 절대 규칙] Library Scroll (Figma QdSoU2FW4XqAOUNUerpOLv 676:8539). 모달 · 팝업 · 표 · 목록 스크롤은 이 모양만 쓴다 (임의 스크롤 금지, 2026-12-18): bar 4px · radius full · Transparent/Primary/400/6% 위 Neutral/250 · track(스크롤 영역) 선 · 배경 없음 · 주변 4px 여백. scrollbar-width · scrollbar-color(Chrome에서 쓰면 webkit 모양이 무시됨)는 Firefox 대체로만 */@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--neutral-250) transparent}}::-webkit-scrollbar{width:calc(var(--size-4) * 3);height:calc(var(--size-4) * 3)}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-thumb{border:var(--size-4) solid transparent;border-radius:var(--radius-full);background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250);background-clip:padding-box}</style>'
+def scroll_std(s):
+    """가이드 스크롤(scrollStd)을 <head> 안 맨 앞 스타일로 1번만 넣는다 — 화면의 더 구체적인 규칙(숨김 · Chat 위치)은 그대로 이김"""
+    import re as _re
+    s = _re.sub(r'<style>/\* \(scrollStd\).*?</style>', '', s, flags=_re.S)
+    h = s.index('</head>')
+    return s[:h] + SCROLL + s[h:]
+
 def sel_weight(s):
     """선택 행 글자 굵기 규칙(selWeight)을 </head> 앞에 1번만 넣는다"""
     import re as _re
@@ -80,6 +88,7 @@ for f in sorted(files):
     s = s[:a] + blk + s[b:]
     s = header_controls(s)
     s = sel_weight(s)
+    s = scroll_std(s)
     if "(aipmoTitle)" not in s:
         h = s.index("<head>") + len("<head>")
         s = s[:h] + "\n" + TITLE_JS + s[h:]
