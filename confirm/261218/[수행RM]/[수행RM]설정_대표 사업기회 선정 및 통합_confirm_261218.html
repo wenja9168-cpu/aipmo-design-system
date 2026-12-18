@@ -1479,6 +1479,8 @@ tr.is-sum .Table-Cell__desc .Table-Cell__text{overflow:hidden;text-overflow:elli
 .Hist__row{cursor:pointer}
 .Hist__text{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .Popup-Table tbody tr.Hist__row.is-open > .Popup-Table__cell{background:var(--transparent-primary-400-8);font-weight:600}
+/* [가이드] 테이블 아코디언 — 펼친 행과 Expand Container 사이(컨테이너 위쪽) 구분선 생략 (2026-12-18) */
+.Popup-Table tbody tr.Hist__row.is-open > .Popup-Table__cell{border-bottom-color:transparent}
 .Hist__chev{text-align:center}
 .Hist__toggle{display:inline-flex;padding:0;border:0;background:none;color:var(--neutral-600);cursor:pointer;transform:rotate(180deg)}
 .is-open .Hist__toggle{transform:none}

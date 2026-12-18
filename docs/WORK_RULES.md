@@ -61,6 +61,7 @@
 | 스크롤 내용 crop **(절대 규칙)** | 여백 · 테두리 상자는 `overflow:hidden`, 안쪽 감싼 요소(`Pick__scroll` 등)만 스크롤. 모달 작업 시 표 · 목록을 끝까지 내려 스크린샷으로 상자 밖 비침이 없는지 확인 |
 | EmptyState 아이콘 **(절대 규칙)** | 정보 자체 없음(이력 0건 · 구분 탭 0건 · 빈 연도) → `common` 6721:93646 · 검색 · 조건 검색 결과 없음 → `paper` 5800:38893. Figma 원본 SVG만, 문구 1줄, 표 안에서도 아이콘 + 문구로 목록 가운데 |
 | Chevron · Radio **(절대 규칙)** | Chevron은 Figma 원본 `Icon/Mono/Line/Chevron` 10×10을 대체 없이(조직도 Treemenu 903:615683 대조), 펼침 · 접힘은 `rotate`로만(트리 ∨ 0 · > -90 등, `scaleY(-1)`과 섞지 않음), 하위 있는 항목에 누락 금지. Radio selected 흰 점 지름 14→4 · 16→5 · 18→6 (Library 1661:2164). 확인은 4배율 스크린샷으로 |
+| 테이블 아코디언 | 펼쳤을 때 Expand Container 위쪽 구분선 생략 — 펼친 행 셀 `border-bottom-color:transparent`, 컨테이너 아래 선은 유지 (모달 표 포함, data-table.md §4) |
 | 컨테이너와 맞닿는 모서리 | 헤더 탭 왼쪽 버튼 영역처럼 Result Container 모서리에 붙는 요소는 고정 반경 대신 `--scale-radius-container`(1920 24 · 1536 16 · 1300 16)를 쓴다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹친다 |
 
 문구 길이는 공백 포함으로 센다. 길이 판단이 걸린 문구는 보고에 글자 수를 함께 적는다.

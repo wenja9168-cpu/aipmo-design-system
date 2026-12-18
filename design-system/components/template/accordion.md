@@ -13,6 +13,7 @@
 
 - `Accordion/CostInfo` [+] 더보기는 `Button/Rounded` — 24 원형 · White · 1 Neutral/150 · Radius 24R · `Icon/Mono/Line/Special/Add` 10 (Figma 2278:268915 · 13897:88427, 대표 사업기회).
 - 펼친 내용 안 금액은 우측 정렬, 단위는 영역 단위로 한 번만 표기합니다 (DESIGN.md Typography).
+- 테이블 행 아코디언은 펼쳤을 때 Expand Container 위쪽 구분선을 생략합니다 — 펼친 행 셀 아래 선 투명 ([data-table.md](../data-display/data-table.md) §4, 2026-12-18).
 
 
 ## 3. HTML

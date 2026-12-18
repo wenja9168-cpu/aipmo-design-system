@@ -54,6 +54,8 @@
 
 기본 선: `Stroke/Table/Normal`
 
+- **[가이드] 테이블 아코디언(Expandable Row) — 펼쳤을 때 Expand Container 위쪽 구분선은 생략 (2026-12-18)**: 펼친 행 셀의 아래 선(`Stroke/Table/Normal`)을 투명으로 두어 펼친 행과 Expand Container가 한 덩어리로 보이게 한다. 펼친 행 · 컨테이너 배경은 `Transparent/Primary/400/8%`, 펼친 행 글자 SemiBold. 컨테이너 아래 선은 그대로 둔다. 모달 안 표 포함 (대표 사업기회 이력관리 · 단계・점검항목 변경 이력).
+
 - **선택 행 글자 굵기**: 테이블에서 Radio · CheckBox로 **행 전체가 선택(Selected)되면** 배경 `Bg/Table/Selected`와 함께 그 행 셀 안 글자의 **weight를 한 단계씩 올립니다** (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). 글자마다 원래 굵기에서 한 단계이므로 Regular 셀은 Medium이 됩니다. Tag · Badge · Chip · 버튼 · 입력 컨트롤은 컴포넌트 규격 그대로 둡니다. 모달 안 표도 같습니다 (2026-12-15 요청 · 2026-12-18 전 화면 적용). **[관찰]**
 
 ## 5. 스크롤 · 페이지
