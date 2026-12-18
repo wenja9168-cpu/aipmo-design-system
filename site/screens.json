@@ -1375,6 +1375,10 @@
    {
     "date": "2026-12-18",
     "note": "구성원 모달 조직도 Chevron — 펼침 · 접힘 모두 rotate(전환 중 깨짐 해결), Radio selected 흰 점 Library 크기(16→5 · 18→6)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "구성원 모달 조직도 화살표를 Figma 원본 Icon/Mono/Line/Chevron 10×10으로 교체 (Treemenu 903:615683 대조)"
    }
   ],
   "created": "2026-12-18",
@@ -2152,7 +2156,7 @@
   "tokensExtra": [
    {
     "name": "--size-10",
-    "count": 44
+    "count": 45
    },
    {
     "name": "--stroke-width",
@@ -2160,7 +2164,7 @@
    },
    {
     "name": "--size-8",
-    "count": 41
+    "count": 40
    },
    {
     "name": "--size-16",
@@ -2407,9 +2411,13 @@
    {
     "name": "Icon/Mono/Filled/Complete",
     "count": 1
+   },
+   {
+    "name": "Icon/Mono/Line/Chevron",
+    "count": 1
    }
   ],
-  "size": 3227532
+  "size": 3227581
  },
  {
   "id": "screens/[수행RM]/설정>단계・점검항목 설정",
@@ -5230,6 +5238,10 @@
    {
     "date": "2026-12-18",
     "note": "권한 및 메일 설정 구성원 모달 Chevron rotate · Radio selected 흰 점 Library 크기 반영"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "권한 및 메일 설정 조직도 화살표 Figma 원본으로 교체"
    }
   ],
   "created": "2026-12-18",
@@ -6347,11 +6359,11 @@
    },
    {
     "name": "--size-8",
-    "count": 267
+    "count": 266
    },
    {
     "name": "--size-10",
-    "count": 260
+    "count": 261
    },
    {
     "name": "--size-4",
@@ -6727,8 +6739,12 @@
    {
     "name": "Icon/Mono/Filled/Complete",
     "count": 1
+   },
+   {
+    "name": "Icon/Mono/Line/Chevron",
+    "count": 1
    }
   ],
-  "size": 14044587
+  "size": 14044636
  }
 ]

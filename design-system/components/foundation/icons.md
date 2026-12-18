@@ -6,7 +6,7 @@
 - 사이즈 8 / 10 / 12 / 16 / 24 · 선 두께 0.76 · Round cap · Mono는 `currentColor`.
 - Figma에서 가져올 때는 MCP(`get_design_context`) 에셋 SVG를 그대로 씁니다. 색만 `currentColor`로 바꾸고 모양 · 크기 · viewBox는 그대로 둡니다. 원본을 못 보면 짐작해서 그리지 않습니다 (2026-12-18).
 - 한 HTML 안에 같은 아이콘이 여러 번 들어가면 SVG 안 `filter` · `clipPath` · `mask` id가 겹치지 않게 접두어를 붙입니다 (예: `d12up_`, `d12inf_`).
-- **[절대 규칙] Chevron 화살표는 깨뜨리지 않고 빠뜨리지 않는다 (2026-12-18)**: 펼침 · 접힘 화살표는 Figma 원본 Chevron 1개를 `transform:rotate()`로만 방향을 바꾼다(예: 트리 펼침 ∨ `rotate(180deg)` · 접힘 > `rotate(90deg)`). `scaleY(-1)` 같은 뒤집기와 `rotate`를 섞어 전환하지 않는다 — 전환 중 화살표가 납작해져 깨져 보인다. 하위가 있는 항목에는 화살표를 반드시 넣고(누락 금지), 하위가 없는 항목만 같은 자리를 비워 정렬을 맞춘다 (권한 및 메일 설정 구성원 모달 조직도).
+- **[절대 규칙] Chevron 화살표는 깨뜨리지 않고 빠뜨리지 않는다 (2026-12-18)**: 펼침 · 접힘 화살표는 Figma 원본 Chevron 1개를 `transform:rotate()`로만 방향을 바꾼다(예: 조직도 트리는 Figma Treemenu(DATKVnRygrMzvAE8HXMabn 903:615683)의 `Icon/Mono/Line/Chevron` 10×10 ∨ 원본 그대로 · 접힘 > `rotate(-90deg)` · 색 `Neutral/600` · 20×20 터치 영역). 비슷한 다른 화살표로 대체하거나 작게 줄이지 않는다. `scaleY(-1)` 같은 뒤집기와 `rotate`를 섞어 전환하지 않는다 — 전환 중 화살표가 납작해져 깨져 보인다. 하위가 있는 항목에는 화살표를 반드시 넣고(누락 금지), 하위가 없는 항목만 같은 자리를 비워 정렬을 맞춘다 (권한 및 메일 설정 구성원 모달 조직도).
 - 테이블 헤더 · 버튼 안 보조 아이콘은 10px를 씁니다 → [data-table.md](../data-display/data-table.md) §3, [button.md](../controls/button.md) §2. **[관찰]**
 
 <!-- figma-sync:start -->
