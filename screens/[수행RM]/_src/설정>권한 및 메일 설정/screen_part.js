@@ -118,10 +118,10 @@
           <section class="Pick__col Pick__col--tree" aria-labelledby="pkOrg"><h3 class="Pick__tit" id="pkOrg">조직도</h3>
             <div class="Pick__box"><ul class="Tree" role="tree" aria-label="조직도">${treeHtml(ORG, 0)}</ul></div></section>
           <section class="Pick__col Pick__col--result" aria-labelledby="pkRes"><h3 class="Pick__tit" id="pkRes">검색결과<span class="Pick__cnt" id="pkCnt"></span></h3>
-            <div class="Pick__box Pick__box--tbl"><table class="Tbl"><colgroup><col class="Tbl__ck"><col><col><col style="width:${multi ? '17%' : '32%'}"></colgroup>
+            <div class="Pick__box Pick__box--tbl"><div class="Pick__scroll"><table class="Tbl"><colgroup><col class="Tbl__ck"><col><col><col style="width:${multi ? '17%' : '32%'}"></colgroup>
               <thead><tr><th scope="col">${multi ? `<span class="Check-Wrap"><input type="checkbox" class="Check" id="pkAll" aria-label="검색결과 전체 선택">${ICON.check}</span>` : '<span class="sr-only">선택</span>'}</th>
                 ${[['team','부서'],['pos','직책'],['name','이름']].map(([k, t]) => `<th scope="col"><button type="button" class="Tbl__sort" data-k="${k}" aria-sort="${k === 'name' ? 'descending' : 'ascending'}">${t}${ICON['sort-up']}</button></th>`).join('')}</tr></thead>
-              <tbody id="pkRows"></tbody></table></div></section>
+              <tbody id="pkRows"></tbody></table></div></div></section>
           ${multi ? `<section class="Pick__col Pick__col--chosen" aria-labelledby="pkSel"><h3 class="Pick__tit" id="pkSel">선택된 구성원</h3><div class="Pick__box Pick__box--chosen"><div class="Pick__bar" id="pkBar" hidden><span class="Pick__barl"><button type="button" class="Pick__ckall" id="pkCkAll" role="checkbox" aria-checked="false" aria-labelledby="pkCkLab">${ICON.check}${ICON['ck-ind']}</button><span class="Pick__cklab" id="pkCkLab">전체 선택<span class="Pick__cktot">(총 <b id="pkCkCnt">0</b>명)</span></span></span><button type="button" class="Button--outline-assistive-xsmall" id="pkOut">선택 제외</button></div><hr class="Pick__div" hidden><div class="Pick__chips" id="pkChips" aria-live="polite"></div></div></section>` : ''}
         </div>
       </div>

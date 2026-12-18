@@ -9644,7 +9644,7 @@ svg{shape-rendering:geometricPrecision}
 .Tbl__sort svg{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
 .Tbl__sort[aria-sort=&quot;descending&quot;] svg{transform:scaleY(-1)}
 .Tbl-Empty{padding:var(--spacing-40) 0;text-align:center;font-size:var(--font-size-b4);line-height:var(--line-height-b4);color:var(--fg-label-assistive03)}
-.Pick__box--tbl{padding-bottom:var(--spacing-8)}
+.Pick__box--tbl{display:flex;flex-direction:column;padding-bottom:var(--spacing-8);overflow:hidden}.Pick__scroll{flex:1;min-height:0;overflow:auto}
 
 /* 선택된 구성원 (Figma 1552:566099 · 1548:524363)
    상단: CheckBox medium(16) + 「전체 선택」 B4-Semibold Neutral/800 + 「(총 N명)」 C1 Neutral/500(N Primary/500 Medium) · 우측 Button outline assistive xsmall 「선택 제외」
@@ -10255,10 +10255,10 @@ window.WASH_ICON = {&quot;back&quot;: &quot;&lt;svg viewBox=\&quot;2 4 8 12\&quo
           &lt;section class=&quot;Pick__col Pick__col--tree&quot; aria-labelledby=&quot;pkOrg&quot;&gt;&lt;h3 class=&quot;Pick__tit&quot; id=&quot;pkOrg&quot;&gt;조직도&lt;/h3&gt;
             &lt;div class=&quot;Pick__box&quot;&gt;&lt;ul class=&quot;Tree&quot; role=&quot;tree&quot; aria-label=&quot;조직도&quot;&gt;${treeHtml(ORG, 0)}&lt;/ul&gt;&lt;/div&gt;&lt;/section&gt;
           &lt;section class=&quot;Pick__col Pick__col--result&quot; aria-labelledby=&quot;pkRes&quot;&gt;&lt;h3 class=&quot;Pick__tit&quot; id=&quot;pkRes&quot;&gt;검색결과&lt;span class=&quot;Pick__cnt&quot; id=&quot;pkCnt&quot;&gt;&lt;/span&gt;&lt;/h3&gt;
-            &lt;div class=&quot;Pick__box Pick__box--tbl&quot;&gt;&lt;table class=&quot;Tbl&quot;&gt;&lt;colgroup&gt;&lt;col class=&quot;Tbl__ck&quot;&gt;&lt;col&gt;&lt;col&gt;&lt;col style=&quot;width:${multi ? &#x27;17%&#x27; : &#x27;32%&#x27;}&quot;&gt;&lt;/colgroup&gt;
+            &lt;div class=&quot;Pick__box Pick__box--tbl&quot;&gt;&lt;div class=&quot;Pick__scroll&quot;&gt;&lt;table class=&quot;Tbl&quot;&gt;&lt;colgroup&gt;&lt;col class=&quot;Tbl__ck&quot;&gt;&lt;col&gt;&lt;col&gt;&lt;col style=&quot;width:${multi ? &#x27;17%&#x27; : &#x27;32%&#x27;}&quot;&gt;&lt;/colgroup&gt;
               &lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;${multi ? `&lt;span class=&quot;Check-Wrap&quot;&gt;&lt;input type=&quot;checkbox&quot; class=&quot;Check&quot; id=&quot;pkAll&quot; aria-label=&quot;검색결과 전체 선택&quot;&gt;${ICON.check}&lt;/span&gt;` : &#x27;&lt;span class=&quot;sr-only&quot;&gt;선택&lt;/span&gt;&#x27;}&lt;/th&gt;
                 ${[[&#x27;team&#x27;,&#x27;부서&#x27;],[&#x27;pos&#x27;,&#x27;직책&#x27;],[&#x27;name&#x27;,&#x27;이름&#x27;]].map(([k, t]) =&gt; `&lt;th scope=&quot;col&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;Tbl__sort&quot; data-k=&quot;${k}&quot; aria-sort=&quot;${k === &#x27;name&#x27; ? &#x27;descending&#x27; : &#x27;ascending&#x27;}&quot;&gt;${t}${ICON[&#x27;sort-up&#x27;]}&lt;/button&gt;&lt;/th&gt;`).join(&#x27;&#x27;)}&lt;/tr&gt;&lt;/thead&gt;
-              &lt;tbody id=&quot;pkRows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/section&gt;
+              &lt;tbody id=&quot;pkRows&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;
           ${multi ? `&lt;section class=&quot;Pick__col Pick__col--chosen&quot; aria-labelledby=&quot;pkSel&quot;&gt;&lt;h3 class=&quot;Pick__tit&quot; id=&quot;pkSel&quot;&gt;선택된 구성원&lt;/h3&gt;&lt;div class=&quot;Pick__box Pick__box--chosen&quot;&gt;&lt;div class=&quot;Pick__bar&quot; id=&quot;pkBar&quot; hidden&gt;&lt;span class=&quot;Pick__barl&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;Pick__ckall&quot; id=&quot;pkCkAll&quot; role=&quot;checkbox&quot; aria-checked=&quot;false&quot; aria-labelledby=&quot;pkCkLab&quot;&gt;${ICON.check}${ICON[&#x27;ck-ind&#x27;]}&lt;/button&gt;&lt;span class=&quot;Pick__cklab&quot; id=&quot;pkCkLab&quot;&gt;전체 선택&lt;span class=&quot;Pick__cktot&quot;&gt;(총 &lt;b id=&quot;pkCkCnt&quot;&gt;0&lt;/b&gt;명)&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;Button--outline-assistive-xsmall&quot; id=&quot;pkOut&quot;&gt;선택 제외&lt;/button&gt;&lt;/div&gt;&lt;hr class=&quot;Pick__div&quot; hidden&gt;&lt;div class=&quot;Pick__chips&quot; id=&quot;pkChips&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/section&gt;` : &#x27;&#x27;}
         &lt;/div&gt;
       &lt;/div&gt;

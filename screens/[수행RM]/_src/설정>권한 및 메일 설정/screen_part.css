@@ -204,7 +204,7 @@ svg{shape-rendering:geometricPrecision}
 .Tbl__sort svg{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
 .Tbl__sort[aria-sort="descending"] svg{transform:scaleY(-1)}
 .Tbl-Empty{padding:var(--spacing-40) 0;text-align:center;font-size:var(--font-size-b4);line-height:var(--line-height-b4);color:var(--fg-label-assistive03)}
-.Pick__box--tbl{padding-bottom:var(--spacing-8)}
+.Pick__box--tbl{display:flex;flex-direction:column;padding-bottom:var(--spacing-8);overflow:hidden}.Pick__scroll{flex:1;min-height:0;overflow:auto}
 
 /* 선택된 구성원 (Figma 1552:566099 · 1548:524363)
    상단: CheckBox medium(16) + 「전체 선택」 B4-Semibold Neutral/800 + 「(총 N명)」 C1 Neutral/500(N Primary/500 Medium) · 우측 Button outline assistive xsmall 「선택 제외」
