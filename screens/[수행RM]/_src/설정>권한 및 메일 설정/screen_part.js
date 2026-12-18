@@ -51,12 +51,11 @@
       inp.setAttribute('aria-label', `${fieldName(f)}${p0 ? ' ' + p0.name + ' 지정됨' : ''}`);
       return;
     }
-    // 여러 명(2명 이상): Figma 1556:740344 「선택된 구성원 (총 N명)」 + [전체 삭제] · 카드 안 칩(부서 > 이름) 1줄 + 「N명 더보기」
-    //   더보기 → 전체 칩 노출 · 카드 높이 고정 후 스크롤 (Figma 1556:740282). 0 · 1명은 기존 칩 그대로
+    // 여러 명(2명 이상): Figma 1556:740344 카드 안 칩(부서 > 이름) 1줄 + 「N명 더보기」 → 누르면 구성원 모달
+    //   (2026-12-18 요청: 「선택된 구성원 (총 N명)」 · [전체 삭제] · 카드 stroke 미노출). 0 · 1명은 기존 칩 그대로
     const sel = $('.Sel', f), many = !!sel && ids.length > 1;
     $('.Chip-Group', f).innerHTML = many ? '' : ids.map(id => chip(byId(id))).join('');
-    if (sel) sel.hidden = !many; if (!many) { delete f.dataset.more; return; }
-    $('.Sel__n', sel).textContent = ids.length;
+    if (sel) sel.hidden = !many; if (!many) return;
     $('.Sel__chips', sel).innerHTML = ids.map(id => { const p = byId(id);
       return `<span class="Chip" role="listitem" data-id="${p.id}"><span class="Chip__tx">${esc(p.team)} &gt; ${esc(p.name)}</span><button type="button" class="Chip__close" aria-label="${esc(p.name)} 삭제">${ICON.close}</button></span>`; }).join('');
     fitSel(f);
@@ -64,11 +63,10 @@
   // 1줄 처리: 첫 줄에 들어가는 칩만 남기고 「N명 더보기」 칩을 붙임 (더보기 칩까지 1줄에 들어가게 뒤에서부터 숨김)
   function fitSel(f) {
     const sel = $('.Sel', f); if (!sel || sel.hidden) return;
-    const box = $('.Sel__chips', sel), open = f.dataset.more === 'open';
-    sel.classList.toggle('is-open', open);
+    const box = $('.Sel__chips', sel);
     $('.Sel__more', box)?.remove();
     const chips = $$('.Chip', box); chips.forEach(c => { c.hidden = false; });
-    if (open || !chips.length) return;
+    if (!chips.length) return;
     const top = chips[0].offsetTop, over = () => chips.filter(c => !c.hidden).some(c => c.offsetTop > top);
     if (!over()) return;
     const more = document.createElement('button'); more.type = 'button'; more.className = 'Chip Sel__more'; box.appendChild(more);
@@ -76,7 +74,6 @@
     for (let i = chips.length - 1; i > 0 && (over() || more.offsetTop > top); i--) { chips[i].hidden = true; label(); }
     label();
   }
-  function applyField_more(f) { f.dataset.more = 'open'; fitSel(f); }
   function applyField(f, ids) {
     if (f.dataset.kind === 'single') {
       const prev = state[f.id][0], next = ids[0];
@@ -234,9 +231,7 @@
   });
   document.addEventListener('click', e => {
     const mo = e.target.closest('#tabPerm .Sel__more');
-    if (mo) { const f = mo.closest('.Field'); applyField_more(f); if (e.detail === 0) $('.Sel__chips .Chip:not([hidden]) .Chip__close', f)?.focus(); return; }   // 키보드로 누른 경우만 포커스 이동
-    const cl = e.target.closest('#tabPerm [data-clear]');
-    if (cl) { const f = cl.closest('.Field'); state[f.id] = []; renderField(f); $('.Input__field', f).focus(); return; }
+    if (mo) { openPick(mo.closest('.Field'), ''); return; }   // 더보기 → 구성원 모달 (선택된 구성원 전체 확인 · 수정)
     const x = e.target.closest('#tabPerm .Chip__close'); if (!x) return;
     const f = x.closest('.Field'), id = x.closest('.Chip').dataset.id;
     if (f.dataset.kind === 'single') delete f.dataset.changed;
