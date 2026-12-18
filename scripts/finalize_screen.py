@@ -27,6 +27,7 @@ def clean(s):
         if any(k in m.group(1) for k in DROP) and 'window.__HOME_TPL' not in m.group(1):
             out.append(s[i:m.start()]); i = m.end(); n += 1
     out.append(s[i:]); s = ''.join(out)
+    s = re.sub(r'\n{3,}(</body>)', r'\n\n\1', s)   # 뺀 스크립트 자리의 빈 줄 정리
     if '.Need-Panel,.Need-Design{display:none!important}' not in s:
         s = s.replace('</head>', HIDE + '\n</head>', 1)
     return s, n
