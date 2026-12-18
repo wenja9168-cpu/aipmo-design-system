@@ -113,10 +113,14 @@
    {
     "date": "2026-12-12",
     "note": "레이아웃 템플릿 68e59b4 반영 (사용자 승인) — 컨테이너 반경 해상도별 Scale/radius/container 24 · 16 · 16 (Result Container · Chat Container)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "설정 헤더 정렬 (사용자 승인) — 1536 · 1300 안쪽 여백 16 (대표 사업기회 · 단계・점검항목과 같은 위치)"
    }
   ],
   "created": "2026-12-11",
-  "updated": "2026-12-12",
+  "updated": "2026-12-18",
   "params": [
    "?state=off",
    "?year=2027",
@@ -614,7 +618,7 @@
     {
      "name": "--spacing-16",
      "value": "16px",
-     "count": 28
+     "count": 29
     },
     {
      "name": "--spacing-12",
@@ -1258,7 +1262,7 @@
     "count": 1
    }
   ],
-  "size": 3221977
+  "size": 3222183
  },
  {
   "id": "screens/[수행RM]/설정>단계・점검항목 설정",
@@ -1355,6 +1359,10 @@
    {
     "date": "2026-12-18",
     "note": "Monthly 감지 배너를 단일 Notification으로 정리(Figma 1667:549500 · 1667:549630) — 배너 안 버튼 · 질문 · [원본 메일 보기] 삭제, 원본 메일 팝업 코드 제거"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "설정 헤더 정렬 (사용자 승인) — 「설정」 제목 T1 20 · 뒤로 아이콘을 Button-Back과 같은 원본 SVG로 · 탭 패딩 8/8/10 + 투명 하단선 · 안쪽 여백 16/24/24, 1536 · 1300은 16 (대표 사업기회 · PM Monthly와 같은 위치)"
    }
   ],
   "created": "2026-12-11",
@@ -1374,7 +1382,7 @@
     {
      "name": "--neutral-700",
      "value": "#444B59",
-     "count": 51
+     "count": 52
     },
     {
      "name": "--neutral-400",
@@ -1780,6 +1788,11 @@
      "name": "--primary-5",
      "value": "#FBFCFF",
      "count": 1
+    },
+    {
+     "name": "--bg-button-assistive-hover",
+     "value": "#F9FAFC",
+     "count": 1
     }
    ],
    "Typography": [
@@ -1867,6 +1880,68 @@
      "name": "--line-height-b4",
      "value": "1.5",
      "count": 1
+    },
+    {
+     "name": "--font-size-t1",
+     "value": "20px",
+     "count": 1
+    }
+   ],
+   "Spacing": [
+    {
+     "name": "--spacing-16",
+     "value": "16px",
+     "count": 18
+    },
+    {
+     "name": "--spacing-8",
+     "value": "8px",
+     "count": 13
+    },
+    {
+     "name": "--spacing-4",
+     "value": "4px",
+     "count": 12
+    },
+    {
+     "name": "--spacing-12",
+     "value": "12px",
+     "count": 10
+    },
+    {
+     "name": "--spacing-6",
+     "value": "6px",
+     "count": 9
+    },
+    {
+     "name": "--spacing-10",
+     "value": "10px",
+     "count": 7
+    },
+    {
+     "name": "--spacing-24",
+     "value": "24px",
+     "count": 6
+    },
+    {
+     "name": "--spacing-2",
+     "value": "2px",
+     "count": 6
+    },
+    {
+     "name": "--spacing-32",
+     "value": "32px",
+     "count": 2
+    },
+    {
+     "name": "--spacing-56",
+     "value": "56px",
+     "count": 1
+    },
+    {
+     "name": "--spacing-80",
+     "value": "80px",
+     "count": 1
     }
    ],
    "Radius": [
@@ -1878,7 +1953,7 @@
     {
      "name": "--radius-4",
      "value": "4px",
-     "count": 13
+     "count": 14
     },
     {
      "name": "--radius-8",
@@ -1914,63 +1989,6 @@
      "name": "--radius-20",
      "value": "20px",
      "count": 2
-    }
-   ],
-   "Spacing": [
-    {
-     "name": "--spacing-16",
-     "value": "16px",
-     "count": 16
-    },
-    {
-     "name": "--spacing-8",
-     "value": "8px",
-     "count": 13
-    },
-    {
-     "name": "--spacing-4",
-     "value": "4px",
-     "count": 12
-    },
-    {
-     "name": "--spacing-12",
-     "value": "12px",
-     "count": 10
-    },
-    {
-     "name": "--spacing-6",
-     "value": "6px",
-     "count": 9
-    },
-    {
-     "name": "--spacing-10",
-     "value": "10px",
-     "count": 7
-    },
-    {
-     "name": "--spacing-2",
-     "value": "2px",
-     "count": 6
-    },
-    {
-     "name": "--spacing-24",
-     "value": "24px",
-     "count": 4
-    },
-    {
-     "name": "--spacing-32",
-     "value": "32px",
-     "count": 2
-    },
-    {
-     "name": "--spacing-56",
-     "value": "56px",
-     "count": 1
-    },
-    {
-     "name": "--spacing-80",
-     "value": "80px",
-     "count": 1
     }
    ],
    "Shadow": [
@@ -2098,7 +2116,7 @@
   "tokensExtra": [
    {
     "name": "--size-8",
-    "count": 103
+    "count": 106
    },
    {
     "name": "--size-4",
@@ -2106,7 +2124,7 @@
    },
    {
     "name": "--size-2",
-    "count": 80
+    "count": 81
    },
    {
     "name": "--size-6",
@@ -2114,7 +2132,7 @@
    },
    {
     "name": "--size-10",
-    "count": 60
+    "count": 61
    },
    {
     "name": "--stroke-width",
@@ -2126,7 +2144,7 @@
    },
    {
     "name": "--size-12",
-    "count": 48
+    "count": 49
    },
    {
     "name": "--size-24",
@@ -2229,7 +2247,7 @@
     "count": 1
    }
   ],
-  "tokenCount": 176,
+  "tokenCount": 178,
   "components": [
    {
     "doc": "button",
@@ -2391,7 +2409,7 @@
     "count": 1
    }
   ],
-  "size": 3419399
+  "size": 3419942
  },
  {
   "id": "screens/[수행RM]/설정>대표 사업기회 선정 및 통합",
