@@ -1,0 +1,97 @@
+<section class="ResultContainer" id="resultContainer" aria-label="설정">
+  <div class="Content">
+    <div class="Content__header">
+      <div class="Text-Tit">
+        <button type="button" class="Button-Back" aria-label="뒤로">{{back}}</button>
+        <h1>설정</h1>
+      </div>
+      <div class="Tab Tab--underline-M" role="tablist" aria-label="설정 탭">
+        <button type="button" class="Tab-Item-Underline is-on" role="tab" aria-selected="true" data-tab="perm">권한 및 메일 설정</button>
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="phase">단계・점검항목 설정</button>
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="dash">PM Monthly / 직책자 Dashboard 설정</button>
+        <button type="button" class="Tab-Item-Underline" role="tab" aria-selected="false" data-tab="rep">대표 사업기회 선정 및 통합</button>
+      </div>
+    </div>
+    <div class="Container Container--col Container--perm" id="tabPerm">
+      <div class="Perm-Sec">
+        <div class="Container__titrow Container__titrow--top">
+          <h2 class="Container__tit Container__tit--T3">PM/PMO 권한설정</h2>
+          <ul class="List">
+            <li class="List__li"><span class="Bullet--small-dot" aria-hidden="true"></span><span><b>PMO:</b> 수행RM 대상 여부 확인 및 설정 요청, 직책자 대시보드 사전 검토 요청, 회고관리 작성 요청(PM 작성 완료 후) 메일 수신용으로 사용됩니다.</span></li>
+            <li class="List__li"><span class="Bullet--small-dot" aria-hidden="true"></span><span><b>PM:</b> PM Monthly 작성 안내(PM To-Do 포함) 및 회고관리 작성 요청 메일 수신용으로 사용됩니다.</span></li>
+          </ul>
+        </div>
+        <div class="Input-Info Input-Info--first">
+          <h3 class="Text-SubTit"><span class="Bullet-Dia" aria-hidden="true"></span>담당자 설정<span class="Text-SubTit__req" aria-label="필수">{{ast-red}}</span></h3>
+          <div class="Input-Info__row">
+          <div class="Field" data-kind="single" id="fPm">
+            <div class="Field__label"><label class="Field__tit" for="fPmIn">PM</label><p class="Input-Msg Input-Msg--help"><span class="Input-Msg__ic">{{ast-gray}}</span>PM은 대표PM 1명만 선정하실 수 있습니다.</p></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmIn" type="text" aria-haspopup="dialog" placeholder="PM 담당자를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <p class="Input-Msg Input-Msg--complete" id="fPmMsg" hidden></p>
+            </div>
+          </div>
+          <span class="Divider-V" aria-hidden="true"></span>
+          <div class="Field" data-kind="multi" id="fPmo">
+            <div class="Field__label"><span class="Field__titwrap"><label class="Field__tit" for="fPmoIn">PMO</label></span><p class="Input-Msg Input-Msg--help"><span class="Input-Msg__ic">{{ast-gray}}</span>담당자를 여러명 지정하실수 있습니다.</p></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmoIn" type="text" aria-haspopup="dialog" placeholder="PMO 담당자를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <div class="Chip-Group" aria-label="PMO 지정 목록"></div>
+              <div class="Sel" hidden><div class="Sel__card"><div class="Sel__chips" role="list" aria-label="선택된 구성원"></div></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="Perm-Sec Perm-Sec--mail">
+        <h2 class="Container__tit Container__tit--T3">이메일 발송 설정 (PM)</h2>
+        <div class="Input-Info">
+          <h3 class="Text-SubTit"><span class="Bullet-Dia" aria-hidden="true"></span>수신처, 참조처 설정</h3>
+          <div class="Input-Info__row">
+          <div class="Field" data-kind="single" id="fPmTo">
+            <div class="Field__label"><label class="Field__tit" for="fPmToIn">수신처</label></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmToIn" type="text" aria-haspopup="dialog" placeholder="수신처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <p class="Input-Msg Input-Msg--complete" id="fPmToMsg" hidden></p>
+            </div>
+          </div>
+          <span class="Divider-V" aria-hidden="true"></span>
+          <div class="Field" data-kind="multi" id="fPmCc">
+            <div class="Field__label"><span class="Field__titwrap"><label class="Field__tit" for="fPmCcIn">참조처</label><span class="Field__sub">(추가설정)</span></span><p class="Input-Msg Input-Msg--help"><span class="Input-Msg__ic">{{ast-gray}}</span>담당자를 여러명 지정하실수 있습니다.</p></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmCcIn" type="text" aria-haspopup="dialog" placeholder="참조처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <div class="Chip-Group" aria-label="참조처 지정 목록"></div>
+              <div class="Sel" hidden><div class="Sel__card"><div class="Sel__chips" role="list" aria-label="선택된 구성원"></div></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+      <div class="Perm-Sec Perm-Sec--mail">
+        <h2 class="Container__tit Container__tit--T3">이메일 발송 설정 (PMO)</h2>
+        <div class="Input-Info">
+          <h3 class="Text-SubTit"><span class="Bullet-Dia" aria-hidden="true"></span>수신처, 참조처 설정</h3>
+          <div class="Input-Info__row">
+          <div class="Field" data-kind="multi" id="fPmoTo">
+            <div class="Field__label"><span class="Field__titwrap"><label class="Field__tit" for="fPmoToIn">수신처</label></span></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmoToIn" type="text" aria-haspopup="dialog" placeholder="수신처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <div class="Chip-Group" aria-label="수신처 지정 목록"></div>
+              <div class="Sel" hidden><div class="Sel__card"><div class="Sel__chips" role="list" aria-label="선택된 구성원"></div></div></div>
+            </div>
+          </div>
+          <span class="Divider-V" aria-hidden="true"></span>
+          <div class="Field" data-kind="multi" id="fPmoCc">
+            <div class="Field__label"><span class="Field__titwrap"><label class="Field__tit" for="fPmoCcIn">참조처</label><span class="Field__sub">(추가설정)</span></span><p class="Input-Msg Input-Msg--help"><span class="Input-Msg__ic">{{ast-gray}}</span>담당자를 여러명 지정하실수 있습니다.</p></div>
+            <div class="Field__body">
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmoCcIn" type="text" aria-haspopup="dialog" placeholder="참조처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
+              <div class="Chip-Group" aria-label="참조처 지정 목록"></div>
+              <div class="Sel" hidden><div class="Sel__card"><div class="Sel__chips" role="list" aria-label="선택된 구성원"></div></div></div>
+            </div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

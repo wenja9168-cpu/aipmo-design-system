@@ -1001,6 +1001,11 @@
         "kind": "screen"
       },
       {
+        "id": "screens/[수행RM]/설정>권한 및 메일 설정",
+        "title": "[수행RM]설정>권한 및 메일 설정",
+        "kind": "screen"
+      },
+      {
         "id": "screens/[수행RM]/설정>단계・점검항목 설정",
         "title": "[수행RM]설정>단계・점검항목 설정",
         "kind": "screen"
@@ -1008,6 +1013,11 @@
       {
         "id": "screens/[수행RM]/설정>대표 사업기회 선정 및 통합",
         "title": "[수행RM]설정>대표 사업기회 선정 및 통합",
+        "kind": "screen"
+      },
+      {
+        "id": "screens/[수행RM]/설정>통합 프로토타입",
+        "title": "[수행RM]설정>통합 프로토타입",
         "kind": "screen"
       }
     ]

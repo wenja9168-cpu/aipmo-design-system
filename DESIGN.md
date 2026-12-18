@@ -87,6 +87,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
 - 해상도가 줄면 크기가 아니라 **여백과 배치**를 바꿉니다. 1300 미만은 최소 너비 + 가로 스크롤.
 - 패널마다 개별 그리드. 컨테이너 간 16, 내부 밀접 12 / 구분 16, Divider 14.
 - 데이터가 없는 영역은 비워두지 않고 EmptyState로 원인과 다음 행동을 알려줍니다.
+- **EmptyState 아이콘 [절대 규칙]**: 정보 자체가 없으면 `common`(Figma 6721:93646), 검색 · 조건 검색 결과가 없으면 `paper`(Figma 5800:38893). 원본 SVG만 쓰고, 아이콘 아래 문구 1줄 (2026-12-18).
 
 ## Elevation & Depth
 
@@ -107,6 +108,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
   - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
   - 편집 모드에서 쓸 수 없는 Primary 처리 버튼(재통합 등)은 비활성으로 두지 않고 숨겨, 한 영역의 Primary를 [저장] 하나로 유지합니다 (2026-12-18 · 대표 사업기회). **[관찰]**
+  - **[절대 규칙]** 버튼 글자는 박스 정가운데(잉크 상하 · 좌우 차이 0.5px 이하). 위 · 아래 padding을 같게 두고 화면별로 글자를 밀어 맞추지 않으며, 1배율 보정은 `@media (max-resolution:1.49dppx)` 안에서만 합니다 ([button.md](design-system/components/controls/button.md), 2026-12-18).
   - Radius는 Size로 정해집니다: large · medium `8R` · small `6R` · xsmall `4R`. 같은 영역의 버튼은 같은 Size로 맞춥니다.
 - **DataTable** ([data-table.md](design-system/components/data-display/data-table.md))
   - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
@@ -114,6 +116,8 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 체크박스는 여러 건을 대상으로 하는 작업(편집 · 삭제)에만 씁니다. 1건만 가능한 행동을 체크 선택에 연결하지 않습니다. **[관찰]**
   - 합계 행은 `bg-table-total` 배경과 기본 텍스트 색. 링크처럼 보이는 Primary 텍스트를 쓰지 않습니다. **[관찰]**
   - 한 셀의 Badge는 1개 원칙. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다. **[관찰]**
+  - Radio · CheckBox로 행 전체가 선택되면 `Bg/Table/Selected` 배경과 함께 셀 글자 weight를 한 단계씩 올립니다 (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 · 입력 제외, 모달 표 포함). **[관찰]**
+  - 대표 지정 핀(`Button-Pin`) Disabled: 바탕 없이 **Filled 아이콘을 `Neutral/250`**으로 연하게 둡니다. 선택 가능은 Line `Neutral/700`, 현재 대표는 Filled `Primary/500` (2026-12-18). **[관찰]**
 - **Modal** ([modal.md](design-system/components/feedback/modal.md))
   - 2줄 이내 확인은 Alert, 그 이상은 Modal. Modal 하단은 2버튼(1버튼 금지)입니다.
   - Alert는 하단 CTA가 필수입니다. 결정이 필요하면 2버튼, 안내만 하면 [확인] 1개(Alert Single)를 둡니다. X만 있는 Alert는 쓰지 않습니다.
@@ -126,12 +130,17 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 외부 보고(Monthly 등)로 값 변경이 감지된 칸은 Stroke `Red/400` + 값 옆 red dot(5×5, `Red/400`)으로 표시합니다. 점은 값 텍스트 끝에서 2, 윗선은 달력 아이콘 윗선에 맞춥니다 (Figma 34:738127). **[관찰]**
   - HTML: 입력 글자는 Input 높이 전체를 기준으로 세로 가운데 정렬합니다. 글자 줄 높이만큼의 상자를 가운데 두면 1배율 화면에서 글자가 아이콘보다 1~2px 떠 보입니다. **[관찰]**
   - 감지 칸을 사용자가 직접 수정하면 반영 상태(배너 `complete`), 원래 감지 값으로 되돌리면 감지 상태(`warning`)로 돌아갑니다 ([input.md](design-system/components/controls/input.md)). **[관찰]**
+  - 구성원 검색 Input은 Input 전체를 누르면 모달이 열립니다. **1명 지정 칸**은 Input 안에 이름(+ 바꿨으면 「변경됨」 배지)만 두고 Chip을 쓰지 않습니다. **여러 명 지정 칸**은 Input 안에 「부서 > 이름 외 N명」, 아래에 Chip 1줄 + 「N명 더보기」(누르면 모달)를 둡니다 ([input.md](design-system/components/controls/input.md) 「구성원 검색 Input」). **[관찰]**
 - **Notification** ([notification.md](design-system/components/feedback/notification.md)): 관련 영역 바로 위. 상태별 Status를 씁니다 — 변경 감지·확인 요청은 `warning`, 반영 완료는 `complete`. **[관찰]**
   - 아이콘 + 안내 문구만 있는 **단일 배너**로 씁니다. 배너 안에 버튼 · 체크박스 · 여러 건의 변경 목록을 넣지 않고(Monthly 감지의 「변경 전 → 후」 한 줄은 Figma 원본대로 허용), `Notification/Stack`은 쓰지 않습니다. 반영 · 유지 같은 행동은 배너 밖 버튼 → Modal(2버튼)로 처리합니다.
   - `complete` 아이콘은 라이브러리 원본 `Icon/Mono/Line/Alert/Check`(`Green/600`)를 씁니다. 체크 아이콘을 직접 그리지 않습니다.
   - 반영 완료 알림에는 저장 전이라는 안내(「저장하면 … 확정됩니다」)를 둡니다. 배너 안 [반영 취소] 버튼은 두지 않고, 감지된 칸을 원래 값으로 되돌리면 감지 상태로 돌아갑니다 (2026-12-18, Figma 1667:549630). **[관찰]**
   - Monthly 감지 배너: 감지는 `warning`(「…변경이 **감지**되어 적용되었습니다.」 + 변경 전 → 후), 사용자가 감지 칸을 직접 수정하면 `complete`(「…로 반영했습니다.」 + 「**저장**하면 변경 사유 입력 후 확정됩니다.」). [원본 메일 보기] · 질문 문구 · 버튼은 넣지 않습니다 (Figma 1667:549500 · 1667:549630). [현재 기준일 유지] · [원본 메일 보기] 기능은 삭제로 확정했습니다 (2026-12-18 기획 확인). **[관찰]**
 - **Header/Tab · Result Container 모서리**: 컨테이너 모서리에 붙는 요소(헤더 탭 왼쪽 버튼 영역 등)는 `Scale/radius/container`(1920 24 · 1536 16 · 1300 16)를 같이 씁니다. 고정 24를 쓰면 1536 · 1300에서 곡선이 겹칩니다. **[관찰]**
+- **헤더 우측 컨트롤**: Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼은 같은 높이(1920 36 / 1536 · 1300 32, 버튼은 정사각형)로 `--scale-header-control`이 자동 조정합니다. FloatingGuide 아이콘 버튼은 수행 단계가 활성화되어 있으면 숨깁니다 (2026-12-18). **[관찰]**
+- **ScrollBar [절대 규칙]**: 모달 · 팝업 · 표 · 목록 스크롤은 Library `Scroll`(Figma 676:8539) 모양만 씁니다 — bar 4px · radius full · Neutral/250(+Primary/400 6%), 4px 여백, **스크롤 영역(track) 선 · 배경 없음**. 임의 스크롤(thin · 다른 색 · 너비) 금지 ([utilities.md](design-system/components/layout/utilities.md), 2026-12-18).
+- **전체 스크롤 막대 미노출 [절대 규칙]**: 화면 · Result Container · 모달 전체를 넘기는 스크롤은 막대를 숨기고(스크롤 유지), 콘텐츠 상자(표 · 목록 · 입력 · 메뉴 · Chat) 스크롤에만 막대를 보입니다. 겹치면 안쪽 1개만 (2026-12-18).
+- **스크롤 내용 상자 안 crop [절대 규칙]**: 여백 · 테두리가 있는 상자 자체를 스크롤시키지 않고, 안쪽 감싼 요소만 스크롤합니다. 고정 머리글 위 · 아래 여백으로 내용이 비치면 안 됩니다 (2026-12-18).
 - **FloatingBar**: Result Container 하단 고정. 강조 수치만 Primary. 화면의 주요 결정(대표 선택 + 합계 + 실행)을 모을 때 씁니다. **[관찰]**
 - **Switch**: 즉시 적용. 별도 저장 버튼과 함께 쓰지 않습니다.
 

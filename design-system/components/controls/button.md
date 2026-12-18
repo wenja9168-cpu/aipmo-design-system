@@ -71,6 +71,23 @@
 </div>
 ```
 
+- **[절대 규칙] 텍스트 정가운데 (2026-12-18)**: 버튼 글자는 박스 정가운데에 둔다. 글자 잉크의 위 · 아래 여백과 좌 · 우 여백 차이가 **0.5px 이하**여야 한다 (모든 버튼 · 모든 화면).
+  - 세로: `display:inline-flex; align-items:center; justify-content:center`, Size 높이 토큰, **위 · 아래 padding 같게(0)**. 화면마다 padding-top · margin · transform으로 글자를 밀어 맞추지 않는다.
+  - 1배율 화면만 Pretendard 한글이 위로 뜨므로 `@media (max-resolution:1.49dppx)` 안에서만 텍스트를 1px(`--spacing-2` padding-top) 내리고 아이콘은 제자리. 2배율 이상(Retina)에는 보정을 넣지 않는다 — 한 값으로 두 배율을 맞추려 하면 수정할 때마다 한쪽이 흔들린다.
+  - 수정한 뒤에는 반드시 `scripts/qa/button_center/run.sh`(K=1 · 2)로 잉크 위치를 재서 확인한다. 1배율은 부모 위치가 소수점(px)이면 ±1px 오차가 남을 수 있어 2배율 결과를 기준으로 한다.
+
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- 한 영역에 Primary 1개. 조회 성격(이력관리 등)은 Text/Outline Assistive로 낮춥니다 (대표 사업기회 툴바).
+- 선택한 행이 있어야 하는 행동(사업기회 삭제 · 편집)은 선택 시에만 활성화합니다.
+- 편집 모드에서 쓸 수 없는 Primary 처리 버튼(재통합)은 비활성으로 두지 않고 **숨겨** [저장] 하나만 Primary로 둡니다.
+- 툴바에서 그룹이 다르면 `ButtonGroup__div`(세로 Divider)로 나눕니다 — [이력관리] | [사업기회 추가 · 추가금액 입력 · 삭제 · 편집 · 재통합].
+- 같은 영역 버튼은 같은 Size (툴바 xsmall 24 · 4R).
+- `Button/Rounded`(24 원형 · White · Neutral/150 선 · Add 10)는 Accordion/CostInfo 더보기 [+]에만 씁니다.
+- 대표 지정 핀(`Button-Pin`): 선택 가능 Line `Neutral/700` · 현재 대표 Filled `Primary/500` · Disabled는 바탕 없이 Filled `Neutral/250` ([data-table.md](../data-display/data-table.md)).
+- 헤더 탭 `Button/ArrowCircle`(+): 닫힘 `Neutral/600` · 열림(×) `Neutral/700` = 왼쪽 ‹ › 활성 색 ([header.md](../layout/header.md)).
+- 되돌릴 수 없는 확정 버튼은 「확인」이 아니라 **행동 이름**(통합 · 삭제 · 재통합)으로 씁니다 ([modal.md](../feedback/modal.md)).
+
 ## 5. 이렇게 쓰지 않는다
 
 | 반례 | 이유 | 대신 |
@@ -91,6 +108,8 @@
 - 라벨이 길어지면 버튼 크기를 늘리지 말고 문구를 줄입니다 `[확인 필요: 말줄임 허용 여부]`.
 
 ## 7. 확인 체크리스트
+
+- [ ] 버튼 글자 잉크 상하 · 좌우 차이 0.5px 이하 (`scripts/qa/button_center/run.sh`, K=2) — 절대 규칙
 
 - [ ] 영역마다 `primary`는 1개 이하인가
 - [ ] Color가 용도(§3 표)와 맞는가

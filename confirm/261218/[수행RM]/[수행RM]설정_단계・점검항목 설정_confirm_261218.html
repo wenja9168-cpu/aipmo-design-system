@@ -1,6 +1,32 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>/* (aipmoTitle) 홈에서 고른 사업기회 → 설정 Header/Tit 맞춤 */
+(() => {
+  const K = 'aipmoTitle';
+  const apply = t => { if (!t) return; const tt = document.querySelector('.htit .tt'); if (!tt) return;
+    const nu = tt.querySelector('.num'), nm = [...tt.querySelectorAll(':scope > .tx')].pop();
+    if (nu) { nu.style.display = t.no ? '' : 'none'; if (t.no) nu.querySelector('.tx').textContent = t.no; } if (nm) nm.textContent = t.name; };
+  window.aipmoSetTitle = t => { try { sessionStorage.setItem(K, JSON.stringify(t)); } catch (e) {} apply(t); if (parent !== window) parent.postMessage({aipmoTitle: t}, '*'); };
+  addEventListener('message', e => { if (e.data && e.data.aipmoTitleSet) apply(e.data.aipmoTitleSet); });
+  addEventListener('DOMContentLoaded', () => { let t = null; try { t = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {} apply(t); });
+})();
+</script>
+
+<script>/* 컨펌 낱장 연결 · 탭 이동 깜빡임 방지 (aipmoNav) — 이동 직후 첫 화면은 등장 애니메이션 · 전환 없이 그리고 Chat 상태를 이어 받음 */
+window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stringify({chat: !!document.querySelector('.chat') && !document.querySelector('.chat-off')})); } catch (e) {} };
+(() => {
+  let nav = null; try { nav = JSON.parse(sessionStorage.getItem('aipmoNav') || 'null'); sessionStorage.removeItem('aipmoNav'); } catch (e) {}
+  const st = document.createElement('style');
+  st.textContent = '@view-transition{navigation:auto}html{background:var(--bg-common-normal)}' + (nav ? 'html.nav-in *,html.nav-in *::before,html.nav-in *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' : '');
+  document.head.appendChild(st);
+  if (!nav) return;
+  const r = document.documentElement; r.classList.add('nav-in');
+  addEventListener('DOMContentLoaded', () => { if (nav.chat && window.AiPMOLayout) window.AiPMOLayout.setChat(true); });
+  addEventListener('load', () => setTimeout(() => r.classList.remove('nav-in'), 600));
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>수행RM › 설정_단계・점검항목 설정_washed_261211</title>
@@ -679,7 +705,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
    폭 286 고정(컴포넌트 규격) · 1920 36 / 1536·1300 32 (같은 모양을 32/36로 축소) · Shadow 0 10 20 rgba(15,23,42,.04) */
 .Stepper-large{position:relative;flex:none;width:286px;height:var(--size-36);--st-dur:.36s;--st-ease:cubic-bezier(.4,0,.2,1)}   /* 모양(JS)·글자·색 전환을 같은 시간·곡선으로 */
 .Stepper-large__in{position:absolute;left:0;top:0;width:286px;height:var(--size-36);transform-origin:0 0}
-@media (max-width:1919px){.Stepper-large{width:calc(286px * 32 / 36);height:var(--size-32)}.Stepper-large__in{transform:scale(calc(32 / 36))}}
+@media (max-width:1919px){.Stepper-large{width:calc(286px * 32 / 36);height:var(--size-32)}.Stepper-large__in{transform:scale(calc(32 / 36))}}:root{--scale-header-control:var(--size-36)}@media (max-width:1919px){:root{--scale-header-control:var(--size-32)}}.guide-btn,.chat-open{width:var(--scale-header-control);height:var(--scale-header-control)}.guide-btn[hidden]{display:none}
 .Stepper-large__bg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 10px 20px rgba(15,23,42,.04))}
 /* 단계별 색 (Label · Expand bg · stroke · NumCircle · 구분선/아이콘) */
 .Stepper-large [data-step="sales"]{--st-label:var(--blue-500);--st-bg:var(--primary-100);--st-stroke:var(--primary-400);--st-num:var(--primary-500);--st-sub:var(--blue-300)}
@@ -1387,6 +1413,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   /* 변경 이력 없음 — EmptyState (Figma 1326:152202 / 1326:153131) */
   .hnodata{height:208px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--size-4);padding:21px;border:var(--stroke-width) solid var(--neutral-100);border-radius:var(--radius-12);background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-5)}
   .hnodata .ic{width:var(--size-40);height:var(--size-40);display:flex;align-items:center;justify-content:center}
+  .hnodata .ic svg{display:block;width:var(--size-40);height:var(--size-40)}
   .hnodata .ic i{width:var(--size-28);height:var(--size-28);border-radius:var(--size-40);display:flex;align-items:center;justify-content:center;background:linear-gradient(var(--transparent-primary-400-2),var(--transparent-primary-400-2)),var(--primary-100)}
   .hnodata .ic svg{display:block}
   .hnodata p{margin:0;font-size:var(--font-size-b3);font-weight:500;line-height:1.5;color:var(--neutral-500);text-align:center;white-space:nowrap}
@@ -1490,7 +1517,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .ptype.ro button.mini-select:disabled .ico10{opacity:1}
 
 </style>
-</head>
+<style>/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}</style><style>/* (scrollStd) ScrollBar — [가이드 · 절대 규칙] Library Scroll (Figma QdSoU2FW4XqAOUNUerpOLv 676:8539). 모달 · 팝업 · 표 · 목록 스크롤은 이 모양만 쓴다 (임의 스크롤 금지, 2026-12-18): bar 4px · radius full · Transparent/Primary/400/6% 위 Neutral/250 · track(스크롤 영역) 선 · 배경 없음 · 주변 4px 여백. scrollbar-width · scrollbar-color(Chrome에서 쓰면 webkit 모양이 무시됨)는 Firefox 대체로만 */@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--neutral-250) transparent}}::-webkit-scrollbar{width:calc(var(--size-4) * 3);height:calc(var(--size-4) * 3)}::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent;border:0;box-shadow:none}::-webkit-scrollbar-button{display:none}::-webkit-scrollbar-thumb{border:var(--size-4) solid transparent;border-radius:var(--radius-full);background:linear-gradient(var(--transparent-primary-400-6),var(--transparent-primary-400-6)),var(--neutral-250);background-clip:padding-box}/* [가이드 · 절대 규칙] 전체 스크롤 미노출 (2026-12-18): 화면 · 컨테이너 · 모달 전체를 넘기는 스크롤은 막대를 숨긴다(스크롤은 유지). 막대는 표 · 목록 · 입력 · 메뉴처럼 콘텐츠 상자 안 스크롤에만 보인다. 상자가 겹치면 안쪽 1개만 */html,body,.lx-main,.hm-bd,.ResultContainer,.Popup,.Popup__body,.Popup__content,.Popup-Table__wrap{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar,.lx-main::-webkit-scrollbar,.hm-bd::-webkit-scrollbar,.ResultContainer::-webkit-scrollbar,.Popup::-webkit-scrollbar,.Popup__body::-webkit-scrollbar,.Popup__content::-webkit-scrollbar,.Popup-Table__wrap::-webkit-scrollbar{display:none}</style></head>
 <body>
 <div class="app chat-off">
 <!-- ===== [고정] LNB ===== -->
@@ -1930,7 +1957,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   /* 수행RM 화면(처음 연 단계가 수행)이면 Stepper 고정 · 사전RM 케이스(?stepper=sales|bid|contract)는 단계 전환 가능 */
   const LOCK = (new URLSearchParams(location.search).get('stepper') || 'exec') === 'exec';
   const setStepper = c => { const a = CASES.indexOf(c); if (a < 0) return; st.dataset.stepper = c;
-    setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));   /* 수행 단계는 Header/Tab 미노출 */
+    setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on')); document.querySelectorAll('.guide-btn').forEach(g => { g.hidden = c === 'exec'; });   /* 수행 단계는 Header/Tab 미노출 */
     /* 쌓임 순서: 펼쳐진 단계가 맨 위(고유 컬러 stroke가 가려지지 않게) · 나머지는 앞 단계가 위(영업 › 입찰 › 계약 › 수행) */
     const layer = shapes[a].parentNode; for (let i = N - 1; i >= 0; i--) if (i !== a) layer.appendChild(shapes[i]); layer.appendChild(shapes[a]);
     items.forEach((b, i) => { const s = i < a ? 'done' : i === a ? 'active' : 'pending'; b.dataset.state = s; shapes[i].dataset.state = s;
@@ -3390,7 +3417,8 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   }
   function rsnCancel(){ const h = hs.edit; hs.edit = null; histRender(); const e = $(`#histList [data-rsnedit="${hist.indexOf(h)}"]`); if (e) e.focus(); }
   /* EmptyState (Figma 1326:153131) — 변경 이력 · 설정 확정 공통 */
-  const noDataHTML = t => `<div class="hnodata" role="status"><span class="ic"><i><svg width="12.6" height="2.2" viewBox="0 0 12.6 2.2" fill="none" aria-hidden="true"><circle cx="1.1" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/><circle cx="6.3" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/><circle cx="11.5" cy="1.1" r="1.1" style="fill:var(--neutral-350)"/></svg></i></span><p>${t}</p></div>`;
+  // [가이드 · 절대 규칙] 정보 자체가 없음 → EmptyState common 아이콘 원본 (Figma 6721:93646)
+  const noDataHTML = t => `<div class="hnodata" role="status"><span class="ic"><svg class="es-common" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 20C6 12.268 12.268 6 20 6C27.732 6 34 12.268 34 20C34 27.732 27.732 34 20 34C12.268 34 6 27.732 6 20Z" fill="#E0E7FF"/><path d="M6 20C6 12.268 12.268 6 20 6C27.732 6 34 12.268 34 20C34 27.732 27.732 34 20 34C12.268 34 6 27.732 6 20Z" fill="#6684FF" fill-opacity="0.02"/><circle cx="14.8" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="14.8" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/><circle cx="19.9999" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="19.9999" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/><circle cx="25.2" cy="19.9999" r="1.1" fill="#ABB1BB"/><circle cx="25.2" cy="19.9999" r="1.1" fill="#6684FF" fill-opacity="0.08"/></svg></span><p>${t}</p></div>`;
   function histRender(){
     histPendRender();
     $('#histTabs').innerHTML = HT_TABS.map(([k,l]) => `<button type="button" class="htab ${hs.tab===k?'on':''}" role="tab" aria-selected="${hs.tab===k}" data-htab="${k}">${l}</button>`).join('');
@@ -3549,19 +3577,19 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 <script>
 /* 컨펌 파일 간 설정 탭 이동 (261218) — 같은 폴더의 컨펌 파일로 연결. 화면 디자인은 바꾸지 않음 */
 (() => {
-  const MAP = {'단계・점검항목 설정': "[수행RM]설정_단계・점검항목 설정_confirm_261218.html", 'PM Monthly / 직책자 Dashboard 설정': "[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218.html", '대표 사업기회 선정 및 통합': "[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html"};
+  const MAP = {'권한 및 메일 설정': "[수행RM]설정_권한 및 메일 설정_confirm_261218.html", '단계・점검항목 설정': "[수행RM]설정_단계・점검항목 설정_confirm_261218.html", 'PM Monthly / 직책자 Dashboard 설정': "[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218.html", '대표 사업기회 선정 및 통합': "[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html"};
   const SEL = '.Tab[aria-label="설정 탭"] [role="tab"], .ptabs > span';
   const st = document.createElement('style'); st.textContent = '.ptabs > span{cursor:pointer}'; document.head.appendChild(st);
   document.addEventListener('click', e => {
     const t = e.target.closest(SEL); if (!t) return;
     const href = MAP[t.textContent.trim()]; if (!href) return;
     if (t.classList.contains('is-on') || t.classList.contains('on')) return;
-    e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI(href);
+    e.preventDefault(); e.stopImmediatePropagation(); aipmoNavMark(); location.href = encodeURI(href);
   }, true);
   /* 뒤로 버튼 → 홈 (프로토타입): 대표 사업기회 컨펌 파일의 홈 화면으로 이동 */
   document.addEventListener('click', e => {
     if (!e.target.closest('.Button-Back, button.bk')) return;
-    e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI("[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html") + '?view=home';
+    e.preventDefault(); e.stopImmediatePropagation(); aipmoNavMark(); location.href = encodeURI("[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html") + '?view=home';
   }, true);
 })();
 </script>

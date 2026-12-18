@@ -167,6 +167,13 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 .Stepper-large{position:relative;flex:none;width:286px;height:var(--size-36);--st-dur:.36s;--st-ease:cubic-bezier(.4,0,.2,1)}   /* 모양(JS)·글자·색 전환을 같은 시간·곡선으로 */
 .Stepper-large__in{position:absolute;left:0;top:0;width:286px;height:var(--size-36);transform-origin:0 0}
 @media (max-width:1919px){.Stepper-large{width:calc(286px * 32 / 36);height:var(--size-32)}.Stepper-large__in{transform:scale(calc(32 / 36))}}
+/* 헤더 우측 컨트롤 높이 자동 맞춤 (2026-12-18): Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼은 같은 높이
+   --scale-header-control = 1920 36 / 1536 · 1300 32 (Stepper 높이와 같은 구간). 버튼은 정사각형, 안 아이콘 크기는 그대로 */
+:root{--scale-header-control:var(--size-36)}
+@media (max-width:1919px){:root{--scale-header-control:var(--size-32)}}
+.guide-btn,.chat-open{width:var(--scale-header-control);height:var(--scale-header-control)}
+/* FloatingGuide 아이콘 버튼: 수행(exec) 단계가 활성화되어 있으면 미노출 (2026-12-18) */
+.guide-btn[hidden]{display:none}
 .Stepper-large__bg{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 10px 20px rgba(15,23,42,.04))}
 /* 단계별 색 (Label · Expand bg · stroke · NumCircle · 구분선/아이콘) */
 .Stepper-large [data-step="sales"]{--st-label:var(--blue-500);--st-bg:var(--primary-100);--st-stroke:var(--primary-400);--st-num:var(--primary-500);--st-sub:var(--blue-300)}
@@ -257,6 +264,7 @@ CASE_JS = r'''<script>
   const LOCK = (new URLSearchParams(location.search).get('stepper') || 'exec') === 'exec';
   const setStepper = c => { const a = CASES.indexOf(c); if (a < 0) return; st.dataset.stepper = c;
     setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));   /* 수행 단계는 Header/Tab 미노출 */
+    document.querySelectorAll('.guide-btn').forEach(g => { g.hidden = c === 'exec'; });   /* 수행 단계 활성 시 FloatingGuide 아이콘 버튼 미노출 */
     /* 쌓임 순서: 펼쳐진 단계가 맨 위(고유 컬러 stroke가 가려지지 않게) · 나머지는 앞 단계가 위(영업 › 입찰 › 계약 › 수행) */
     const layer = shapes[a].parentNode; for (let i = N - 1; i >= 0; i--) if (i !== a) layer.appendChild(shapes[i]); layer.appendChild(shapes[a]);
     items.forEach((b, i) => { const s = i < a ? 'done' : i === a ? 'active' : 'pending'; b.dataset.state = s; shapes[i].dataset.state = s;

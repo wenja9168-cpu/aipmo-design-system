@@ -5,11 +5,15 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+상세를 접어 두는 정보(사업기회 정보 · 비용 정보 Accordion/CostInfo)에 씁니다. **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 
-`[확인 필요]`
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- `Accordion/CostInfo` [+] 더보기는 `Button/Rounded` — 24 원형 · White · 1 Neutral/150 · Radius 24R · `Icon/Mono/Line/Special/Add` 10 (Figma 2278:268915 · 13897:88427, 대표 사업기회).
+- 펼친 내용 안 금액은 우측 정렬, 단위는 영역 단위로 한 번만 표기합니다 (DESIGN.md Typography).
+
 
 ## 3. HTML
 

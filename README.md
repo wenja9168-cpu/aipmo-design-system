@@ -34,10 +34,14 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 - 기준 해상도 **1920**, 브레이크포인트 **1536 / 1300**. 크기를 줄이지 않고 **여백과 배치**를 바꿉니다 (버튼 · 입력필드 · 카드 크기는 모든 폭에서 동일).
 - **1300 미만은 압축하지 않습니다.** 최소 너비 고정 + 가로 스크롤.
 - 축소 순서: 좌우 여백 → LNB 축소 → 그리드 재배치 → 테이블 컬럼 정리 → 최소 너비 + 가로 스크롤.
+- **[절대 규칙] 스크롤바는 Library `Scroll`만**: bar 4px · radius full · Neutral/250, 4px 여백, 스크롤 영역(track) 선 · 배경 없음. 임의 스크롤 금지 (모달 포함).
+- **[절대 규칙] 전체 스크롤 막대는 숨김**: 화면 · Result Container · 모달 전체 스크롤은 막대 미노출(스크롤은 유지), 막대는 표 · 목록 · 입력 등 콘텐츠 상자 스크롤에만, 겹치면 안쪽 1개만.
+- **[절대 규칙] 스크롤 내용은 상자 안에서 crop**: 여백 · 테두리 상자는 `overflow:hidden`, 안쪽 감싼 요소만 스크롤 (모달 표 · 목록 포함).
 - 컨테이너: Radius `12R` · Padding 16 · Gap 16. 컨테이너 간 16, Divider 상·하 14.
 - Chat Open 시 LNB · Result · Drag · Chat 사이 **8px**.
 - **LNB는 해상도별 커스텀 컴포넌트**입니다. 1920 · 1536 · 1300마다 디자인이 따로 정의되어 있으니 해당 해상도의 `Lnb` 변형을 그대로 씁니다 (1300은 사업기회 관리가 세로 목록). 패널 배경은 쓰지 않습니다.
 - 데이터가 없으면 **반드시 EmptyState**. Result Container · Content 안에서는 높이 **200px 고정**.
+- **[절대 규칙] EmptyState 아이콘**: 정보 자체가 없음 → `common`(원 + 점), 검색 · 조건 검색 결과 없음 → `paper`(문서). Figma 원본 SVG만, 아이콘 아래 문구 1줄.
 
 ## 4. 컴포넌트 · [§3 Component](docs/DESIGN_LIBRARY.md#3-component) · [§4.3 Controls](docs/DESIGN_LIBRARY.md#43-controls) · [§4.4 Navigation](docs/DESIGN_LIBRARY.md#44-navigation) · [§4.5 DataDisplay](docs/DESIGN_LIBRARY.md#45-datadisplay)
 
@@ -48,6 +52,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 
 **Button**
 - 한 영역에 **Primary 버튼은 1개**.
+- **[절대 규칙] 텍스트 정가운데**: 글자 잉크 상하 · 좌우 차이 0.5px 이하. 위 · 아래 padding 같게, 화면별로 밀어 맞추기 금지 (1배율 보정만 미디어쿼리).
 - Radius는 Size별로 고정: large · medium **8R** · small **6R** · xsmall **4R**.
 - 색은 용도대로만: Primary 주요 액션 · Submit 긍정적 확정 · Danger 되돌릴 수 없는 액션 · Alternative 동등한 선택지 · Assistive/Text 보조.
 
@@ -66,6 +71,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 **DataTable**
 - 데이터가 없으면 EmptyState를 함께 둡니다 (빈 테이블만 남기지 않음).
 - 행 상태는 `Bg/Table/*` 토큰으로 표현합니다.
+- Radio · CheckBox로 행이 선택되면 배경 `Bg/Table/Selected` + 셀 글자 weight **한 단계 ↑** (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 제외).
 - 테이블 하단 Pagination은 **Number** 타입 (Dot 사용 금지).
 
 **Stepper**

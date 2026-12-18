@@ -5,11 +5,30 @@
 
 ## 1. 언제 쓰는가
 
-`[확인 필요]` — `DESIGN_LIBRARY.md` 해당 절과 디자인 검토 후 작성합니다.
+Tag: 분류 · 단계 · 수치 요약(대표 · 수행RM · N개 사업기회). Badge: 상태 변화 표시(변경됨). Chip: 고른 항목 표시(선택된 구성원 · 전체 사업기회). **[관찰]** (screens/[수행RM] 확정 화면 기준, 2026-12-18)
 
 ## 2. 규칙
 
-`[확인 필요]`
+### 확정 화면 기준 사용 규칙 (screens/[수행RM] 설정 4화면 · 2026-12-18) [관찰]
+
+- 태그 · 배지는 메인 타이틀보다 작게.
+- 한 셀 Badge 1개. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다.
+- 「대표」 Tag = `Tag--primary-400-solid` — 대표 행 이름 앞 · 홈 헤더탭 대표 탭 · 전체 사업기회 칩. 종속 사업기회에는 Tag를 붙이지 않습니다.
+- 단계 Tag(「수행RM」 등)는 Orange 50 바탕 · 이름 앞.
+- 상태 수치 Tag: 「N개 사업기회」 blue-50 solid · 「미반영 변경 N건」 red-50 solid (통합 정보 제목 옆).
+
+### [관찰] Badge/Changed — 「변경됨」 (2026-12-18 등록)
+
+| 항목 | 내용 |
+|---|---|
+| Figma | Design Library `Badge/Changed` [13903:104342](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13903-104342) · key `b713337d3faf09bd61f466f01cf8278289f4070e` |
+| 구성 | `Badge` small · solid · blue 인스턴스 + Prefix `Icon/Mono/Filled/Complete`(8) + 문구 「변경됨」 (Detach 없음) |
+| 언제 | 1명만 지정하는 담당자 칸(PM · 수신처 등)에서 저장된 값과 다른 사람으로 바꿨을 때, 바뀐 값 옆에 1개만 붙인다. 완료 메시지(「A→B으로 변경되었습니다.」)와 함께 쓴다 |
+| 쓰지 않는 곳 | 여러 명을 지정하는 칸(추가 · 삭제는 칩으로 보임) · 테이블 셀 상태 표시(Tag/Status 사용) |
+| HTML | `.Badge-Changed` = 4/8 · `radius-full` · 배경 `--blue-50` · 글자 · 아이콘 `--blue-600` · C1-Medium. 라이브러리 Badge blue 배경은 원본이 변수 미연결(#E0EDFF)이라 가장 가까운 `--blue-50`을 씀 |
+| 화면 | 수행RM 설정 › 권한 및 메일 설정 (Figma 18:490398) |
+
+- **Chip — 구성원 선택 결과**: 1명 지정 칸은 Chip 없이 Input 안에 값, 여러 명 지정 칸은 Input 안 「부서 > 이름 외 N명」 + 아래 Chip 1줄 + 「N명 더보기」(→ 모달). 자세한 규칙은 [input.md](../controls/input.md) 「구성원 검색 Input」 (2026-12-18). **[관찰]**
 
 ## 3. HTML
 

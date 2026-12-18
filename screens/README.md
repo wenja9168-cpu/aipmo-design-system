@@ -47,6 +47,7 @@
    - 끝나면 두 폴더(저장소 `confirm/YYMMDD/`, 다운로드)를 Finder 창으로 엽니다.
    - 컨펌 파일에는 설계검토 표기([디자인 추가 필요] · [설계 S#] · [설계와 다름])를 붙입니다: `export_confirm.py "<화면>" --from <작업본.html>`. 같은 폴더의 컨펌 파일끼리 설정 탭 · 뒤로(<) 버튼(→ 홈)을 연결합니다 ([docs/WORK_RULES.md](../docs/WORK_RULES.md) §8, 2026-12-18).
 6. **최종 확정 → 저장 화면**: 디자인이 최종 확정되면 표기와 컨펌 연결 스크립트를 뺀 디자인 html만 `screens/`에 넣습니다: `python3 scripts/finalize_screen.py <작업본.html> "<화면>"`(미리 확인) → 사용자 확인 → `--write`. 이어서 `_meta` history · 갱신일, `sync_screens.py` · `build_site.py` (2026-12-18).
+   - 여러 화면을 묶은 **통합 프로토타입**은 `python3 scripts/combine_confirm.py YYMMDD --final`로 표기만 빼고 설정 탭 · 뒤로 이동은 그대로 둔 확정본을 `screens/[수행RM]/설정>통합 프로토타입.html`에 넣습니다 (2026-12-18).
    - 내보내기 전에 인라인 검사를 하고, 외부 참조가 있으면 내보내지 않습니다. 내보낸 뒤 인터넷을 막은 상태로 열어 폰트 · 오류를 확인합니다.
 
 ## 이어 붙이기 (전체 프로토타입)

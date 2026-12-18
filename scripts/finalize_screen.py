@@ -18,7 +18,7 @@ from check_inline import check  # noqa: E402
 from screens_lib import all_screens  # noqa: E402
 
 HIDE = '<style>/* 컨펌본: 검토용 표기(디자인 추가 필요 · 프로토타입 이동 패널) 숨김 — 디자인 아님 */.Need-Panel,.Need-Design{display:none!important}</style>'
-DROP = ('const SPECS', '컨펌 파일 간 설정 탭 이동', 'aipmoProtoHome')
+DROP = ('const SPECS', '컨펌 파일 간 설정 탭 이동', 'aipmoProtoHome', '(aipmoNav)', '(aipmoTitle)')   # aipmoTitle: 낱장 간 헤더 제목 이어 받기(컨펌 연결용)
 
 
 def clean(s):
@@ -28,9 +28,15 @@ def clean(s):
             out.append(s[i:m.start()]); i = m.end(); n += 1
     out.append(s[i:]); s = ''.join(out)
     s = re.sub(r'\n{3,}(</body>)', r'\n\n\1', s)   # 뺀 스크립트 자리의 빈 줄 정리
-    if '.Need-Panel,.Need-Design{display:none!important}' not in s:
+    if ('Need-Panel' in s or 'Need-Design' in s) and '.Need-Panel,.Need-Design{display:none!important}' not in s:
         s = s.replace('</head>', HIDE + '\n</head>', 1)
     return s, n
+
+
+def same(a, b):
+    """빈 줄만 다르면 같은 디자인으로 본다."""
+    norm = lambda x: [l for l in x.splitlines() if l.strip()]
+    return norm(a) == norm(b)
 
 
 def main():
@@ -55,7 +61,7 @@ def main():
     t = re.search(r'<title>.*?</title>', old)
     if t:   # 저장 화면의 <title>은 유지
         s = re.sub(r'<title>.*?</title>', lambda m: t.group(0), s, count=1)
-    print(f'표기 스크립트 {n}개 제거 · {len(s)//1024:,} KB · 저장 화면과 {"같음" if s == old else "다름"} → {os.path.relpath(dst, ROOT)}')
+    print(f'표기 스크립트 {n}개 제거 · {len(s)//1024:,} KB · 저장 화면과 {"같음" if s == old else ("같음 (빈 줄만 다름)" if same(s, old) else "다름")} → {os.path.relpath(dst, ROOT)}')
     if '--write' in sys.argv:
         open(dst, 'w', encoding='utf-8').write(s)
         print('✓ 저장했어요. _meta history · 갱신일을 적고 sync_screens.py · build_site.py 를 실행하세요.')

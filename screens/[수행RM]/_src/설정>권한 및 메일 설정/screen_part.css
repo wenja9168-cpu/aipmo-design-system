@@ -1,0 +1,266 @@
+/* 설정 › 권한 및 메일 설정 — Figma DATKVnRygrMzvAE8HXMabn 18:490398 (2026-12-18)
+   값은 모두 tokens.css 변수. 헤더 · 탭 · Container · List는 PM Monthly 화면과 같은 부품 */
+:root{
+  --tab-underline-weight:calc(var(--stroke-width) * 2);
+}
+.Content{display:flex;flex-direction:column;gap:var(--spacing-8)}
+.Content__header{display:flex;flex-direction:column;gap:var(--spacing-8)}
+/* Header/Tab 미노출은 템플릿이 처리 (Stepper=수행 → data-htab="off") */
+.is-primary{color:var(--fg-primary-normal)}.is-error{color:var(--fg-status-error)}
+
+/* Text/Tit (Page) */
+.Text-Tit{display:flex;align-items:center;gap:var(--spacing-4)}
+/* Button/Back (20 · Icon/Arrow/Horizontal 12 · Neutral/700) */
+.Button-Back{display:inline-flex;align-items:center;justify-content:center;width:var(--size-20);height:var(--size-20);padding:0;border:0;border-radius:var(--radius-4);background:none;color:var(--neutral-700)}
+.Button-Back svg{width:var(--size-8);height:var(--size-12)}
+.Button-Back:hover{background:var(--bg-button-assistive-hover)}
+.Text-Tit h1{margin:0;font-size:var(--font-size-t1);line-height:var(--line-height-t1);font-weight:700;color:var(--fg-label-normal)}
+[class*="Button--"]:focus-visible,.Tab-Item-Underline:focus-visible,.Tab-Item-Square:focus-visible,.ToggleSwitch:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+
+svg{shape-rendering:geometricPrecision}
+/* Tab — underline-M · Tab/Item/Underline (medium) */
+.Tab--underline-M{display:flex;border-bottom:var(--stroke-width) solid var(--neutral-200)}
+.Tab-Item-Underline{display:inline-flex;align-items:center;gap:var(--spacing-4);padding:var(--spacing-8) var(--spacing-8) calc(var(--spacing-12) - var(--tab-underline-weight));margin-bottom:calc(var(--stroke-width) * -1);
+  border:0;border-bottom:var(--tab-underline-weight) solid transparent;background:none;
+  font-size:var(--font-size-t4);line-height:var(--line-height-t4);font-weight:600;color:var(--neutral-400)}
+.Tab-Item-Underline:hover:not(.is-on){color:var(--fg-label-alternative)}
+.Tab-Item-Underline.is-on{color:var(--primary-500);border-bottom-color:var(--primary-500)}
+/* Container (In) */
+.Container{display:flex;gap:var(--spacing-12);padding:var(--spacing-16);border:var(--stroke-width) solid var(--stroke-brand-primary);border-radius:var(--radius-12)}
+.Container--col{flex-direction:column}
+.Container__tit{margin:0;font-size:var(--font-size-t4);line-height:var(--line-height-t4);font-weight:700;color:var(--fg-label-normal)}
+.Container__tit--T3{font-size:var(--font-size-t3);line-height:var(--line-height-t3)}
+.Container--setting{align-items:center;gap:var(--spacing-24);padding:var(--spacing-10) var(--spacing-16);background:var(--common-100);border-color:var(--primary-100)}
+.Container__titrow{display:flex;align-items:center;gap:var(--spacing-16)}
+.Container__titgroup{display:flex;align-items:center;gap:var(--spacing-2)}
+.Icon-Box{display:inline-flex;align-items:center;justify-content:center;width:var(--size-20);height:var(--size-20);color:var(--neutral-600)}
+.Icon-Box svg{width:var(--size-14);height:var(--size-14)}
+/* List (Bullet small dot + Table/Item/text B4-Medium Assistive01) */
+.List{margin:0;padding:0;list-style:none}
+.List__li{display:flex;align-items:center;gap:var(--spacing-4);font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:500;color:var(--fg-label-assistive01)}
+.Bullet--small-dot{flex:none;width:var(--size-2);height:var(--size-2);border-radius:var(--radius-full);background:var(--neutral-500)}
+
+/* Result Container 안쪽 여백 — 다른 설정 화면과 같음 (1920 16/24/24 · 1536 · 1300은 16) → 탭 이동 시 흔들림 없음 */
+#resultContainer.ResultContainer{padding:var(--spacing-16) var(--spacing-24) var(--spacing-24)}
+@media (max-width:1919px){#resultContainer.ResultContainer{padding:var(--spacing-16)}}
+
+/* Container (content · Figma 18:490799): 흰 배경 · Primary/100 선 · 12R · 안쪽 16 · 섹션 간격 16 */
+.Container--perm{gap:var(--spacing-16);background:var(--common-100);border-color:var(--primary-100)}
+.Perm-Sec{display:flex;flex-direction:column;gap:var(--spacing-12)}
+.Perm-Sec--mail{gap:var(--spacing-8)}
+.Container__titrow--top{align-items:flex-start}
+.Container--perm .List__li{align-items:flex-start;font-weight:400}
+.Container--perm .List__li .Bullet--small-dot{margin-top:calc(var(--spacing-8) + var(--stroke-width))}
+.Container--perm .List__li b{font-weight:500}
+
+/* Input/Info (Figma 18:490803): Bg/Common/Normal · 8R · 12/16 · gap 8 */
+.Input-Info{display:flex;flex-direction:column;gap:var(--spacing-8);padding:var(--spacing-12) var(--spacing-16);border-radius:var(--radius-8);background:var(--bg-common-normal)}
+.Input-Info__row{display:flex;align-items:stretch;gap:var(--spacing-16)}
+/* Text/SubTit — Bullet/Dia + T4-Semibold Strong (+ 필수 asterisk 8) */
+.Text-SubTit{display:flex;align-items:center;gap:var(--spacing-4);margin:0;font-size:var(--font-size-t4);line-height:var(--line-height-t4);font-weight:600;color:var(--fg-label-strong)}
+.Bullet-Dia{flex:none;width:var(--size-4);height:var(--size-4);margin:0 calc(var(--stroke-width) * 0.83);border-radius:var(--stroke-width);background:var(--neutral-350);transform:rotate(45deg)}
+.Text-SubTit__req{display:inline-flex;align-self:flex-start;padding-top:var(--spacing-2);margin-left:calc(var(--spacing-4) * -1)}
+.Text-SubTit__req svg{display:block;width:var(--size-8);height:var(--size-8)}
+/* Divider (세로 · Stroke/Neutral/Assistive) */
+.Divider-V{flex:none;width:var(--stroke-width);background:var(--stroke-neutral-assistive)}
+
+/* Field: label 행(T5-Semibold + 도움말) · Input 40 · 메시지/Chip */
+.Field{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--spacing-6)}
+.Field__label{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8);min-height:var(--size-18)}
+.Field__titwrap{display:inline-flex;align-items:center;gap:var(--spacing-2);white-space:nowrap}
+.Field__tit{font-size:var(--font-size-t5);line-height:var(--line-height-t5);font-weight:600;color:var(--fg-label-normal)}
+.Field__sub{font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:500;color:var(--fg-label-alternative)}
+.Field__body{display:flex;flex-direction:column;gap:var(--spacing-4)}
+/* Input/ValidationMessage (medium) — help: 회색 asterisk 6 · C1 Assistive01 / complete: C1 Success */
+.Input-Msg{display:flex;align-items:center;gap:var(--spacing-2);margin:0;font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:400;white-space:nowrap}
+.Input-Msg--help{color:var(--fg-label-assistive01)}
+.Input-Msg--complete{color:var(--fg-status-success)}
+.Input-Msg__ic{display:inline-flex}
+.Input-Msg__ic svg{display:block;width:var(--size-6);height:var(--size-6)}
+/* Input (medium 40 · Bg/Control/Normal · Stroke/Control/Normal · 8R · 8/14) */
+.Input{display:flex;align-items:center;gap:var(--spacing-8);height:var(--size-40);padding:var(--spacing-8) var(--spacing-14);border:var(--stroke-width) solid var(--stroke-control-normal);border-radius:var(--radius-8);background:var(--bg-control-normal);box-sizing:border-box}
+.Input:focus-within{border-color:var(--stroke-control-active)}
+.Input__chosen{display:inline-flex;align-items:center;gap:var(--spacing-6);flex:0 1 auto;min-width:0}
+.Input__chosen:empty{display:none}
+.Input__value{font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--fg-label-neutral)}
+.Input__field{flex:1;min-width:0;height:100%;padding:0;border:0;outline:0;background:none;font:inherit;font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:400;color:var(--fg-label-neutral)}
+.Input__field::placeholder{color:var(--fg-label-assistive03)}
+.Input.has-value .Input__field::placeholder{color:transparent}
+.Input__suffix{padding:0;border:0;background:none;cursor:pointer;border-radius:var(--radius-4);display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-12);height:var(--size-12);color:var(--neutral-600)}
+.Input__suffix svg{display:block;width:var(--size-12);height:var(--size-12);overflow:visible}
+
+/* Badge/Changed (Design Library 13903:104342 · 2026-12-18 등록) = Badge small · solid · blue + Prefix Icon/Mono/Filled/Complete 8 + 「변경됨」
+   배경: 라이브러리 Badge blue와 같은 Blue/50 계열 (Figma 원본 #E0EDFF는 변수 미연결 → 가장 가까운 토큰 --blue-50) */
+.Badge-Changed{display:inline-flex;align-items:center;gap:var(--spacing-2);padding:var(--spacing-4) var(--spacing-8);border-radius:var(--radius-full);background:var(--blue-50);color:var(--blue-600);
+  font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:500;white-space:nowrap}
+.Badge-Changed__ic{display:inline-flex}
+.Badge-Changed__ic svg{display:block;width:var(--size-8);height:var(--size-8)}
+
+/* Chip (Design Library Chip 1185:1160): Primary/50 · Primary/300 선 · 6R · 4/8 · gap 4 · C2-Semibold Primary/500 · close 10 */
+.Chip-Group{display:flex;flex-wrap:wrap;gap:var(--spacing-4)}
+.Chip-Group:empty{display:none}
+.Chip{display:inline-flex;align-items:center;gap:var(--spacing-4);padding:calc(var(--spacing-4) - var(--stroke-width)) calc(var(--spacing-8) - var(--stroke-width));border:var(--stroke-width) solid var(--primary-300);border-radius:var(--radius-6);background:var(--primary-50)}
+.Chip__tx{font-size:var(--font-size-c2);line-height:var(--line-height-c2);font-weight:600;color:var(--primary-500);min-height:var(--size-18);display:inline-flex;align-items:center}
+.Chip__close{display:inline-flex;align-items:center;justify-content:center;width:var(--size-10);height:var(--size-10);padding:0;border:0;background:none;color:var(--primary-500);cursor:pointer}
+.Chip__close svg{display:block;width:var(--size-10);height:var(--size-10)}
+.Chip__close:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:var(--radius-4)}
+
+/* 1명 필드 filled (Figma 18:490812): 인풋 안에 값(B3-Medium) + [변경됨] 배지, gap 6 · 칩 없음 */
+.Input__value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ===== 구성원 선택 모달 (Figma 913:622417 · 복수 903:615668 / 단일 903:619345) =====
+   Popup 1200 · 20R · Shadow 없음(딤) · Header Bg/Popup/Header · 하단 Button/Actions 2버튼 */
+.Dimmed{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:var(--bg-common-dimmed)}
+.Dimmed[hidden]{display:none}
+.Popup{--popup-xlarge:calc(var(--size-80) * 15);position:relative;display:flex;flex-direction:column;width:var(--popup-xlarge);height:calc(var(--size-80) * 9 + var(--size-40));max-height:calc(100vh - var(--size-40));background:var(--common-100);border-radius:var(--radius-20);overflow:hidden;text-align:left}
+.Popup-Header{display:flex;align-items:center;gap:var(--spacing-8);padding:var(--spacing-16) var(--spacing-20) var(--spacing-10);background:var(--bg-popup-header);border-bottom:var(--stroke-width) solid var(--stroke-neutral-assistive);flex:none}
+.Popup-Header__tit{flex:1;margin:0;font-size:var(--font-size-t2);line-height:var(--line-height-t2);font-weight:700;color:var(--fg-primary-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.Popup__x{display:inline-flex;align-items:center;justify-content:center;width:var(--size-24);height:var(--size-24);padding:0;border:0;border-radius:var(--radius-4);background:none;color:var(--neutral-500);cursor:pointer}
+.Popup__x svg{display:block;width:var(--size-24);height:var(--size-24)}
+.Popup__body{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--spacing-12);padding:var(--spacing-16) var(--spacing-20) var(--spacing-20)}
+.Popup-Bottom{flex:none;display:flex;justify-content:center;gap:var(--spacing-8);padding:var(--spacing-10) var(--spacing-20) var(--spacing-16);border-top:var(--stroke-width) solid var(--stroke-neutral-assistive)}
+.Button--outline-assistive-large,.Button--solid-primary-large{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--size-80) * 2 + var(--size-4) + var(--stroke-width));height:var(--size-48);padding:var(--spacing-12) var(--spacing-16);border-radius:var(--radius-8);
+  font-size:var(--font-size-b2);line-height:var(--line-height-b2);font-weight:600;cursor:pointer}
+.Button--outline-assistive-large{border:var(--stroke-width) solid var(--stroke-button-assistive);background:var(--bg-button-assistive);color:var(--fg-label-neutral)}
+.Button--outline-assistive-large:hover{background:var(--bg-button-assistive-hover)}
+.Button--solid-primary-large{border:var(--stroke-width) solid var(--stroke-button-primary);background:var(--bg-button-primary);color:var(--fg-label-inverse)}
+.Button--solid-primary-large:hover{background:var(--bg-button-primary-hover)}
+.Popup [class*="Button--"]:focus-visible,.Popup__x:focus-visible,.Input__suffix:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+
+/* Input/Search (1704:338330): 40 · 8R · Filter SelectBox 148 + 입력 B2 + 검색 16 */
+.Search{display:flex;align-items:center;gap:var(--spacing-6);height:var(--size-40);border:var(--stroke-width) solid var(--stroke-control-normal);border-radius:var(--radius-8);background:var(--bg-control-normal);flex:none}
+.Search:focus-within{border-color:var(--stroke-control-active)}
+/* 검색 범위 SelectBox — Design Library SelectBox Size=medium (2753:9063) · Item/TriggerMedium · Item/MenuMedium
+   펼침(Expand): 트리거와 메뉴가 한 박스로 늘어남 — Common/100 · Neutral/150 선 · 8R · 그림자 sha01(가이드 §2.5: SelectBox)
+   메뉴 최대 높이 164 · 아래 여백 4 / 항목 36: 8·14 · B3-Regular Neutral/700 · Active = 안쪽 4·2 여백 Primary/50 4R + SemiBold */
+.Search__filter{position:relative;flex:none;align-self:stretch;width:calc(var(--size-80) + var(--size-48) + var(--size-20))}
+.Search__select{position:absolute;z-index:5;top:calc(var(--stroke-width) * -1);left:calc(var(--stroke-width) * -1);width:calc(100% + var(--stroke-width) * 2);
+  border:var(--stroke-width) solid transparent;border-radius:var(--radius-8);background:transparent}
+.Search__select:has(.Search__menu:not([hidden])){border-color:var(--neutral-150);background:var(--common-100);box-shadow:var(--sha01)}
+.Search__trigger{display:flex;align-items:center;gap:var(--spacing-6);width:100%;height:calc(var(--size-40) - var(--stroke-width) * 2);padding:var(--spacing-8) var(--spacing-14);border:0;border-radius:var(--radius-6);background:none;cursor:pointer;
+  font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--neutral-700);text-align:left}
+.Search__trigger span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.Search__trigger svg{flex:none;width:var(--size-12);height:var(--size-12);color:var(--neutral-600);transition:transform .15s}
+.Search__trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.Search__menu{display:flex;flex-direction:column;max-height:calc(var(--size-80) * 2 + var(--size-4));overflow-y:auto;padding:0 0 var(--spacing-4);scrollbar-width:none}
+.Search__menu::-webkit-scrollbar{display:none}
+.Search__menu[hidden]{display:none}
+.Search__opt{position:relative;flex:none;display:flex;align-items:center;height:var(--size-36);padding:var(--spacing-8) var(--spacing-14);border:0;background:none;text-align:left;cursor:pointer;
+  font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:400;color:var(--neutral-700);white-space:nowrap}
+.Search__opt::before{content:"";position:absolute;inset:var(--spacing-2) var(--spacing-4);border-radius:var(--radius-4);background:transparent;z-index:-1}
+.Search__opt{isolation:isolate}
+.Search__opt:hover::before,.Search__opt:focus-visible::before,.Search__opt[aria-selected="true"]::before{background:var(--primary-50)}
+.Search__opt[aria-selected="true"]{font-weight:600}
+.Search__opt:focus-visible{outline:none}
+.Search__input{flex:1;min-width:0;height:100%;padding:0 var(--spacing-16);border:0;outline:0;background:none;font:inherit;font-size:var(--font-size-b2);line-height:var(--line-height-b2);color:var(--fg-label-neutral)}
+.Search__input::placeholder{color:var(--fg-label-assistive03)}
+.Search__btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-16);height:var(--size-16);margin-right:var(--spacing-16);padding:0;border:0;background:none;color:var(--neutral-600);cursor:pointer;border-radius:var(--radius-4)}
+.Search__btn svg{display:block;width:var(--size-16);height:var(--size-16);overflow:visible}
+
+/* 3열: 조직도 260 · 검색결과 · 선택된 구성원 240 (gap 12) */
+.Pick{flex:1;min-height:0;display:flex;gap:var(--spacing-12)}
+.Pick__col{display:flex;flex-direction:column;min-height:0}
+.Pick__col--tree{flex:none;width:calc(var(--size-80) * 3 + var(--size-20))}
+.Pick__col--result{flex:1;min-width:0}
+.Pick__col--chosen{flex:none;width:calc(var(--size-80) * 3)}
+.Pick__tit{display:flex;align-items:center;gap:var(--spacing-2);margin:0;padding:var(--spacing-8) var(--spacing-12);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8) var(--radius-8) 0 0;background:var(--neutral-10);
+  font-size:var(--font-size-t4);line-height:1.3;font-weight:600;color:var(--neutral-800)}
+.Pick__cnt{font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:500;color:var(--neutral-400)}
+.Pick__box{flex:1;min-height:0;overflow:auto;padding:var(--spacing-8) var(--spacing-8) 0;border:var(--stroke-width) solid var(--neutral-150);border-top:0;border-radius:0 0 var(--radius-8) var(--radius-8)}   /* 스크롤바: 가이드 Library Scroll(scrollStd) 그대로 — 임의 thin 스크롤 제거 (2026-12-18) */
+
+/* Treemenu (12882:225377): 2/4 · 들여쓰기 20 · 열기 아이콘 20(10) · Radio 16 · B4-Medium */
+.Tree{list-style:none;margin:0;padding:0}
+.Tree ul{list-style:none;margin:0;padding:0}
+.Tree__row{display:flex;align-items:center;padding:var(--spacing-2) var(--spacing-4) var(--spacing-2) calc(var(--spacing-4) + var(--size-20) * var(--lv, 0));min-height:var(--size-24)}
+.Tree__tog{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-20);height:var(--size-20);padding:0;border:0;background:none;color:var(--neutral-600);cursor:pointer;border-radius:var(--radius-4)}
+.Tree__tog svg{width:var(--size-8);height:var(--size-10);transform:scaleY(-1);transition:transform .15s}
+.Tree__tog[aria-expanded="false"] svg{transform:rotate(90deg)}
+.Tree__tog--leaf{visibility:hidden}
+.Tree__lab{display:inline-flex;align-items:center;gap:var(--spacing-4);cursor:pointer;font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:500;color:var(--neutral-700);white-space:nowrap}
+.Tree li.is-closed>ul{display:none}
+
+/* Radio · CheckBox (Design Library 원본: Radio 16/18 · CheckBox large 18 · 4R) */
+.Radio,.Check{appearance:none;-webkit-appearance:none;flex:none;margin:0;display:inline-grid;place-items:center;background:var(--common-100);border:var(--stroke-width) solid var(--neutral-250);cursor:pointer}
+.Radio{width:var(--size-16);height:var(--size-16);border-radius:var(--radius-full)}
+.Radio--lg{width:var(--size-18);height:var(--size-18)}
+.Radio:checked{border-color:var(--primary-500);background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-6) / 2 - .5px),var(--primary-500) calc(var(--size-6) / 2))}
+.Radio:not(.Radio--lg):checked{background:radial-gradient(circle,var(--common-100) 0 calc(var(--size-4) / 2),var(--primary-500) calc(var(--size-4) / 2 + .5px))}
+.Check{position:relative;width:var(--size-18);height:var(--size-18);border-color:var(--neutral-150);border-radius:var(--radius-4)}
+.Check-Wrap{position:relative;display:inline-grid;place-items:center}
+.Check-Wrap svg{position:absolute;width:var(--size-10);height:var(--size-10);color:var(--neutral-600);pointer-events:none;opacity:0}
+.Check:checked+svg{opacity:1}
+.Radio:focus-visible,.Check:focus-visible,.Tree__tog:focus-visible,.Tbl__sort:focus-visible,.Search__trigger:focus-visible,.Search__btn:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+
+/* 검색결과 표 (Table/Cell): 헤더 28 · Neutral/20 · C1-Medium · 바디 36 · B4 · 행 구분 Neutral/100 · 짝수행 Neutral/5 · 선택 행 Transparent/Primary/400/8 */
+.Tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.Tbl th,.Tbl td{padding:var(--spacing-8);border-bottom:var(--stroke-width) solid var(--neutral-100);text-align:center;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.Tbl th{position:sticky;top:0;z-index:1;height:var(--size-28);padding-top:var(--spacing-4);padding-bottom:var(--spacing-4);background:var(--neutral-20);font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:500;color:var(--neutral-700)}
+.Tbl td{height:var(--size-36);font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:400;color:var(--neutral-700)}
+.Tbl tbody tr:nth-child(even) td{background:var(--neutral-5)}
+.Tbl tbody tr{cursor:pointer}
+.Tbl tbody tr.is-on td{background:var(--transparent-primary-400-8)}
+.Tbl__ck{width:calc(var(--size-28) + var(--size-6))}
+.Tbl__sort{display:inline-flex;align-items:center;gap:var(--spacing-2);padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer;border-radius:var(--radius-4)}
+.Tbl__sort svg{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
+.Tbl__sort[aria-sort="descending"] svg{transform:scaleY(-1)}
+.Tbl-Empty{padding:var(--spacing-40) 0;text-align:center;font-size:var(--font-size-b4);line-height:var(--line-height-b4);color:var(--fg-label-assistive03)}
+/* [가이드 · 절대 규칙] 검색 · 조건 결과 없음 → EmptyState paper 아이콘 원본 (Figma 5800:38893) · 정보 자체 없음은 common */
+.Tbl tbody tr:has(.Tbl-Empty){cursor:default}
+.Pick__scroll:has(.Tbl-Empty) .Tbl{height:100%}
+.Tbl-Empty{height:100%}
+.Tbl tbody tr:has(.Tbl-Empty) td{background:none}
+.Tbl-Empty .EmptyState{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4)}
+.Tbl-Empty .EmptyState__icon{display:block;width:var(--size-40);height:var(--size-40)}
+.Tbl-Empty .EmptyState__icon svg{display:block;width:100%;height:100%}
+.Tbl-Empty .EmptyState__tit{margin:0;font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--neutral-500);white-space:normal}
+.Pick__box--tbl{display:flex;flex-direction:column;padding-bottom:var(--spacing-8);overflow:hidden}.Pick__scroll{flex:1;min-height:0;overflow:auto}
+
+/* 선택된 구성원 (Figma 1552:566099 · 1548:524363)
+   상단: CheckBox medium(16) + 「전체 선택」 B4-Semibold Neutral/800 + 「(총 N명)」 C1 Neutral/500(N Primary/500 Medium) · 우측 Button outline assistive xsmall 「선택 제외」
+   구분선 Stroke/Neutral/Assistive · 칩 세로 목록 gap 2 · 칩 = CheckBox small primary(14) + 「부서 > 이름」(넘치면 말줄임, 최대 폭 100%) + × */
+.Pick__box--chosen{display:flex;flex-direction:column;gap:var(--spacing-6)}
+.Pick__bar[hidden],.Pick__div[hidden]{display:none}
+.Pick__bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--size-20);flex:none}
+.Pick__barl{display:inline-flex;align-items:center;gap:var(--spacing-4)}
+.Pick__cklab{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:600;color:var(--neutral-800);white-space:nowrap}
+.Pick__cktot{font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:400;color:var(--neutral-500)}
+.Pick__cktot b{font-weight:500;color:var(--primary-500)}
+.Pick__ckall{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--size-16);height:var(--size-16);padding:0;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-4);background:var(--common-100);cursor:pointer}
+.Pick__ckall svg{grid-area:1/1;display:none}
+.Pick__ckall svg:first-child{width:var(--size-10);height:var(--size-10);color:var(--neutral-600)}
+.Pick__ckall svg:last-child{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
+.Pick__ckall.is-on svg:first-child,.Pick__ckall.is-mixed svg:last-child{display:block}
+.Button--outline-assistive-xsmall{display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--size-24);padding:var(--spacing-4) var(--spacing-8);border:var(--stroke-width) solid var(--stroke-button-assistive);border-radius:var(--radius-4);background:var(--bg-button-assistive);
+  font-size:var(--font-size-c2);line-height:var(--line-height-c2);font-weight:600;color:var(--fg-label-neutral);cursor:pointer;white-space:nowrap}
+.Button--outline-assistive-xsmall:hover{background:var(--bg-button-assistive-hover)}
+.Pick__div{flex:none;width:100%;height:0;margin:0;border:0;border-top:var(--stroke-width) solid var(--stroke-neutral-assistive)}
+.Pick__chips{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-2)}
+.Chip--ck{max-width:100%;min-width:0}
+.Chip--ck .Chip__tx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.Chip__ck{display:inline-grid;place-items:center;flex:none;width:var(--size-14);height:var(--size-14);padding:0;border:calc(var(--stroke-width) * .875) solid var(--neutral-250);border-radius:var(--radius-4);background:var(--common-100);cursor:pointer}
+.Chip__ck svg{display:none;width:calc(var(--size-14) / 2);height:calc(var(--size-14) / 2);color:var(--common-100)}
+.Chip__ck.is-on{border-color:var(--primary-500);background:var(--primary-500)}
+.Chip__ck.is-on svg{display:block}
+.Pick__ckall:focus-visible,.Chip__ck:focus-visible,.Button--outline-assistive-xsmall:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
+.Pick__none{margin:var(--spacing-4) 0 0;font-size:var(--font-size-c1);line-height:var(--line-height-c1);color:var(--fg-label-assistive03)}
+.Tbl .Check-Wrap,.Tbl .Radio{vertical-align:middle}
+
+/* 화면 Input: 전체가 모달 호출 영역 */
+#tabPerm .Input{cursor:pointer}
+#tabPerm .Input__field{cursor:pointer}
+
+/* 선택된 구성원 — 담당자 여러 명 지정 시 (Figma 1556:740344 · 2026-12-18 요청 반영)
+   타이틀 「선택된 구성원 (총 N명)」 · [전체 삭제] 없음 · 카드 Neutral/10 · stroke 없음 · 8R · padding 8
+   칩 wrap gap 2/4 · 항상 1줄 + 「N명 더보기」 칩(Primary/50 · stroke 없음 · Add 10) → 누르면 구성원 모달 */
+.Sel{display:flex;flex-direction:column}
+.Sel[hidden]{display:none}
+.Sel__card{padding:var(--spacing-8) var(--spacing-8) var(--spacing-8) 0;border-radius:var(--radius-8);background:var(--neutral-10)}   /* 261218: 첫 칩을 Input 시작점(왼쪽 끝)에 맞춤 — 왼쪽 padding 0 */
+.Sel__more:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:var(--radius-4)}
+.Sel__chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--spacing-2) var(--spacing-4)}
+.Sel__chips .Chip[hidden]{display:none}
+.Sel__more{border-color:var(--primary-50);cursor:pointer;font:inherit}
+.Sel__more svg{display:block;flex:none;width:var(--size-10);height:var(--size-10);color:var(--primary-500)}
+/* 선택 행 글자 굵기 (selWeight): 행 전체 선택 시 셀 글자 weight 한 단계 ↑ (400→500→600→700) · Tag · Badge · 버튼 · 입력 제외 */
+.Tbl tbody tr.is-on td{font-weight:500}
+/* 멀티 Input filled (Figma 1552:529821): 「부서 > 이름 외 N명」 — N SemiBold Neutral/800 */
+.Input__more{font-weight:600;color:var(--neutral-800)}
