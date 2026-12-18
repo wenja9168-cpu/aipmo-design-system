@@ -254,3 +254,5 @@ svg{shape-rendering:geometricPrecision}
 .Sel__more svg{display:block;flex:none;width:var(--size-10);height:var(--size-10);color:var(--primary-500)}
 /* 선택 행 글자 굵기 (selWeight): 행 전체 선택 시 셀 글자 weight 한 단계 ↑ (400→500→600→700) · Tag · Badge · 버튼 · 입력 제외 */
 .Tbl tbody tr.is-on td{font-weight:500}
+/* 멀티 Input filled (Figma 1552:529821): 「부서 > 이름 외 N명」 — N SemiBold Neutral/800 */
+.Input__more{font-weight:600;color:var(--neutral-800)}

@@ -53,6 +53,11 @@
     }
     // 여러 명(2명 이상): Figma 1556:740344 카드 안 칩(부서 > 이름) 1줄 + 「N명 더보기」 → 누르면 구성원 모달
     //   (2026-12-18 요청: 「선택된 구성원 (총 N명)」 · [전체 삭제] · 카드 stroke 미노출). 0 · 1명은 기존 칩 그대로
+    // Input filled (Figma 1552:529821): 첫 번째 선택 항목 「부서 > 이름」 + 2명 이상이면 「외 N명」(N SemiBold Neutral/800) · B3-Medium Fg/Label/Neutral · 넘치면 말줄임
+    const p0 = ids[0] && byId(ids[0]), rest = ids.length - 1;
+    $('.Input__chosen', f).innerHTML = p0 ? `<span class="Input__value" title="${esc(p0.team)} > ${esc(p0.name)}${rest ? ` 외 ${rest}명` : ''}">${esc(p0.team)} &gt; ${esc(p0.name)}${rest ? ` 외 <b class="Input__more">${rest}</b>명` : ''}</span>` : '';
+    $('.Input', f).classList.toggle('has-value', !!p0);
+    inp.setAttribute('aria-label', `${fieldName(f)}${p0 ? ` ${p0.name}${rest ? ` 외 ${rest}명` : ''} 지정됨` : ''}`);
     const sel = $('.Sel', f), many = !!sel && ids.length > 1;
     $('.Chip-Group', f).innerHTML = many ? '' : ids.map(id => chip(byId(id))).join('');
     if (sel) sel.hidden = !many; if (!many) return;
