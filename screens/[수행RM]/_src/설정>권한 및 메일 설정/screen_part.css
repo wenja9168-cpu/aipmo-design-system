@@ -207,7 +207,32 @@ svg{shape-rendering:geometricPrecision}
 .Tbl-Empty{padding:var(--spacing-40) 0;text-align:center;font-size:var(--font-size-b4);line-height:var(--line-height-b4);color:var(--fg-label-assistive03)}
 .Pick__box--tbl{padding-bottom:var(--spacing-8)}
 
-/* 선택된 구성원: Chip 세로 목록 gap 2 */
+/* 선택된 구성원 (Figma 1552:566099 · 1548:524363)
+   상단: CheckBox medium(16) + 「전체 선택」 B4-Semibold Neutral/800 + 「(총 N명)」 C1 Neutral/500(N Primary/500 Medium) · 우측 Button outline assistive xsmall 「선택 제외」
+   구분선 Stroke/Neutral/Assistive · 칩 세로 목록 gap 2 · 칩 = CheckBox small primary(14) + 「부서 > 이름」(넘치면 말줄임, 최대 폭 100%) + × */
+.Pick__box--chosen{display:flex;flex-direction:column;gap:var(--spacing-6)}
+.Pick__bar[hidden],.Pick__div[hidden]{display:none}
+.Pick__bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--size-20);flex:none}
+.Pick__barl{display:inline-flex;align-items:center;gap:var(--spacing-4)}
+.Pick__cklab{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:600;color:var(--neutral-800);white-space:nowrap}
+.Pick__cktot{font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:400;color:var(--neutral-500)}
+.Pick__cktot b{font-weight:500;color:var(--primary-500)}
+.Pick__ckall{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--size-16);height:var(--size-16);padding:0;border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-4);background:var(--common-100);cursor:pointer}
+.Pick__ckall svg{grid-area:1/1;display:none}
+.Pick__ckall svg:first-child{width:var(--size-10);height:var(--size-10);color:var(--neutral-600)}
+.Pick__ckall svg:last-child{width:var(--size-8);height:var(--size-8);color:var(--neutral-600)}
+.Pick__ckall.is-on svg:first-child,.Pick__ckall.is-mixed svg:last-child{display:block}
+.Button--outline-assistive-xsmall{display:inline-flex;align-items:center;justify-content:center;flex:none;height:var(--size-24);padding:var(--spacing-4) var(--spacing-8);border:var(--stroke-width) solid var(--stroke-button-assistive);border-radius:var(--radius-4);background:var(--bg-button-assistive);
+  font-size:var(--font-size-c2);line-height:var(--line-height-c2);font-weight:600;color:var(--fg-label-neutral);cursor:pointer;white-space:nowrap}
+.Button--outline-assistive-xsmall:hover{background:var(--bg-button-assistive-hover)}
+.Pick__div{flex:none;width:100%;height:0;margin:0;border:0;border-top:var(--stroke-width) solid var(--stroke-neutral-assistive)}
 .Pick__chips{display:flex;flex-direction:column;align-items:flex-start;gap:var(--spacing-2)}
+.Chip--ck{max-width:100%;min-width:0}
+.Chip--ck .Chip__tx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.Chip__ck{display:inline-grid;place-items:center;flex:none;width:var(--size-14);height:var(--size-14);padding:0;border:calc(var(--stroke-width) * .875) solid var(--neutral-250);border-radius:var(--radius-4);background:var(--common-100);cursor:pointer}
+.Chip__ck svg{display:none;width:calc(var(--size-14) / 2);height:calc(var(--size-14) / 2);color:var(--common-100)}
+.Chip__ck.is-on{border-color:var(--primary-500);background:var(--primary-500)}
+.Chip__ck.is-on svg{display:block}
+.Pick__ckall:focus-visible,.Chip__ck:focus-visible,.Button--outline-assistive-xsmall:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 .Pick__none{margin:var(--spacing-4) 0 0;font-size:var(--font-size-c1);line-height:var(--line-height-c1);color:var(--fg-label-assistive03)}
 .Tbl .Check-Wrap,.Tbl .Radio{vertical-align:middle}

@@ -76,7 +76,7 @@
 
   function openPick(f, query) {
     const multi = f.dataset.kind === 'multi';
-    M = {f, multi, sel: state[f.id].slice(), org: null, q: query || '', by: 'all', sort: {k: null, dir: 1}};
+    M = {f, multi, ck: [], sel: state[f.id].slice(), org: null, q: query || '', by: 'all', sort: {k: null, dir: 1}};
     const tit = multi ? '구성원 선택' : '구성원 설정';
     dim.innerHTML = `<div class="Popup" role="dialog" aria-modal="true" aria-labelledby="pkTit" aria-describedby="pkFor">
       <header class="Popup-Header"><h2 class="Popup-Header__tit" id="pkTit">${tit}</h2><span id="pkFor" hidden>${esc(fieldName(f))} 담당자 ${multi ? '여러 명 선택' : '1명 선택'}</span>
@@ -96,7 +96,7 @@
               <thead><tr><th scope="col">${multi ? `<span class="Check-Wrap"><input type="checkbox" class="Check" id="pkAll" aria-label="검색결과 전체 선택">${ICON.check}</span>` : '<span class="sr-only">선택</span>'}</th>
                 ${[['team','부서'],['pos','직책'],['name','이름']].map(([k, t]) => `<th scope="col"><button type="button" class="Tbl__sort" data-k="${k}" aria-sort="${k === 'name' ? 'descending' : 'ascending'}">${t}${ICON['sort-up']}</button></th>`).join('')}</tr></thead>
               <tbody id="pkRows"></tbody></table></div></section>
-          ${multi ? `<section class="Pick__col Pick__col--chosen" aria-labelledby="pkSel"><h3 class="Pick__tit" id="pkSel">선택된 구성원</h3><div class="Pick__box"><div class="Pick__chips" id="pkChips" aria-live="polite"></div></div></section>` : ''}
+          ${multi ? `<section class="Pick__col Pick__col--chosen" aria-labelledby="pkSel"><h3 class="Pick__tit" id="pkSel">선택된 구성원</h3><div class="Pick__box Pick__box--chosen"><div class="Pick__bar" id="pkBar" hidden><span class="Pick__barl"><button type="button" class="Pick__ckall" id="pkCkAll" role="checkbox" aria-checked="false" aria-labelledby="pkCkLab">${ICON.check}${ICON['ck-ind']}</button><span class="Pick__cklab" id="pkCkLab">전체 선택<span class="Pick__cktot">(총 <b id="pkCkCnt">0</b>명)</span></span></span><button type="button" class="Button--outline-assistive-xsmall" id="pkOut">선택 제외</button></div><hr class="Pick__div" hidden><div class="Pick__chips" id="pkChips" aria-live="polite"></div></div></section>` : ''}
         </div>
       </div>
       <div class="Popup-Bottom"><button type="button" class="Button--outline-assistive-large" data-close>취소</button><button type="button" class="Button--solid-primary-large" id="pkOk">적용하기</button></div>
@@ -129,11 +129,22 @@
     if (all) { const n = list.filter(p => M.sel.includes(p.id)).length; all.checked = !!list.length && n === list.length; all.indeterminate = n > 0 && n < list.length; }
     $('#pkOk', dim).disabled = false;
   }
+  // 선택된 구성원: 여러 명(2명 이상) 선택 시에만 Figma 1552:566099 · 1548:524363 케이스
+  //   [전체 선택 (총 N명)] + [선택 제외] · 구분선 · 칩(체크 + 부서 > 이름 + ×). 0 · 1명은 기존 화면(903:615765) 그대로
   function renderChosen() {
     const box = $('#pkChips', dim); if (!box) return;
-    box.innerHTML = M.sel.length ? M.sel.map(id => { const p = byId(id);
-      return `<span class="Chip" data-id="${id}"><span class="Chip__tx">${esc(p.team)} &gt; ${esc(p.name)}</span><button type="button" class="Chip__close" data-unpick="${id}" aria-label="${esc(p.name)} 선택 해제">${ICON['chip-close']}</button></span>`; }).join('')
-      : '<p class="Pick__none">선택된 구성원이 없습니다.</p>';
+    M.ck = M.ck.filter(id => M.sel.includes(id));
+    const many = M.sel.length > 1, bar = $('#pkBar', dim);
+    bar.hidden = !many; bar.nextElementSibling.hidden = !many;
+    if (!M.sel.length) { box.innerHTML = '<p class="Pick__none">선택된 구성원이 없습니다.</p>'; return; }
+    if (!many) { const id = M.sel[0], p = byId(id); M.ck = [];
+      box.innerHTML = `<span class="Chip" data-id="${id}"><span class="Chip__tx">${esc(p.team)} &gt; ${esc(p.name)}</span><button type="button" class="Chip__close" data-unpick="${id}" aria-label="${esc(p.name)} 선택 해제">${ICON['chip-close']}</button></span>`; return; }
+    const n = M.ck.length, all = n === M.sel.length;
+    $('#pkCkAll', dim).className = 'Pick__ckall' + (all ? ' is-on' : n ? ' is-mixed' : '');
+    $('#pkCkAll', dim).setAttribute('aria-checked', all ? 'true' : n ? 'mixed' : 'false');
+    $('#pkCkCnt', dim).textContent = n;
+    box.innerHTML = M.sel.map(id => { const p = byId(id), on = M.ck.includes(id);
+      return `<span class="Chip Chip--ck"><button type="button" class="Chip__ck${on ? ' is-on' : ''}" role="checkbox" aria-checked="${on}" data-ck="${id}" aria-label="${esc(p.team)} ${esc(p.name)} 선택">${ICON['ck-on']}</button><span class="Chip__tx" title="${esc(p.team)} &gt; ${esc(p.name)}">${esc(p.team)} &gt; ${esc(p.name)}</span><button type="button" class="Chip__close" data-unpick="${id}" aria-label="${esc(p.name)} 선택 해제">${ICON['chip-close']}</button></span>`; }).join('');
   }
   function toggle(id, on) {
     if (M.multi) { M.sel = on ? [...new Set([...M.sel, id])] : M.sel.filter(x => x !== id); }
@@ -155,6 +166,10 @@
     if (tog && !tog.classList.contains('Tree__tog--leaf')) { const li = tog.closest('li'), open = li.classList.toggle('is-closed'); tog.setAttribute('aria-expanded', String(!open)); tog.setAttribute('aria-label', tog.getAttribute('aria-label').replace(/ (접기|펼치기)$/, open ? ' 펼치기' : ' 접기')); return; }
     const srt = t.closest('.Tbl__sort');
     if (srt) { const k = srt.dataset.k; M.sort = {k, dir: M.sort.k === k ? -M.sort.dir : (srt.getAttribute('aria-sort') === 'descending' ? -1 : 1)}; srt.setAttribute('aria-sort', M.sort.dir > 0 ? 'ascending' : 'descending'); renderRows(); return; }
+    const ck = t.closest('[data-ck]');
+    if (ck) { const id = ck.dataset.ck; M.ck = M.ck.includes(id) ? M.ck.filter(x => x !== id) : [...M.ck, id]; renderChosen(); if (e.detail === 0) $(`[data-ck="${id}"]`, dim)?.focus(); return; }   // 키보드로 누른 경우만 포커스 유지
+    if (t.closest('#pkCkAll')) { M.ck = M.ck.length === M.sel.length ? [] : M.sel.slice(); renderChosen(); return; }
+    if (t.closest('#pkOut')) { if (M.ck.length) { M.sel = M.sel.filter(x => !M.ck.includes(x)); M.ck = []; renderRows(); renderChosen(); } return; }
     const un = t.closest('[data-unpick]');
     if (un) { toggle(un.dataset.unpick, false); return; }
     if (t.id === 'pkOk') { applyField(M.f, M.sel); return closePick(); }
