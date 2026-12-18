@@ -137,6 +137,10 @@
    {
     "date": "2026-12-18",
     "note": "전체 스크롤 막대 미노출(절대 규칙) — 화면 · Result Container · 모달 전체 스크롤 막대 숨김(스크롤 유지), 콘텐츠 상자 스크롤에만 노출 · 겹치면 안쪽 1개만"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "EmptyState 아이콘 절대 규칙 — 빈 연도 common 원본(Figma 6721:93646)"
    }
   ],
   "created": "2026-12-11",
@@ -1303,7 +1307,7 @@
     "count": 1
    }
   ],
-  "size": 3224864
+  "size": 3225427
  },
  {
   "id": "screens/[수행RM]/설정>권한 및 메일 설정",
@@ -1363,6 +1367,10 @@
    {
     "date": "2026-12-18",
     "note": "구성원 모달 검색결과 표 — 상자 안쪽 스크롤 영역(Pick__scroll)에서 잘리게, 머리글 위 · 아래 여백으로 행이 비치지 않음"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "EmptyState 아이콘 절대 규칙 — 구성원 검색 결과 없음 paper 원본 + 문구, 목록 가운데"
    }
   ],
   "created": "2026-12-18",
@@ -1427,6 +1435,11 @@
      "count": 6
     },
     {
+     "name": "--neutral-500",
+     "value": "#7C8390",
+     "count": 6
+    },
+    {
      "name": "--neutral-800",
      "value": "#2B313D",
      "count": 6
@@ -1439,11 +1452,6 @@
     {
      "name": "--neutral-200",
      "value": "#DCE0E5",
-     "count": 5
-    },
-    {
-     "name": "--neutral-500",
-     "value": "#7C8390",
      "count": 5
     },
     {
@@ -1766,7 +1774,7 @@
     {
      "name": "--spacing-4",
      "value": "4px",
-     "count": 33
+     "count": 34
     },
     {
      "name": "--spacing-16",
@@ -1915,12 +1923,12 @@
     {
      "name": "--font-size-b3",
      "value": "14px",
-     "count": 4
+     "count": 5
     },
     {
      "name": "--line-height-b3",
      "value": "1.5",
-     "count": 4
+     "count": 5
     },
     {
      "name": "--font-size-t2",
@@ -2188,7 +2196,7 @@
    },
    {
     "name": "--size-40",
-    "count": 12
+    "count": 14
    },
    {
     "name": "--st-dur",
@@ -2362,6 +2370,12 @@
     ]
    },
    {
+    "doc": "empty-state",
+    "evidence": [
+     "주석 EmptyState"
+    ]
+   },
+   {
     "doc": "chat",
     "evidence": [
      "주석 Chat",
@@ -2391,7 +2405,7 @@
     "count": 1
    }
   ],
-  "size": 3225363
+  "size": 3227319
  },
  {
   "id": "screens/[수행RM]/설정>단계・점검항목 설정",
@@ -2512,6 +2526,10 @@
    {
     "date": "2026-12-18",
     "note": "전체 스크롤 막대 미노출(절대 규칙) — 화면 · Result Container · 모달 전체 스크롤 막대 숨김(스크롤 유지), 콘텐츠 상자 스크롤에만 노출 · 겹치면 안쪽 1개만"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "EmptyState 아이콘 절대 규칙 — 변경 이력 없음 common 원본(Figma 6721:93646)"
    }
   ],
   "created": "2026-12-11",
@@ -2751,11 +2769,6 @@
     {
      "name": "--orange-700",
      "value": "#B58270",
-     "count": 3
-    },
-    {
-     "name": "--neutral-350",
-     "value": "#ABB1BB",
      "count": 3
     },
     {
@@ -3312,12 +3325,12 @@
     "count": 27
    },
    {
-    "name": "--size-14",
+    "name": "--size-40",
     "count": 21
    },
    {
-    "name": "--size-40",
-    "count": 19
+    "name": "--size-14",
+    "count": 21
    },
    {
     "name": "--st-dur",
@@ -3400,7 +3413,7 @@
     "count": 1
    }
   ],
-  "tokenCount": 179,
+  "tokenCount": 178,
   "components": [
    {
     "doc": "button",
@@ -3569,7 +3582,7 @@
     "count": 1
    }
   ],
-  "size": 3422457
+  "size": 3423106
  },
  {
   "id": "screens/[수행RM]/설정>대표 사업기회 선정 및 통합",
@@ -3653,6 +3666,10 @@
    {
     "date": "2026-12-18",
     "note": "전체 스크롤 막대 미노출(절대 규칙) — 화면 · Result Container · 모달 전체 스크롤 막대 숨김(스크롤 유지), 콘텐츠 상자 스크롤에만 노출 · 겹치면 안쪽 1개만"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "EmptyState 아이콘 절대 규칙 — 이력 0건 · 구분 탭 0건(「반영정보가 없습니다.」) common, 사업기회 검색 결과 없음 paper, 홈 사본 빈 상태 common 원본"
    }
   ],
   "created": "2026-12-11",
@@ -4813,7 +4830,7 @@
    },
    {
     "name": "--size-40",
-    "count": 38
+    "count": 40
    },
    {
     "name": "--size-28",
@@ -5132,7 +5149,7 @@
     "count": 1
    }
   ],
-  "size": 3963217
+  "size": 3964981
  },
  {
   "id": "screens/[수행RM]/설정>통합 프로토타입",
@@ -5201,6 +5218,10 @@
    {
     "date": "2026-12-18",
     "note": "구성원 모달 검색결과 표 — 상자 안쪽 스크롤 영역(Pick__scroll)에서 잘리게, 머리글 위 · 아래 여백으로 행이 비치지 않음"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "EmptyState 아이콘 절대 규칙 — 정보 없음 common · 검색/조건 결과 없음 paper (설정 4화면 반영)"
    }
   ],
   "created": "2026-12-18",
@@ -5246,14 +5267,14 @@
      "count": 64
     },
     {
-     "name": "--neutral-400",
-     "value": "#9AA1AD",
+     "name": "--neutral-500",
+     "value": "#7C8390",
      "count": 60
     },
     {
-     "name": "--neutral-500",
-     "value": "#7C8390",
-     "count": 59
+     "name": "--neutral-400",
+     "value": "#9AA1AD",
+     "count": 60
     },
     {
      "name": "--neutral-150",
@@ -5516,11 +5537,6 @@
      "count": 10
     },
     {
-     "name": "--neutral-350",
-     "value": "#ABB1BB",
-     "count": 10
-    },
-    {
      "name": "--neutral-300",
      "value": "#BCC1CA",
      "count": 9
@@ -5578,6 +5594,11 @@
     {
      "name": "--neutral-10",
      "value": "#F9FAFC",
+     "count": 7
+    },
+    {
+     "name": "--neutral-350",
+     "value": "#ABB1BB",
      "count": 7
     },
     {
@@ -5915,7 +5936,7 @@
     {
      "name": "--spacing-4",
      "value": "4px",
-     "count": 195
+     "count": 196
     },
     {
      "name": "--spacing-8",
@@ -6010,6 +6031,11 @@
      "count": 46
     },
     {
+     "name": "--font-size-b3",
+     "value": "14px",
+     "count": 35
+    },
+    {
      "name": "--font-size-t4",
      "value": "14px",
      "count": 34
@@ -6020,14 +6046,9 @@
      "count": 34
     },
     {
-     "name": "--font-size-b3",
-     "value": "14px",
-     "count": 34
-    },
-    {
      "name": "--line-height-b3",
      "value": "1.5",
-     "count": 24
+     "count": 25
     },
     {
      "name": "--font-size-t3",
@@ -6366,7 +6387,7 @@
    },
    {
     "name": "--size-40",
-    "count": 81
+    "count": 87
    },
    {
     "name": "--size-28",
@@ -6700,6 +6721,6 @@
     "count": 1
    }
   ],
-  "size": 14037739
+  "size": 14044371
  }
 ]
