@@ -32,6 +32,21 @@ window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stri
 })();
 </script>
 """
+# 홈에서 고른 사업기회 → 설정 화면 Header/Tit 번호 · 이름 맞춤 (aipmoTitle, 2026-12-18)
+#   대표 사업기회 파일이 홈 → 설정 때 aipmoSetTitle(title)을 부름 → sessionStorage에 남겨 다른 낱장 파일이 열릴 때 적용,
+#   통합 파일에서는 부모(셸)에 알려 모든 화면에 전달 (aipmoTitleSet)
+TITLE_JS = """<script>/* (aipmoTitle) 홈에서 고른 사업기회 → 설정 Header/Tit 맞춤 */
+(() => {
+  const K = 'aipmoTitle';
+  const apply = t => { if (!t) return; const tt = document.querySelector('.htit .tt'); if (!tt) return;
+    const nu = tt.querySelector('.num'), nm = [...tt.querySelectorAll(':scope > .tx')].pop();
+    if (nu) { nu.style.display = t.no ? '' : 'none'; if (t.no) nu.querySelector('.tx').textContent = t.no; } if (nm) nm.textContent = t.name; };
+  window.aipmoSetTitle = t => { try { sessionStorage.setItem(K, JSON.stringify(t)); } catch (e) {} apply(t); if (parent !== window) parent.postMessage({aipmoTitle: t}, '*'); };
+  addEventListener('message', e => { if (e.data && e.data.aipmoTitleSet) apply(e.data.aipmoTitleSet); });
+  addEventListener('DOMContentLoaded', () => { let t = null; try { t = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {} apply(t); });
+})();
+</script>
+"""
 NAV_A = "location.href = encodeURI("
 # 헤더 우측 컨트롤 규칙 (레이아웃 템플릿 2026-12-18과 같게): Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼 높이 1920 36 / 1536 · 1300 32,
 # FloatingGuide 아이콘 버튼은 수행(exec) 단계에서 미노출 · 영업 · 입찰 · 계약에서 노출. 화면 안 srcdoc 문자열에도 들어가므로 줄바꿈 · 큰따옴표 없이 넣는다
@@ -65,6 +80,9 @@ for f in sorted(files):
     s = s[:a] + blk + s[b:]
     s = header_controls(s)
     s = sel_weight(s)
+    if "(aipmoTitle)" not in s:
+        h = s.index("<head>") + len("<head>")
+        s = s[:h] + "\n" + TITLE_JS + s[h:]
     if "(aipmoNav)" not in s:
         h = s.index("<head>") + len("<head>")
         s = s[:h] + "\n" + HEAD + s[h:]

@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>/* (aipmoTitle) 홈에서 고른 사업기회 → 설정 Header/Tit 맞춤 */
+(() => {
+  const K = 'aipmoTitle';
+  const apply = t => { if (!t) return; const tt = document.querySelector('.htit .tt'); if (!tt) return;
+    const nu = tt.querySelector('.num'), nm = [...tt.querySelectorAll(':scope > .tx')].pop();
+    if (nu) { nu.style.display = t.no ? '' : 'none'; if (t.no) nu.querySelector('.tx').textContent = t.no; } if (nm) nm.textContent = t.name; };
+  window.aipmoSetTitle = t => { try { sessionStorage.setItem(K, JSON.stringify(t)); } catch (e) {} apply(t); if (parent !== window) parent.postMessage({aipmoTitle: t}, '*'); };
+  addEventListener('message', e => { if (e.data && e.data.aipmoTitleSet) apply(e.data.aipmoTitleSet); });
+  addEventListener('DOMContentLoaded', () => { let t = null; try { t = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {} apply(t); });
+})();
+</script>
+
 <script>/* 컨펌 낱장 연결 · 탭 이동 깜빡임 방지 (aipmoNav) — 이동 직후 첫 화면은 등장 애니메이션 · 전환 없이 그리고 Chat 상태를 이어 받음 */
 window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stringify({chat: !!document.querySelector('.chat') && !document.querySelector('.chat-off')})); } catch (e) {} };
 (() => {

@@ -81,6 +81,8 @@ iframe.is-off{{visibility:hidden;pointer-events:none}}
     }}
   }};
   addEventListener('message', e => {{ if (e.data && e.data.aipmoGo) show(e.data.aipmoGo, e.data.home); }});
+  // 홈에서 고른 사업기회 제목을 모든 설정 화면 Header/Tit에 전달 (aipmoTitle → aipmoTitleSet)
+  addEventListener('message', e => {{ if (e.data && e.data.aipmoTitle) document.querySelectorAll('iframe').forEach(f => f.contentWindow && f.contentWindow.postMessage({{aipmoTitleSet: e.data.aipmoTitle}}, '*')); }});
   const q = new URLSearchParams(location.search).get('screen');
   if (q === 'home') show('rep', true); else if (['rep', 'phase', 'dash', 'perm'].includes(q)) show(q);
 }})();

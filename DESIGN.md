@@ -115,6 +115,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 합계 행은 `bg-table-total` 배경과 기본 텍스트 색. 링크처럼 보이는 Primary 텍스트를 쓰지 않습니다. **[관찰]**
   - 한 셀의 Badge는 1개 원칙. 선택 컨트롤과 뜻이 겹치는 Badge는 넣지 않습니다. **[관찰]**
   - Radio · CheckBox로 행 전체가 선택되면 `Bg/Table/Selected` 배경과 함께 셀 글자 weight를 한 단계씩 올립니다 (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 · 입력 제외, 모달 표 포함). **[관찰]**
+  - 대표 지정 핀(`Button-Pin`) Disabled: 바탕 없이 **Filled 아이콘을 `Neutral/250`**으로 연하게 둡니다. 선택 가능은 Line `Neutral/700`, 현재 대표는 Filled `Primary/500` (2026-12-18). **[관찰]**
 - **Modal** ([modal.md](design-system/components/feedback/modal.md))
   - 2줄 이내 확인은 Alert, 그 이상은 Modal. Modal 하단은 2버튼(1버튼 금지)입니다.
   - Alert는 하단 CTA가 필수입니다. 결정이 필요하면 2버튼, 안내만 하면 [확인] 1개(Alert Single)를 둡니다. X만 있는 Alert는 쓰지 않습니다.
