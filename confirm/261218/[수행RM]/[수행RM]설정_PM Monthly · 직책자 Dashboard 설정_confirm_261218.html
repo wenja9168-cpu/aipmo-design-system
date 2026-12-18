@@ -1652,6 +1652,11 @@ ${m.replace('.', '년 ')}월 월간보고 송부드립니다.
     if (t.classList.contains('is-on') || t.classList.contains('on')) return;
     e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI(href);
   }, true);
+  /* 뒤로 버튼 → 홈 (프로토타입): 대표 사업기회 컨펌 파일의 홈 화면으로 이동 */
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.Button-Back, button.bk')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI("[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html") + '?view=home';
+  }, true);
 })();
 </script>
 </body>
