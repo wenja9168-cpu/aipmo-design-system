@@ -64,7 +64,10 @@ def main():
     print(f'표기 스크립트 {n}개 제거 · {len(s)//1024:,} KB · 저장 화면과 {"같음" if s == old else ("같음 (빈 줄만 다름)" if same(s, old) else "다름")} → {os.path.relpath(dst, ROOT)}')
     if '--write' in sys.argv:
         open(dst, 'w', encoding='utf-8').write(s)
-        print('✓ 저장했어요. _meta history · 갱신일을 적고 sync_screens.py · build_site.py 를 실행하세요.')
+        print('✓ 저장했어요. 다음을 이어서 하세요 (docs/WORK_RULES.md §7 · 자동):')
+        print('  1. _meta history · 갱신일')
+        print('  2. 이번 작업에서 정한 · 바뀐 규칙을 가이드에 반영 — 컴포넌트 계약(design-system/components) 「확정 화면 기준 사용 규칙」, 절대 규칙은 README · DESIGN.md · WORK_RULES §5, DESIGN_LIBRARY 해당 절 + §6 변경 이력, confirm/<날짜>/_컨펌목록.md')
+        print('  3. sync_screens.py · build_site.py (오프라인 문서 ~/Downloads + 저장소 사본 갱신) → 커밋 · push')
     else:
         print('미리 확인만 했어요. 저장하려면 --write (사용자 확인 후).')
 
