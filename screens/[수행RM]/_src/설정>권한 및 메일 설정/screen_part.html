@@ -27,8 +27,7 @@
           <div class="Field" data-kind="single" id="fPm">
             <div class="Field__label"><label class="Field__tit" for="fPmIn">PM</label><p class="Input-Msg Input-Msg--help"><span class="Input-Msg__ic">{{ast-gray}}</span>PM은 대표PM 1명만 선정하실 수 있습니다.</p></div>
             <div class="Field__body">
-              <div class="Input"><input class="Input__field" id="fPmIn" type="text" aria-haspopup="dialog" placeholder="PM 담당자를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
-              <div class="Chip-Group" aria-label="지정 목록"></div>
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmIn" type="text" aria-haspopup="dialog" placeholder="PM 담당자를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
               <p class="Input-Msg Input-Msg--complete" id="fPmMsg" hidden></p>
             </div>
           </div>
@@ -51,8 +50,7 @@
           <div class="Field" data-kind="single" id="fPmTo">
             <div class="Field__label"><label class="Field__tit" for="fPmToIn">수신처</label></div>
             <div class="Field__body">
-              <div class="Input"><input class="Input__field" id="fPmToIn" type="text" aria-haspopup="dialog" placeholder="수신처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
-              <div class="Chip-Group" aria-label="지정 목록"></div>
+              <div class="Input"><span class="Input__chosen"></span><input class="Input__field" id="fPmToIn" type="text" aria-haspopup="dialog" placeholder="수신처를 검색하세요" autocomplete="off"><button type="button" class="Input__suffix" data-search aria-label="검색">{{search}}</button></div>
               <p class="Input-Msg Input-Msg--complete" id="fPmToMsg" hidden></p>
             </div>
           </div>

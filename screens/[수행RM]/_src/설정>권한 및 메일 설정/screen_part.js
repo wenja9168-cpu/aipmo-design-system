@@ -39,15 +39,19 @@
   const chip = (p, removable = true) => `<span class="Chip" data-id="${p.id}" title="${esc(p.team)} > ${esc(p.name)}"><span class="Chip__tx">${esc(p.name)}</span>${removable ? `<button type="button" class="Chip__close" aria-label="${esc(p.name)} 삭제">${ICON.close}</button>` : ''}</span>`;
   const badge = () => `<span class="Badge-Changed"><span class="Badge-Changed__ic">${ICON.complete}</span>변경됨</span>`;
 
-  function renderField(f, changedFrom) {
-    const ids = state[f.id], g = $('.Chip-Group', f), msg = $('.Input-Msg--complete', f), inp = $('.Input__field', f);
-    const p0 = ids[0] && byId(ids[0]);
-    g.innerHTML = ids.map(id => chip(byId(id))).join('') + (f.dataset.kind === 'single' && f.dataset.changed && p0 ? badge() : '');
-    if (msg) {
-      const on = !!(f.dataset.kind === 'single' && f.dataset.changed && p0);
-      msg.hidden = !on; msg.textContent = on ? `${f.dataset.changed}→${p0.name}으로 변경되었습니다.` : '';
+  function renderField(f) {
+    const ids = state[f.id], msg = $('.Input-Msg--complete', f), inp = $('.Input__field', f);
+    if (f.dataset.kind === 'single') {   // Figma 18:490812: 인풋 안에 값 + [변경됨] 배지
+      const p0 = ids[0] && byId(ids[0]), box = $('.Input', f);
+      $('.Input__chosen', f).innerHTML = p0 ? `<span class="Input__value" title="${esc(p0.team)} > ${esc(p0.name)}">${esc(p0.name)}</span>${f.dataset.changed ? badge() : ''}` : '';
+      box.classList.toggle('has-value', !!p0);
+      const on = !!(f.dataset.changed && p0);
+      if (msg) { msg.hidden = !on; msg.textContent = on ? `${f.dataset.changed}→${p0.name}으로 변경되었습니다.` : ''; }
       on ? inp.setAttribute('aria-describedby', msg.id) : inp.removeAttribute('aria-describedby');
+      inp.setAttribute('aria-label', `${fieldName(f)}${p0 ? ' ' + p0.name + ' 지정됨' : ''}`);
+      return;
     }
+    $('.Chip-Group', f).innerHTML = ids.map(id => chip(byId(id))).join('');
   }
   function applyField(f, ids) {
     if (f.dataset.kind === 'single') {
@@ -181,7 +185,10 @@
   fields.forEach(f => {
     const inp = $('.Input__field', f);
     $('.Input', f).addEventListener('click', e => { if (!e.target.closest('button')) inp.focus(); });
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const q = inp.value; inp.value = ''; openPick(f, q); } });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const q = inp.value; inp.value = ''; openPick(f, q); }
+      else if (e.key === 'Backspace' && !inp.value && f.dataset.kind === 'single' && state[f.id].length) { delete f.dataset.changed; state[f.id] = []; renderField(f); }   // 1명 칸: 빈 입력에서 Backspace = 지정 해제
+    });
     $('[data-search]', f).addEventListener('click', () => { const q = inp.value; inp.value = ''; openPick(f, q); });
   });
   document.addEventListener('click', e => {
