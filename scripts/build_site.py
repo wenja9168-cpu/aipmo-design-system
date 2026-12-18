@@ -54,7 +54,7 @@ RENAME = {
 }
 
 # 사이트에 싣지 않을 화면 (디자인 미완료 등). screen.json 의 name 기준
-SCREEN_EXCLUDE = ["[수행RM]설정>대표 사업기회 선정 및 통합"]
+SCREEN_EXCLUDE = []  # 2026-12-18: 대표 사업기회 선정 및 통합 디자인 완료 → 제외 해제
 
 # 화면에서 컴포넌트를 찾는 규칙: (주석·Figma 이름 정규식, 클래스 정규식)
 COMP_RULES = {
