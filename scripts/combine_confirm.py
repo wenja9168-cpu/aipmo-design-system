@@ -25,7 +25,7 @@ for k, n in F.items():
         assert s.count(b) == 1, n
         s = s.replace(b, "parent.postMessage({aipmoGo: 'rep', home: true}, '*');")
     else:
-        hook = "<script>addEventListener('message', e => { if (e.data && e.data.aipmoHome) { const b = document.querySelector('.Button-Back'); b && b.click(); } });</script>\n"
+        hook = "<script>addEventListener('message', e => { if (e.data && e.data.aipmoProtoHome) { const b = document.querySelector('.Button-Back'); b && b.click(); } });</script>\n"
         i = s.rindex("</body>"); s = s[:i] + hook + s[i:]
     off = '' if k == 'rep' else OFF
     frames.append(f'<iframe id="f-{k}" title="{html.escape(n[:-5])}" {off}srcdoc="{html.escape(s, quote=True)}"></iframe>')
@@ -53,7 +53,7 @@ iframe.is-off{{visibility:hidden;pointer-events:none}}
   const show = (k, home) => {{
     ['rep', 'phase', 'dash'].forEach(x => fr(x).classList.toggle('is-off', x !== k));
     if (home) {{
-      const f = fr('rep'), go = () => f.contentWindow.postMessage({{aipmoHome: true}}, '*');
+      const f = fr('rep'), go = () => f.contentWindow.postMessage({{aipmoProtoHome: true}}, '*');
       f.contentDocument && f.contentDocument.readyState === 'complete' ? go() : f.addEventListener('load', go, {{once: true}});
     }}
   }};

@@ -3200,7 +3200,7 @@ window.__HOME_TPL = &quot;&lt;!DOCTYPE html&gt;\n&lt;html lang=\&quot;ko\&quot;&
   }, true);
 })();
 &lt;/script&gt;
-&lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.data &amp;&amp; e.data.aipmoHome) { const b = document.querySelector(&#x27;.Button-Back&#x27;); b &amp;&amp; b.click(); } });&lt;/script&gt;
+&lt;script&gt;addEventListener(&#x27;message&#x27;, e =&gt; { if (e.data &amp;&amp; e.data.aipmoProtoHome) { const b = document.querySelector(&#x27;.Button-Back&#x27;); b &amp;&amp; b.click(); } });&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;"></iframe>
 <iframe id="f-phase" title="[수행RM]설정_단계・점검항목 설정_confirm_261218" class="is-off" srcdoc="&lt;!DOCTYPE html&gt;
@@ -8455,7 +8455,7 @@ ${m.replace(&#x27;.&#x27;, &#x27;년 &#x27;)}월 월간보고 송부드립니다
   const show = (k, home) => {
     ['rep', 'phase', 'dash'].forEach(x => fr(x).classList.toggle('is-off', x !== k));
     if (home) {
-      const f = fr('rep'), go = () => f.contentWindow.postMessage({aipmoHome: true}, '*');
+      const f = fr('rep'), go = () => f.contentWindow.postMessage({aipmoProtoHome: true}, '*');
       f.contentDocument && f.contentDocument.readyState === 'complete' ? go() : f.addEventListener('load', go, {once: true});
     }
   };
