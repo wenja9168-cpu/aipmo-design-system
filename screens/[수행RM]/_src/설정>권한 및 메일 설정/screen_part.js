@@ -83,8 +83,8 @@
         <button type="button" class="Popup__x" data-close aria-label="닫기">${ICON['pop-close']}</button></header>
       <div class="Popup__body">
         <div class="Search" role="search">
-          <div class="Search__filter"><button type="button" class="Search__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="검색 범위"><span>전체</span>${ICON['sel-chev']}</button>
-            <div class="Search__menu" role="listbox" aria-label="검색 범위" hidden>${[['all','전체'],['team','부서'],['pos','직책'],['name','이름']].map(([v, t]) => `<button type="button" class="Search__opt" role="option" data-by="${v}" aria-selected="${v === 'all'}">${t}</button>`).join('')}</div></div>
+          <div class="Search__filter"><div class="Search__select"><button type="button" class="Search__trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="검색 범위"><span>전체</span>${ICON['sel-chev']}</button>
+            <div class="Search__menu" role="listbox" aria-label="검색 범위" hidden>${[['all','전체'],['team','부서'],['pos','직책'],['name','이름']].map(([v, t]) => `<button type="button" class="Search__opt" role="option" data-by="${v}" aria-selected="${v === 'all'}">${t}</button>`).join('')}</div></div></div>
           <input class="Search__input" type="search" placeholder="검색어를 입력해주세요." aria-label="구성원 검색" value="${esc(M.q)}" autocomplete="off">
           <button type="button" class="Search__btn" aria-label="검색">${ICON.search16}</button>
         </div>

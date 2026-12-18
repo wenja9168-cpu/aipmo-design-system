@@ -130,16 +130,28 @@ svg{shape-rendering:geometricPrecision}
 /* Input/Search (1704:338330): 40 · 8R · Filter SelectBox 148 + 입력 B2 + 검색 16 */
 .Search{display:flex;align-items:center;gap:var(--spacing-6);height:var(--size-40);border:var(--stroke-width) solid var(--stroke-control-normal);border-radius:var(--radius-8);background:var(--bg-control-normal);flex:none}
 .Search:focus-within{border-color:var(--stroke-control-active)}
-.Search__filter{position:relative;flex:none;width:calc(var(--size-80) + var(--size-48) + var(--size-20))}
+/* 검색 범위 SelectBox — Design Library SelectBox Size=medium (2753:9063) · Item/TriggerMedium · Item/MenuMedium
+   펼침(Expand): 트리거와 메뉴가 한 박스로 늘어남 — Common/100 · Neutral/150 선 · 8R · 그림자 sha01(가이드 §2.5: SelectBox)
+   메뉴 최대 높이 164 · 아래 여백 4 / 항목 36: 8·14 · B3-Regular Neutral/700 · Active = 안쪽 4·2 여백 Primary/50 4R + SemiBold */
+.Search__filter{position:relative;flex:none;align-self:stretch;width:calc(var(--size-80) + var(--size-48) + var(--size-20))}
+.Search__select{position:absolute;z-index:5;top:calc(var(--stroke-width) * -1);left:calc(var(--stroke-width) * -1);width:calc(100% + var(--stroke-width) * 2);
+  border:var(--stroke-width) solid transparent;border-radius:var(--radius-8);background:transparent}
+.Search__select:has(.Search__menu:not([hidden])){border-color:var(--neutral-150);background:var(--common-100);box-shadow:var(--sha01)}
 .Search__trigger{display:flex;align-items:center;gap:var(--spacing-6);width:100%;height:calc(var(--size-40) - var(--stroke-width) * 2);padding:var(--spacing-8) var(--spacing-14);border:0;border-radius:var(--radius-6);background:none;cursor:pointer;
-  font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--fg-label-neutral);text-align:left}
-.Search__trigger span{flex:1}
+  font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:500;color:var(--neutral-700);text-align:left}
+.Search__trigger span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .Search__trigger svg{flex:none;width:var(--size-12);height:var(--size-12);color:var(--neutral-600);transition:transform .15s}
 .Search__trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
-.Search__menu{position:absolute;left:0;top:calc(100% + var(--spacing-4));z-index:5;width:100%;display:flex;flex-direction:column;padding:0 0 var(--spacing-4);border:var(--stroke-width) solid var(--neutral-150);border-radius:var(--radius-8);background:var(--common-100);box-shadow:var(--sha01)}
+.Search__menu{display:flex;flex-direction:column;max-height:calc(var(--size-80) * 2 + var(--size-4));overflow-y:auto;padding:0 0 var(--spacing-4);scrollbar-width:none}
+.Search__menu::-webkit-scrollbar{display:none}
 .Search__menu[hidden]{display:none}
-.Search__opt{padding:var(--spacing-8) var(--spacing-14);border:0;border-radius:var(--radius-6);background:none;text-align:left;cursor:pointer;font-size:var(--font-size-b3);line-height:var(--line-height-b3);color:var(--neutral-700)}
-.Search__opt:hover,.Search__opt[aria-selected="true"]{background:var(--primary-50)}
+.Search__opt{position:relative;flex:none;display:flex;align-items:center;height:var(--size-36);padding:var(--spacing-8) var(--spacing-14);border:0;background:none;text-align:left;cursor:pointer;
+  font-size:var(--font-size-b3);line-height:var(--line-height-b3);font-weight:400;color:var(--neutral-700);white-space:nowrap}
+.Search__opt::before{content:"";position:absolute;inset:var(--spacing-2) var(--spacing-4);border-radius:var(--radius-4);background:transparent;z-index:-1}
+.Search__opt{isolation:isolate}
+.Search__opt:hover::before,.Search__opt:focus-visible::before,.Search__opt[aria-selected="true"]::before{background:var(--primary-50)}
+.Search__opt[aria-selected="true"]{font-weight:600}
+.Search__opt:focus-visible{outline:none}
 .Search__input{flex:1;min-width:0;height:100%;padding:0 var(--spacing-16);border:0;outline:0;background:none;font:inherit;font-size:var(--font-size-b2);line-height:var(--line-height-b2);color:var(--fg-label-neutral)}
 .Search__input::placeholder{color:var(--fg-label-assistive03)}
 .Search__btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--size-16);height:var(--size-16);margin-right:var(--spacing-16);padding:0;border:0;background:none;color:var(--neutral-600);cursor:pointer;border-radius:var(--radius-4)}

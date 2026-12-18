@@ -11,6 +11,16 @@
 
 `[확인 필요]`
 
+### [관찰] 펼침(Expand) 구조 — Size=medium (2026-12-18 · 권한 및 메일 설정 구성원 모달)
+
+| 항목 | 기준 (Design Library 2753:9063 · Item/TriggerMedium · Item/MenuMedium) |
+|---|---|
+| 펼침 | 메뉴를 따로 띄우지 않고 **트리거와 메뉴가 한 박스로 늘어난다** — `Common/100` 배경 · `Neutral/150` 선 · 8R. 떠 있는 상태라 그림자 `sha01`(§2.5 SelectBox) |
+| 트리거 | 40 높이 · 8/14 · B3-Medium `Neutral/700` · `Icon/Mono/Line/Chevron-down` 12 (펼치면 위로 회전) |
+| 메뉴 | 최대 높이 164 · 아래 여백 4 · 항목 36 = 8/14 · B3-Regular `Neutral/700` |
+| 선택 항목 (Active) | 항목 안쪽 좌우 4 · 위아래 2 여백의 `Primary/50` 4R 배경 + SemiBold. hover · 키보드 포커스도 같은 배경 (라이브러리에 hover 변형이 없어 Active 배경을 씀) |
+| Input/Search 안 필터 | `Input/Search`의 필터(148)는 접힌 상태에선 선 없이 검색창 안에 있고, 펼치면 검색창 선 위에 같은 위치로 박스가 겹쳐 열린다 |
+
 ## 3. HTML
 
 `[확인 필요: 퍼블리싱 클래스 규칙 확정]` — DESIGN.md 확인 필요 표 「HTML 클래스 규칙」
