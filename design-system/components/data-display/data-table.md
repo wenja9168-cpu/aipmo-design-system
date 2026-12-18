@@ -54,6 +54,8 @@
 
 기본 선: `Stroke/Table/Normal`
 
+- **선택 행 글자 굵기**: 테이블에서 Radio · CheckBox로 **행 전체가 선택(Selected)되면** 배경 `Bg/Table/Selected`와 함께 그 행 셀 안 글자의 **weight를 한 단계씩 올립니다** (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). 글자마다 원래 굵기에서 한 단계이므로 Regular 셀은 Medium이 됩니다. Tag · Badge · Chip · 버튼 · 입력 컨트롤은 컴포넌트 규격 그대로 둡니다. 모달 안 표도 같습니다 (2026-12-15 요청 · 2026-12-18 전 화면 적용). **[관찰]**
+
 ## 5. 스크롤 · 페이지
 
 - 세로 스크롤바는 **Body 셀 영역** 우측 상단, padding 4px.
@@ -117,6 +119,7 @@
 - [ ] 데이터가 없을 때 EmptyState가 있는가
 - [ ] 테이블 안 입력 필드가 모두 `small`인가
 - [ ] 행 상태 배경이 `Bg/Table/*` 토큰인가
+- [ ] 선택된 행의 셀 글자가 한 단계 굵어지는가 (Regular → Medium · Medium → SemiBold, Tag · Badge · 버튼 제외)
 - [ ] 하단 Pagination이 Number인가
 - [ ] AI 서술형 셀에 고정 높이가 없고 4가지 상태 UI가 있는가
 

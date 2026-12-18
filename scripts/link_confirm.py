@@ -39,6 +39,14 @@ HC_A = "@media (max-width:1919px){.Stepper-large{width:calc(286px * 32 / 36);hei
 HC_CSS = ":root{--scale-header-control:var(--size-36)}@media (max-width:1919px){:root{--scale-header-control:var(--size-32)}}.guide-btn,.chat-open{width:var(--scale-header-control);height:var(--scale-header-control)}.guide-btn[hidden]{display:none}"
 HC_B = "setHeaderTab(HTAB || (c === 'exec' ? 'off' : 'on'));"
 HC_JS = " document.querySelectorAll('.guide-btn').forEach(g => { g.hidden = c === 'exec'; });"
+SELW = '<style>' + '/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}' + '</style>'
+def sel_weight(s):
+    """선택 행 글자 굵기 규칙(selWeight)을 </head> 앞에 1번만 넣는다"""
+    import re as _re
+    s = _re.sub(r'<style>/\* 선택 행 글자 굵기 \(selWeight\).*?</style>', '', s, flags=_re.S)
+    h = s.index('</head>')
+    return s[:h] + SELW + s[h:]
+
 def header_controls(s):
     s = s.replace(HC_A + HC_CSS, HC_A).replace(HC_A, HC_A + HC_CSS)
     return s.replace(HC_B + HC_JS, HC_B).replace(HC_B, HC_B + HC_JS)
@@ -56,6 +64,7 @@ for f in sorted(files):
     blk = blk.replace("aipmoNavMark(); " + NAV_A, NAV_A).replace(NAV_A, "aipmoNavMark(); " + NAV_A)
     s = s[:a] + blk + s[b:]
     s = header_controls(s)
+    s = sel_weight(s)
     if "(aipmoNav)" not in s:
         h = s.index("<head>") + len("<head>")
         s = s[:h] + "\n" + HEAD + s[h:]

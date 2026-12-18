@@ -716,3 +716,5 @@
 .dates .it .ndot{margin-top:var(--size-8)}
 /* [수정 12/11] 확정 탭도 Figma 89:499894 처럼 SelectBox(small) 표시 · 선택은 잠금 */
 .ptype.ro button.mini-select:disabled .ico10{opacity:1}
+/* 선택 행 글자 굵기 (selWeight): 행 전체 선택 시 셀 글자 weight 한 단계 ↑ (400→500→600→700) · Tag · Badge · 버튼 · 입력 제외 */
+.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}

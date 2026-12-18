@@ -66,6 +66,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 **DataTable**
 - 데이터가 없으면 EmptyState를 함께 둡니다 (빈 테이블만 남기지 않음).
 - 행 상태는 `Bg/Table/*` 토큰으로 표현합니다.
+- Radio · CheckBox로 행이 선택되면 배경 `Bg/Table/Selected` + 셀 글자 weight **한 단계 ↑** (Regular → Medium → SemiBold → Bold, Tag · Badge · 버튼 제외).
 - 테이블 하단 Pagination은 **Number** 타입 (Dot 사용 금지).
 
 **Stepper**

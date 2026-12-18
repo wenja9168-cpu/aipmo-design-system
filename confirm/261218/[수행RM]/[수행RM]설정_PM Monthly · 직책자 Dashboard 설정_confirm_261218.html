@@ -1102,7 +1102,7 @@ tr.is-disabled .Table-Cell{background:var(--bg-table-disabled);color:var(--fg-la
 #mrBody tbody tr:nth-child(even) > .Table-Cell{background:var(--neutral-5)}
 
 </style>
-</head>
+<style>/* 선택 행 글자 굵기 (selWeight) — 테이블에서 Radio · CheckBox로 행 전체가 선택되면 셀 안 글자 weight 한 단계 ↑ (Regular 400 → Medium 500 → SemiBold 600 → Bold 700). Tag · Badge · Chip · 버튼 · 입력 제외 (DESIGN.md · data-table.md, 2026-12-15 요청 · 2026-12-18 전 화면 적용) */.Tbl tbody tr.is-on td{font-weight:500}.tr.chk .c{font-weight:600}.tr.chk .c.no{font-weight:500}.tr.chk .c.count span{font-weight:500}.tr.chk .c.count b{font-weight:600}.mtr.chk .c{font-weight:600}.mtr.chk .c.no{font-weight:500}tbody tr.is-checked.is-rep .Table-Cell,tbody tr.is-checked.is-rep .Table-Cell__text{font-weight:700}tbody tr.is-checked.is-rep .Table-Cell__desc{font-weight:600}</style></head>
 <body>
 <div class="app chat-off">
 <!-- ===== [고정] LNB ===== -->
