@@ -20,7 +20,7 @@ from screens_lib import all_screens  # noqa: E402
 SITE = ROOT / "site"
 
 GROUPS = [
-    ("시작하기", ["README.md", "DESIGN.md", "design-system/index.md", "CLAUDE.md"]),
+    ("시작하기", ["README.md", "DESIGN.md", "design-system/index.md", "CLAUDE.md", "docs/WORK_RULES.md"]),
     ("기준 문서", ["docs/DESIGN_LIBRARY.md", "docs/AiPMO_Design_Library_v2.0.md"]),
     ("Foundation", ["design-system/components/foundation/"]),
     ("Layout", ["design-system/components/layout/", "layout/README.md"]),
@@ -47,6 +47,7 @@ RENAME = {
     "DESIGN.md": "판단 기준",
     "design-system/index.md": "컴포넌트 목차",
     "CLAUDE.md": "AI 작업 규칙",
+    "docs/WORK_RULES.md": "작업 방식 · 설계검토 표기",
     "docs/DESIGN_LIBRARY.md": "Design Library v2.0 (최신)",
     "docs/AiPMO_Design_Library_v2.0.md": "Design Library v2.0 (이전본)",
     "layout/README.md": "표준 레이아웃 템플릿",

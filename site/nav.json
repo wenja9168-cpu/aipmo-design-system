@@ -17,6 +17,10 @@
       {
         "id": "CLAUDE",
         "title": "AI 작업 규칙"
+      },
+      {
+        "id": "docs/WORK_RULES",
+        "title": "작업 방식 · 설계검토 표기"
       }
     ]
   },
