@@ -516,7 +516,7 @@
 | `Scale/gutter/gutter-small` | → `Spacing/8` | → `Spacing/6` | → `Spacing/6` |
 | `Scale/breakpoint` | 1920 | 1536 | 1300 |
 
-**`Scale/radius/container` (2026-12-12)** — Result Container · Chat Container 바깥 반경. 1920 `24R` · 1536 `16R` · 1300 `16R`.
+**`Scale/radius/container` (2026-12-12)** — Result Container · Chat Container 바깥 반경. 1920 `24R` · 1536 `16R` · 1300 `16R`. 컨테이너 모서리에 붙는 내부 요소(Header/Tab 왼쪽 버튼 영역 등)도 같은 토큰을 씁니다 — 고정 `24R`이면 1536 · 1300에서 곡선이 겹칩니다 (2026-12-18).
 - 이유: 해상도가 줄면 컨테이너가 작아져 같은 24R이 상대적으로 더 둥글게 보입니다. 1920과 같은 모양으로 보이도록 1536 · 1300은 16R로 줄입니다.
 - Header/Tab 상단 · Result Container 하단 모서리도 같은 값을 씁니다. 컨테이너 안의 요소(Card 12R · Inputfield 등)는 바꾸지 않습니다.
 
@@ -1307,4 +1307,4 @@ v2.0 파일을 점검하면서 확인된 항목입니다. 반영되면 체크해
 | v2.0 | 2026-12-04 | old 인스턴스 남은 항목(`File(old)`, `(old) Lnb/Searchbar`, 예시 프레임 old 인스턴스) 처리 완료로 정리 · 문서 상단 파일·적용 범위·디자인 문의 문구 수정 | 원정아 |
 | v2.0 | 2026-12-04 | 사용 중인 old 컴포넌트 이름 정리: `Icon/Mono/Line/File(old)` → `Icon/Mono/Line/Folder` (아이콘 목록에 추가, 194종), `(old) Lnb/Searchbar` → `Lnb/Searchbar` | 원정아 |
 | v2.0 | 2026-12-04 | Yellow 40 단계 운영 기준 정리 (20 단계 미운영 사유, 대체 사용 기준 `Yellow/40`) | 원정아 |
-| v2.0 **(최신)** | 2026-12-18 | §4.6 Feedback 사용 기준 추가 — Popup 하단 버튼을 Modal · Alert로 나눔 (Modal 2버튼만 · 조회 전용은 X, Alert 하단 CTA 필수 · 안내만 하면 [확인] 1개 · X만 있는 Alert 금지) · Toast 문구 1줄 30자 이내(공백 포함) · 30자를 넘으면 Alert · Notification은 단일 안내 배너로만 사용(배너 안 버튼 · 체크박스 금지, `Notification/Stack` 미사용), 행동이 필요하면 배너 밖 버튼 + Modal 2버튼 (수행RM 설정 › 대표 사업기회 선정 및 통합 기획검토 261218 결정) | 원정아 |
+| v2.0 **(최신)** | 2026-12-18 | §4.6 Feedback 사용 기준 추가 — Popup 하단 버튼을 Modal · Alert로 나눔 (Modal 2버튼만 · 조회 전용은 X, Alert 하단 CTA 필수 · 안내만 하면 [확인] 1개 · X만 있는 Alert 금지) · Toast 문구 1줄 30자 이내(공백 포함) · 30자를 넘으면 Alert · Notification은 단일 안내 배너로만 사용(배너 안 버튼 · 체크박스 금지, `Notification/Stack` 미사용), 행동이 필요하면 배너 밖 버튼 + Modal 2버튼 (수행RM 설정 › 대표 사업기회 선정 및 통합 기획검토 261218 결정) · §2.7 컨테이너 모서리에 붙는 요소(Header/Tab 왼쪽 영역)도 `Scale/radius/container` 사용 · Monthly 감지 배너 버튼 삭제(Figma 1667:549500 · 1667:549630) · 작업 방식 문서 [WORK_RULES.md](WORK_RULES.md) 추가 (원본 · 작업본 · 최종본 구분, 설계검토 표기, Figma 확인 · 검증) | 원정아 |

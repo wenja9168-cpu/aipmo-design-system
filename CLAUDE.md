@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/index.md 와 @DESIGN.md 를 먼저 읽고, 화면에 필요한 컴포넌트 계약(`design-system/components/<가이드>/*.md`)만 추가로 읽는다.
+UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/index.md 와 @DESIGN.md 와 @docs/WORK_RULES.md 를 먼저 읽고, 화면에 필요한 컴포넌트 계약(`design-system/components/<가이드>/*.md`)만 추가로 읽는다.
 
 읽은 다음, 구현을 시작하기 전에 멈추고 아래를 보고한다.
 - 이번 화면의 핵심 행동
@@ -14,6 +14,12 @@ UI · HTML 프로토타입을 만들기 전에 @README.md 와 @design-system/ind
 - 계약 문서에 없는 컴포넌트 · 토큰 · 아이콘이 필요하면 만들지 말고 구현 전에 보고한다.
 - `DESIGN.md`의 [확인 필요] 항목은 임의로 정하지 않는다.
 - 구현 후 사용한 토큰 · 컴포넌트 · 아이콘 목록을 정리한다.
+
+작업 방식 ([docs/WORK_RULES.md](docs/WORK_RULES.md))
+- 받은 원본 HTML은 고치지 않고 `…_디자인반영_YYMMDD.html` 사본에서 작업한다. 최종 저장본은 설계검토 표기를 뺀 별도 파일로 만든다.
+- 최종 전 작업본에는 설계와 다른 곳을 `[설계 S#]` 칩 · `[설계와 다름 N]` 목록으로, 디자인에 없는 요소를 `[디자인 추가 필요 N]`으로 표시한다. 화면 디자인은 바꾸지 않는 오버레이로만 넣는다.
+- Figma 링크는 MCP로 읽기 전용 확인하고, 아이콘은 Figma 원본 SVG만 쓴다. 원본을 못 보면 짐작해서 만들지 않는다.
+- 1920 · 1536 · 1300 캡처, 콘솔 오류 0, `check_inline.py`로 검증한 뒤 확인한 것과 못 한 것을 나눠 보고한다.
 
 화면 저장 · 유지 규칙 ([screens/README.md](screens/README.md))
 - 신규 디자인 · 화면 워싱이 끝나면 폴더는 `[수행RM]` · `[사전RM]`까지만 만들고 그 아래 단계는 기호(`>`)로만 표시해 `screens/[수행RM]/1depth>2depth>3depth.html` 또는 `screens/[사전RM]/1depth>2depth>3depth.html`(`/`만 ` · `로)로 저장하고 `python3 scripts/sync_screens.py`로 목록을 갱신한다. 업데이트되면 같은 이름의 파일을 갱신한다.

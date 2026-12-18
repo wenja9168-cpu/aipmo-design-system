@@ -5,7 +5,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 | 항목 | 내용 |
 |---|---|
 | 기준 문서 | [docs/DESIGN_LIBRARY.md](docs/DESIGN_LIBRARY.md) **(최신 기준)** |
-| 최종 수정 | 2026-12-12 |
+| 최종 수정 | 2026-12-18 |
 | Figma 파일 | Design Library(v2.0) |
 | 적용 범위 | AiPMO 2.0 리뉴얼 |
 
@@ -80,13 +80,14 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 **Popup (Modal / Alert)**
 - Alert는 문구 **2줄 이내**, 그보다 복잡하면 Modal.
 - Radius `20R` · **Shadow 없음** (딤 `Bg/Common/Dimmed`로 구분) · Header 배경 `Bg/Popup/Header`.
-- 하단 Action은 **2버튼만** (`Button/Actions`). 1버튼은 쓰지 않고, 확정 액션이 없으면 우측 상단 X로만 닫습니다.
+- **Modal** 하단 Action은 **2버튼만** (`Button/Actions`). 1버튼은 쓰지 않고, 조회 전용은 우측 상단 X로만 닫습니다.
+- **Alert**는 하단 CTA **필수**. 결정은 2버튼, 안내만이면 [확인] 1개. X만 있는 Alert는 쓰지 않습니다.
 - 본문은 **좌측 정렬**. 내용이 길면 콘텐츠 높이를 제한하고 헤더 · 하단 버튼을 고정합니다.
 - Width는 378 · 480 · 640 · 800 · 1200 · 1600 중에서만 선택합니다.
 
 **Toast · Notification · Tooltip**
-- Toast는 **580px 고정**, Container 상단 10px 가로 중앙. 여러 개면 같은 위치에 순차 중첩.
-- Notification은 관련 영역 **바로 위**, 아이콘과 메시지를 함께 (텍스트 단독 금지).
+- Toast는 **580px 고정**, Container 상단 10px 가로 중앙. 여러 개면 같은 위치에 순차 중첩. 문구는 **1줄 30자 이내**(공백 포함), 넘으면 Alert + [확인].
+- Notification은 관련 영역 **바로 위**, 아이콘과 메시지를 함께 (텍스트 단독 금지). **단일 배너**만 쓰고 배너 안에 버튼 · 링크 · 체크박스를 넣지 않습니다 (`Notification/Stack` 미사용).
 - Tooltip은 트리거와 **4px** 간격, 꼬리가 대상을 정확히 가리키게.
 
 **Skeleton · DataLoader**
@@ -105,6 +106,8 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 - 정의에 없는 토큰 · 컴포넌트 · 아이콘이 필요하면 **만들지 말고 먼저 보고**합니다.
 - `Internal Only Canvas`의 스타일 · 변수 원본은 편집하지 않습니다. 쓰지 않는 컴포넌트는 삭제하지 않고 `❎ old`로 옮깁니다.
 - 구현이 끝나면 사용한 토큰 · 컴포넌트 · 아이콘 목록을 정리해 공유합니다.
+- 원본 · 작업본 · 최종본 구분, 설계검토 표기(`[설계 S#]` · `[설계와 다름]` · `[디자인 추가 필요]`), Figma 확인 · 검증 순서는 [docs/WORK_RULES.md](docs/WORK_RULES.md)를 따릅니다.
+- Result Container 모서리에 붙는 요소(헤더 탭 왼쪽 영역 등)는 고정 반경 대신 `--scale-radius-container`(24 · 16 · 16)를 씁니다.
 
 ## 8. 알림 메일 예외 규칙
 
@@ -128,4 +131,4 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 
 ---
 
-문의: 원정아 · 기준: `docs/DESIGN_LIBRARY.md` 최종 수정 2026-12-12 · 변경 내역은 [§6 변경 이력](docs/DESIGN_LIBRARY.md#6-변경-이력)
+문의: 원정아 · 기준: `docs/DESIGN_LIBRARY.md` 최종 수정 2026-12-18 · 변경 내역은 [§6 변경 이력](docs/DESIGN_LIBRARY.md#6-변경-이력)
