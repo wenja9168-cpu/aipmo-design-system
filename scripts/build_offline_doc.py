@@ -1,6 +1,6 @@
 """오프라인 단일 파일 「AiPMO 디자인 시스템 문서.html」을 저장소 최신 md로 다시 만든다.
 
-    python3 scripts/build_offline_doc.py                 # ~/Downloads/AiPMO 디자인 시스템 문서.html
+    python3 scripts/build_offline_doc.py                 # ~/Downloads/AiPMO 디자인 시스템 문서.html + 저장소 루트 사본
     python3 scripts/build_offline_doc.py <출력.html>
 
 - scripts/build_site.py --preview 로 nav · md · 화면 템플릿(썸네일 포함)을 넣은 페이지를 만들고,
@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT = Path.home() / "Downloads" / "AiPMO 디자인 시스템 문서.html"
+REPO_COPY = ROOT / "AiPMO 디자인 시스템 문서.html"   # 저장소에도 같은 최종 문서를 둔다 (pre-commit 훅이 커밋에 함께 넣음)
 
 
 def main():
@@ -36,6 +37,9 @@ def main():
         sys.exit(f"외부 참조가 남았어요: {left}")
     dest.write_text(s, encoding="utf-8")
     print(f"오프라인 문서: {dest} ({len(s)//1024:,} KB)")
+    if dest == DEFAULT:
+        REPO_COPY.write_text(s, encoding="utf-8")
+        print(f"저장소 사본: {REPO_COPY.name}")
 
 
 if __name__ == "__main__":
