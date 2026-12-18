@@ -3546,5 +3546,19 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
 })();
 
 </script>
+<script>
+/* 컨펌 파일 간 설정 탭 이동 (261218) — 같은 폴더의 컨펌 파일로 연결. 화면 디자인은 바꾸지 않음 */
+(() => {
+  const MAP = {'단계・점검항목 설정': "[수행RM]설정_단계・점검항목 설정_confirm_261218.html", 'PM Monthly / 직책자 Dashboard 설정': "[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218.html", '대표 사업기회 선정 및 통합': "[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html"};
+  const SEL = '.Tab[aria-label="설정 탭"] [role="tab"], .ptabs > span';
+  const st = document.createElement('style'); st.textContent = '.ptabs > span{cursor:pointer}'; document.head.appendChild(st);
+  document.addEventListener('click', e => {
+    const t = e.target.closest(SEL); if (!t) return;
+    const href = MAP[t.textContent.trim()]; if (!href) return;
+    if (t.classList.contains('is-on') || t.classList.contains('on')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI(href);
+  }, true);
+})();
+</script>
 </body>
 </html>
