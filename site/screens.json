@@ -1371,6 +1371,14 @@
    {
     "date": "2026-12-18",
     "note": "EmptyState 아이콘 절대 규칙 — 구성원 검색 결과 없음 paper 원본 + 문구, 목록 가운데"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "구성원 모달 조직도 Chevron — 펼침 · 접힘 모두 rotate(전환 중 깨짐 해결), Radio selected 흰 점 Library 크기(16→5 · 18→6)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "구성원 모달 조직도 화살표를 Figma 원본 Icon/Mono/Line/Chevron 10×10으로 교체 (Treemenu 903:615683 대조)"
    }
   ],
   "created": "2026-12-18",
@@ -2147,27 +2155,27 @@
   },
   "tokensExtra": [
    {
+    "name": "--size-10",
+    "count": 45
+   },
+   {
     "name": "--stroke-width",
     "count": 42
    },
    {
-    "name": "--size-10",
-    "count": 42
-   },
-   {
     "name": "--size-8",
-    "count": 41
+    "count": 40
    },
    {
     "name": "--size-16",
     "count": 35
    },
    {
-    "name": "--size-4",
-    "count": 34
+    "name": "--size-6",
+    "count": 32
    },
    {
-    "name": "--size-6",
+    "name": "--size-4",
     "count": 32
    },
    {
@@ -2403,9 +2411,13 @@
    {
     "name": "Icon/Mono/Filled/Complete",
     "count": 1
+   },
+   {
+    "name": "Icon/Mono/Line/Chevron",
+    "count": 1
    }
   ],
-  "size": 3227319
+  "size": 3227581
  },
  {
   "id": "screens/[수행RM]/설정>단계・점검항목 설정",
@@ -3670,6 +3682,10 @@
    {
     "date": "2026-12-18",
     "note": "EmptyState 아이콘 절대 규칙 — 이력 0건 · 구분 탭 0건(「반영정보가 없습니다.」) common, 사업기회 검색 결과 없음 paper, 홈 사본 빈 상태 common 원본"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "이력관리 행 펼침 시 Expand Container 위쪽 구분선 생략 (테이블 아코디언 규칙)"
    }
   ],
   "created": "2026-12-11",
@@ -5149,7 +5165,7 @@
     "count": 1
    }
   ],
-  "size": 3964981
+  "size": 3965153
  },
  {
   "id": "screens/[수행RM]/설정>통합 프로토타입",
@@ -5222,6 +5238,18 @@
    {
     "date": "2026-12-18",
     "note": "EmptyState 아이콘 절대 규칙 — 정보 없음 common · 검색/조건 결과 없음 paper (설정 4화면 반영)"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "권한 및 메일 설정 구성원 모달 Chevron rotate · Radio selected 흰 점 Library 크기 반영"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "권한 및 메일 설정 조직도 화살표 Figma 원본으로 교체"
+   },
+   {
+    "date": "2026-12-18",
+    "note": "대표 사업기회 이력관리 아코디언 위쪽 구분선 생략"
    }
   ],
   "created": "2026-12-18",
@@ -6339,15 +6367,15 @@
    },
    {
     "name": "--size-8",
-    "count": 267
+    "count": 266
    },
    {
     "name": "--size-10",
-    "count": 258
+    "count": 261
    },
    {
     "name": "--size-4",
-    "count": 241
+    "count": 239
    },
    {
     "name": "--size-12",
@@ -6719,8 +6747,12 @@
    {
     "name": "Icon/Mono/Filled/Complete",
     "count": 1
+   },
+   {
+    "name": "Icon/Mono/Line/Chevron",
+    "count": 1
    }
   ],
-  "size": 14044371
+  "size": 14044811
  }
 ]

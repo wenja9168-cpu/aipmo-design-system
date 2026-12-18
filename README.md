@@ -41,6 +41,7 @@ AiPMO 2.0 Design Library v2.0으로 화면이나 프로토타입을 만들 때 *
 - Chat Open 시 LNB · Result · Drag · Chat 사이 **8px**.
 - **LNB는 해상도별 커스텀 컴포넌트**입니다. 1920 · 1536 · 1300마다 디자인이 따로 정의되어 있으니 해당 해상도의 `Lnb` 변형을 그대로 씁니다 (1300은 사업기회 관리가 세로 목록). 패널 배경은 쓰지 않습니다.
 - 데이터가 없으면 **반드시 EmptyState**. Result Container · Content 안에서는 높이 **200px 고정**.
+- **[절대 규칙] Chevron 화살표**: Figma 원본 Chevron(`Icon/Mono/Line/Chevron` 10×10) 그대로, rotate로만 방향 전환(뒤집기 scale과 섞지 않음), 하위가 있는 항목엔 누락 금지. **Radio selected** 흰 점 지름 14→4 · 16→5 · 18→6 (Library 1661:2164).
 - **[절대 규칙] EmptyState 아이콘**: 정보 자체가 없음 → `common`(원 + 점), 검색 · 조건 검색 결과 없음 → `paper`(문서). Figma 원본 SVG만, 아이콘 아래 문구 1줄.
 
 ## 4. 컴포넌트 · [§3 Component](docs/DESIGN_LIBRARY.md#3-component) · [§4.3 Controls](docs/DESIGN_LIBRARY.md#43-controls) · [§4.4 Navigation](docs/DESIGN_LIBRARY.md#44-navigation) · [§4.5 DataDisplay](docs/DESIGN_LIBRARY.md#45-datadisplay)
