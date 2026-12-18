@@ -18,7 +18,7 @@ from check_inline import check  # noqa: E402
 from screens_lib import all_screens  # noqa: E402
 
 HIDE = '<style>/* 컨펌본: 검토용 표기(디자인 추가 필요 · 프로토타입 이동 패널) 숨김 — 디자인 아님 */.Need-Panel,.Need-Design{display:none!important}</style>'
-DROP = ('const SPECS', '컨펌 파일 간 설정 탭 이동', 'aipmoProtoHome', '(aipmoNav)')
+DROP = ('const SPECS', '컨펌 파일 간 설정 탭 이동', 'aipmoProtoHome', '(aipmoNav)', '(aipmoTitle)')   # aipmoTitle: 낱장 간 헤더 제목 이어 받기(컨펌 연결용)
 
 
 def clean(s):
