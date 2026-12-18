@@ -1185,21 +1185,16 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   .mnoti .l2{display:flex;align-items:center;flex-wrap:wrap;gap:var(--size-2)}   /* 2번째 줄: 변경 전 → 후 + 질문 */
   .mnoti .lk{flex:none;border:0;background:none;padding:0;font:inherit;font-size:var(--font-size-c1);font-weight:600;color:var(--orange-800);cursor:pointer;display:inline-flex;align-items:center;gap:var(--size-2)}
   .mnoti .lk:hover{color:var(--orange-500)}
-  /* Monthly 감지: 변경 전→후 날짜 + 반영/유지 + 원본 메일 */
+  /* Monthly 감지: 변경 전→후 표시 (261218 버튼 · 원본 메일 삭제) */
   .mnoti .mv{display:inline-flex;align-items:center;gap:var(--size-4);font-weight:500;white-space:nowrap}
   .mnoti .mv .ob{color:var(--orange-700);font-weight:600}   /* Figma 1667:549586: 변경 전 값 SemiBold var(--orange-700) (취소선 없음) */
   .mnoti .mv i{font-style:normal}
   .mnoti .mv .arw{display:inline-flex;flex:none;width:var(--size-12);height:var(--size-12);color:var(--orange-700)}   /* Icon-10 화살표 12×12 */
   .mnoti .mv .arw svg{display:block}
-  .mnoti .ml .ol{display:block;flex:none;width:var(--size-12);height:var(--size-12)}
   .mnoti .mv b{color:var(--orange-600);font-weight:600}
   .mnoti .mq{font-weight:500;white-space:nowrap}   /* 질문 Medium var(--orange-800) */
   .mnoti .ma{flex:none;display:flex;gap:var(--size-4)}
   .mnoti .ma .btn{height:var(--size-24);padding:0 var(--size-8);font-size:var(--font-size-c2)}
-  .mnoti .ml{flex:none;display:inline-flex;align-items:center;gap:var(--size-2);height:var(--size-20);margin-right:var(--size-6);padding:0;border:0;background:none;font:inherit;font-size:var(--font-size-b4);font-weight:500;line-height:1.5;color:var(--primary-500);cursor:pointer}   /* 원본 메일 보기: 버튼과 간격 10 */
-  .mnoti .ml{text-decoration:underline;text-underline-offset:var(--size-2);margin-bottom:var(--size-2)}   /* Figma: 원본 메일 보기 밑줄 · 하단 2 */
-  .mnoti .ml:hover{color:#2f4fd6}
-  .mnoti .ml:focus-visible{outline:var(--size-2) solid var(--primary-500);outline-offset:1px}
   .mnoti.done{border-color:var(--green-200);background:var(--green-40)}   /* Figma 반영 후: Green 배경·보더 */
   .mnoti.done p{color:var(--green-800)}
   .mnoti.done p b{font-weight:600;color:var(--green-600)}
@@ -1209,7 +1204,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   .mnoti.done p .sb{font-weight:500;margin-left:var(--size-4)}   /* Figma: 값과 '로 반영했습니다.' 사이 gap 4 */
   .mnoti.done .l2{display:block}
   .mnoti.done .pfx svg{display:block;color:var(--green-600)}
-  .mnoti.done .ml{color:var(--primary-500)}
   .mnoti .mv em.ni{font-style:normal;font-weight:500;color:#b08a7c}
   #stNoti:empty{display:none}
   #stNoti{margin-bottom:var(--size-4)}
@@ -1244,26 +1238,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   .inote{display:flex;align-items:flex-start;gap:var(--size-2);margin-top:0;font-size:var(--font-size-c1);font-weight:500;line-height:1.5;color:var(--neutral-500)}
   .inote svg{flex:none;margin-top:var(--size-6)}
   .rtabs .mdot{width:5px;height:5px;border-radius:50%;background:var(--red-400);flex:none;align-self:flex-start;margin:5px 0 0 -2px}   /* Figma Bullet(dot) var(--red-400) · 라벨 뒤 간격 2 · 위쪽 정렬 */
-  /* Monthly 원본 메일 팝업 (조회 전용) */
-  #mailModal .hm{width:760px}
-  .ml-meta{display:grid;grid-template-columns:var(--size-64) 1fr;gap:var(--size-6) var(--size-12);margin:0;padding:var(--size-12) var(--size-14);border:var(--stroke-width) solid var(--neutral-100,#e7eaf0);border-radius:var(--size-10);background:#fafbfc;font-size:var(--font-size-b4);line-height:1.5}
-  .ml-meta dt{color:var(--n500,#8a93a3);font-weight:500}
-  .ml-meta dd{margin:0;color:var(--neutral-800,#2b2f38);min-width:0;word-break:break-all}
-  .ml-meta .sj{font-weight:700}
-  .ml-src{display:flex;align-items:center;gap:var(--size-6);font-size:var(--font-size-c1);color:var(--n500,#8a93a3)}
-  .ml-src b{display:inline-flex;align-items:center;height:var(--size-20);padding:0 var(--size-6);border-radius:var(--radius-4);background:var(--primary-50);color:var(--primary-700);font-weight:600}
-  .ml-body{padding:var(--size-4) var(--size-2);font-size:var(--font-size-b4);line-height:1.7;color:var(--neutral-800,#2b2f38)}
-  .ml-body p{margin:0 0 var(--size-10)}
-  .ml-body h4{margin:var(--size-14) 0 var(--size-6);font-size:var(--font-size-b4);font-weight:700}
-  .ml-tbl{width:100%;border-collapse:collapse;font-size:var(--font-size-c1);margin:var(--size-2) 0 var(--size-10)}
-  .ml-tbl th,.ml-tbl td{border:var(--stroke-width) solid #e3e6ec;padding:var(--size-6) var(--size-8);text-align:left}
-  .ml-tbl th{background:#f5f6f8;font-weight:600;color:var(--neutral-700,#4a5160)}
-  .ml-tbl td.d{white-space:nowrap;font-variant-numeric:tabular-nums}
-  .ml-tbl tr.hl td{background:var(--orange-40)}
-  .ml-tbl tr.hl td.nx{color:#e05a00;font-weight:700}
-  .ml-tbl tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--orange-500)}
-  .ml-att{display:inline-flex;align-items:center;gap:var(--size-6);padding:var(--size-6) var(--size-10);border:var(--stroke-width) solid #e3e6ec;border-radius:var(--radius-8);font-size:var(--font-size-c1);color:var(--neutral-700,#4a5160)}
-  .ml-ft{flex:none;display:flex;justify-content:flex-end;padding:var(--size-12) var(--size-20);border-top:var(--stroke-width) solid var(--neutral-100)}
   .mnoti .lk:focus-visible{outline:var(--size-2) solid var(--orange-500);outline-offset:var(--size-2);border-radius:var(--size-2)}
   .info li .bl{width:var(--size-2);height:var(--size-2);border-radius:50%;background:var(--neutral-700);margin-top:9px;flex:none}
   .mtr{display:grid;grid-template-columns:var(--size-28) var(--size-36) var(--size-40) minmax(0,916fr) minmax(150px,200fr);align-items:stretch;min-height:var(--size-36);box-shadow:inset 0 -1px 0 var(--neutral-100);position:relative;background:var(--common-100)}
@@ -1689,12 +1663,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   </div>
 </div>
 
-<div class="hm-dim" id="mailModal" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
-  <div class="hm">
-    <div class="hm-hd"><div class="bar"><div class="tl"><h3 id="mailTitle">Monthly 원본 메일</h3></div><button type="button" class="hm-x" data-mclose aria-label="닫기"><img src="data:image/svg+xml;base64,PHN2ZyBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8ZyBpZD0iY2xvc2UiPgo8ZyBpZD0iSWNvbnMiPgo8dXNlIHhsaW5rOmhyZWY9IiNzdHJva2UwXzBfMTcwIiBzdHJva2U9IiM3QzgzOTAiLz4KPHVzZSB4bGluazpocmVmPSIjc3Ryb2tlMF8wXzE3MCIgc3Ryb2tlPSIjNjY4NEZGIiBzdHJva2Utb3BhY2l0eT0iMC4wOCIvPgo8L2c+CjwvZz4KPGRlZnM+CjxwYXRoIGlkPSJzdHJva2UwXzBfMTcwIiBkPSJNMTcgN0wxMiAxMk0xMiAxMkw3IDE3TTEyIDEyTDcgN00xMiAxMkwxNyAxNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9kZWZzPgo8L3N2Zz4K" alt=""></button></div></div>
-    <div class="hm-bd" id="mailBd"></div>
-  </div>
-</div>
 <div class="hm-dim" id="cfModal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
   <div class="hm">
     <div class="hm-hd">
@@ -2920,8 +2888,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   }
   /* Monthly 감지 Notification (261218 Figma 1667:549500 · 1667:549630) — ① 값 변경(전→후) ② 미입력 항목 신규 보고(미입력→값) ③ 반영/입력 후(저장 안내). 배너 안 버튼·링크 없음
      (이전) ① 값 변경(전→후 + [현재 값 유지]/[반영]) ② 미입력 항목 신규 보고(미입력→값 + [입력 안 함]/[입력])
-     ③ 반영/입력 후(저장 안내 + [반영 취소]/[입력 취소]). 모든 케이스에 [원본 메일 보기]. 확정(View) 상태에서도 노출 — [반영]/[입력] 시 전체 편집 모드로 전환 */
-  const MAIL_BTN = i => `<button type="button" class="ml" data-pact="mail" data-mi="${i}" aria-haspopup="dialog">원본 메일 보기<svg class="ol" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M9.4375 7.02295C9.4375 6.67777 9.71732 6.39795 10.0625 6.39795C10.4074 6.39828 10.6875 6.67797 10.6875 7.02295V9.15918C10.6875 9.56428 10.5259 9.953 10.2395 10.2395C9.953 10.526 9.56437 10.6875 9.15918 10.6875H2.84082C2.43564 10.6875 2.047 10.526 1.7605 10.2395C1.474 9.95299 1.3125 9.56436 1.3125 9.15918V2.84082C1.3125 2.43564 1.474 2.04701 1.7605 1.7605C2.047 1.47399 2.43564 1.3125 2.84082 1.3125H4.97705C5.32213 1.31254 5.60193 1.59246 5.60205 1.9375C5.60201 2.28266 5.3222 2.5625 4.97705 2.5625H2.84082L2.78589 2.56738C2.73244 2.57803 2.6834 2.60518 2.64429 2.64429C2.5922 2.69638 2.5625 2.76714 2.5625 2.84082V9.15918C2.5625 9.23286 2.5922 9.30362 2.64429 9.35571C2.69638 9.4078 2.76717 9.4375 2.84082 9.4375H9.15918C9.23283 9.4375 9.30363 9.4078 9.35571 9.35571C9.39467 9.31668 9.42074 9.26742 9.4314 9.21411L9.4375 9.15918V7.02295Z"/><path d="M9.62055 1.49563C9.86463 1.25165 10.2603 1.25159 10.5043 1.49563C10.7483 1.73968 10.7483 2.13536 10.5043 2.37942L6.44184 6.44192C6.19777 6.68599 5.80213 6.68599 5.55805 6.44192C5.31398 6.19784 5.31398 5.80221 5.55805 5.55813L9.62055 1.49563Z"/><path d="M9.43848 4.85254V2.5625H7.14844C6.80326 2.5625 6.52344 2.28268 6.52344 1.9375C6.52344 1.59232 6.80326 1.3125 7.14844 1.3125H10.0635C10.4084 1.31275 10.6885 1.59248 10.6885 1.9375V4.85254C10.6883 5.19741 10.4083 5.47729 10.0635 5.47754C9.71841 5.47754 9.43865 5.19757 9.43848 4.85254Z"/></svg></button>`;   /* Figma Button text·primary + Icon/Mono/Line/Outlink (12×12 프레임 · 채움 패스 — 선 두께 깨짐 방지) */
+     ③ 반영/입력 후(저장 안내 + [반영 취소]/[입력 취소]). 모든 케이스에 [원본 메일 보기] — 261218 [현재 기준일 유지] · [원본 메일 보기] 기능 삭제 확정. 확정(View) 상태에서도 노출 — [반영]/[입력] 시 전체 편집 모드로 전환 */
   const MON_Q = {name:['변경된 단계명으로 반영할까요?','현재 기준일 유지','날짜 반영'], period:['변경된 날짜로 반영할까요?','현재 기준일 유지','날짜 반영'], date:['변경된 날짜로 반영할까요?','현재 기준일 유지','날짜 반영']};   /* [질문, 유지 버튼, 반영 버튼] — Figma 1651:1276154 '현재 기준일 유지' / '날짜 반영' */
   const monVal = m => m.kind === 'name' ? m.row.name : m.kind === 'period' ? `${+m.row.start}|${+m.row.end}` : (m.row.date ? +m.row.date : null);
   function monSync(){   // 261218: 버튼 대신 사용자가 감지 행의 값을 직접 수정 → 반영(초록) 안내
@@ -3209,7 +3176,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   }
 
   /* ---------- 모달 관리: 한 화면에 1개만 ---------- */
-  const MODALS = {hist:'#histModal', cf:'#cfModal', mail:'#mailModal'};
+  const MODALS = {hist:'#histModal', cf:'#cfModal'};
   let curModal = null, modalRet = null;
   function showModal(k){
     closeSB(); st.dp = null; st.asOpen = null; render();
@@ -3217,7 +3184,7 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     if (!curModal) modalRet = document.activeElement;
     Object.entries(MODALS).forEach(([n, sel]) => $(sel).classList.toggle('show', n === k));
     curModal = k;
-    ({hist:histRender, cf:cfRender, mail:mailRender})[k]();
+    ({hist:histRender, cf:cfRender})[k]();
     $(`${MODALS[k]} .hm-bd`).scrollTop = 0;
     (k === 'cf' ? $('#cfReason') : $(`${MODALS[k]} .hm-x`)).focus();
   }
@@ -3243,14 +3210,13 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     return m.kind === 'name' ? m.row.name : m.kind === 'period' ? stRange(m.row) : (m.row.date ? fmt(m.row.date) : null);
   }
   const monA = m => m.kind === 'name' ? m.next : m.kind === 'period' ? stRange(m.row, m.applied ? null : m.next) : fmt(m.next);
-  let monMail = null, monMailFocus = null;
-  function monDetectStage(){   // 예시: 설계 종료일 +10일, '테스트' → '통합테스트'
+    function monDetectStage(){   // 예시: 설계 종료일 +10일, '테스트' → '통합테스트'
     monList = monList.filter(m => m.tab !== 'stage');
     const d = st.rows.find(r => r.name === '설계'), t = st.rows.find(r => r.name === '테스트'), out = [];
     if (d) out.push({tab:'stage', kind:'period', row:d, next:addDays(d.end,10), applied:false, mItem:'설계 단계 기준일', mb:stRange(d), ma:stRange(d, addDays(d.end,10)), why:'고객 요청 화면 추가로 설계 기간 10일 연장'});
     if (t) out.push({tab:'stage', kind:'name', row:t, from:t.name, next:'통합테스트', applied:false, mItem:'테스트 단계명', mb:t.name, ma:'통합테스트', why:'고객 요청으로 단위·통합 테스트를 한 단계로 통합 수행'});
     monList = out.concat(monList);
-    if (monMail) monMail.items = out.concat(monMail.items.filter(m => m.tab !== 'stage'));
+    
   }
   function monDetectMs(){   // 예시: 설계 Baseline(미입력) 신규 보고 · 1차 Open 변경 · 2차 Open(미입력) 신규 보고
     const d = st.rows.find(r => r.name === '설계'), out = [];
@@ -3261,32 +3227,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     if (ms.rows.open[0]) out.push(mk('open', ms.rows.open[0], new Date(2025,0,11), '설계 지연 및 통합테스트 범위 확대로 2주 순연'));
     if (ms.rows.open[1]) out.push(mk('open', ms.rows.open[1], new Date(2025,2,3), '2차 Open(모바일 채널) 일정 신규 협의'));
     monList = monList.concat(out);
-  }
-  /* Monthly 원본 메일 (서비스에 적재된 외부 메일 · 조회 전용). 클릭한 감지 건의 행을 강조 */
-  function mailRender(){
-    const M = monMail; if (!M) return;
-    const rows = M.items.map(m => `<tr class="${m === monMailFocus ? 'hl' : ''}"><td>${esc(MON_TAB[m.tab])}</td><td>${esc(m.mItem)}</td><td class="d">${esc(m.mb)}</td><td class="d nx">${esc(m.ma)}</td><td>${esc(m.why)}</td></tr>`).join('');
-    $('#mailBd').innerHTML = `
-      <div class="ml-src"><b>${esc(M.src)}</b>${esc(M.loaded)} 서비스 적재 · 메일 원문은 수정할 수 없습니다.</div>
-      <dl class="ml-meta">
-        <dt>제목</dt><dd class="sj">${esc(M.subject)}</dd>
-        <dt>보낸 사람</dt><dd>${esc(M.from)}</dd>
-        <dt>받는 사람</dt><dd>${esc(M.to)}</dd>
-        <dt>참조</dt><dd>${esc(M.cc)}</dd>
-        <dt>보낸 날짜</dt><dd>${esc(M.sent)}</dd>
-      </dl>
-      <div class="ml-body">
-        <p>안녕하세요, ${esc(M.proj)} PM 김도윤입니다.<br>11월 Monthly 보고 드립니다.</p>
-        <h4>1. 진척 현황</h4>
-        <p>· 계획 대비 실적: 계획 62.0% / 실적 58.4% (GAP -3.6%p)<br>· 설계 단계 산출물 고객 검토 진행 중 (화면설계서 2차 리뷰 11/14 완료)</p>
-        <h4>2. 단계 및 주요 일정 변경</h4>
-        <table class="ml-tbl"><thead><tr><th>구분</th><th>항목</th><th>기존</th><th>변경</th><th>사유</th></tr></thead><tbody>${rows}</tbody></table>
-        <p>※ 상기 내용은 현업(수행 고객) 담당자와 협의 완료된 사항이며, 계약 담당자에게는 별도 공문으로 공유 예정입니다.</p>
-        <h4>3. 이슈 및 리스크</h4>
-        <p>· 대외계 인터페이스 사양 확정 지연 → 11월 말까지 확정 요청</p>
-        <p>감사합니다.<br>김도윤 드림</p>
-        <span class="ml-att"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8.5 5.5 5.3 8.7a2 2 0 0 1-2.8-2.8L6 2.4a1.3 1.3 0 0 1 1.9 1.9L4.6 7.6"/></svg>11월_Monthly_보고서.pptx · 2.4MB</span>
-      </div>`;
   }
   const pulseBtn = sel => { const b = $(sel); if (b) { b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse'); } };
   function monApply(i){
@@ -3321,7 +3261,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
     if (a.dataset.pact === 'apply') monApply(i);
     else if (a.dataset.pact === 'undo') monUndo(i);
     else if (a.dataset.pact === 'keep') monKeep(i);
-    else if (a.dataset.pact === 'mail') { monMailFocus = monList[i]; showModal('mail'); }
   }, true);
   /* 단계/기간 Notification + 상태 탭(설정중) 미확인 점 — applyView 에서 호출 */
   function monPaint(){
@@ -3479,7 +3418,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
   $('#histModal').addEventListener('input', e => { if (e.target.id !== 'rsnTa') return; hs.draft = e.target.value; $('#rsnCnt').textContent = `${e.target.value.length}/500`;
     if (e.target.value.trim()) { e.target.classList.remove('err'); $('#rsnErr').hidden = true; } });
   $('#toastMore').addEventListener('click', e => { e.stopPropagation(); $('#toast').classList.remove('show'); const a = toastAct; toastAct = null; if (a) a.fn(); });
-  $('#mailModal').addEventListener('click', e => { e.stopPropagation(); if (e.target === e.currentTarget || e.target.closest('[data-mclose]')) hideModal(); });
   $('#histModal').addEventListener('click', e => {
     e.stopPropagation();
     if (e.target === e.currentTarget && hs.edit) return;   // 사유 수정 중에는 딤 클릭으로 닫지 않음 (입력 보호)
@@ -3578,9 +3516,6 @@ body,.app{background:linear-gradient(rgba(154,161,173,.04),rgba(154,161,173,.04)
      [저장] → 설정 확정에서 사유 입력 후 확정하면 Notification 사라짐 */
   /* Monthly 감지: 자동 반영하지 않음 — 전→후 날짜를 보여주고 사용자가 [반영]/[현재 일정 유지] 선택 (Baseline·Open 모두) */
   monList = []; monDetectStage(); monDetectMs();
-  monMail = {items:monList.slice(), src:'PM Monthly (11월)', loaded:'2026.11.18 09:12', proj:PROJ_NM,
-    subject:`[${PROJ_NM}] 11월 Monthly 보고`, from:'김도윤 PM <pm.kim@example.com>',
-    to:'PMO <pmo@example.com>', cc:'사업관리팀 <biz@example.com>', sent:'2026.11.18 (수) 08:47'};
   takeSnap();   // 처음 진입: 설정중(편집 모드)
   const fm = monList.find(m => m.tab !== 'stage'); if (fm) { ms.open = true; ms.tab = fm.tab; }
   msRender(); render();
