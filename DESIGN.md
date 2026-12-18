@@ -127,6 +127,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 외부 보고(Monthly 등)로 값 변경이 감지된 칸은 Stroke `Red/400` + 값 옆 red dot(5×5, `Red/400`)으로 표시합니다. 점은 값 텍스트 끝에서 2, 윗선은 달력 아이콘 윗선에 맞춥니다 (Figma 34:738127). **[관찰]**
   - HTML: 입력 글자는 Input 높이 전체를 기준으로 세로 가운데 정렬합니다. 글자 줄 높이만큼의 상자를 가운데 두면 1배율 화면에서 글자가 아이콘보다 1~2px 떠 보입니다. **[관찰]**
   - 감지 칸을 사용자가 직접 수정하면 반영 상태(배너 `complete`), 원래 감지 값으로 되돌리면 감지 상태(`warning`)로 돌아갑니다 ([input.md](design-system/components/controls/input.md)). **[관찰]**
+  - 구성원 검색 Input은 Input 전체를 누르면 모달이 열립니다. **1명 지정 칸**은 Input 안에 이름(+ 바꿨으면 「변경됨」 배지)만 두고 Chip을 쓰지 않습니다. **여러 명 지정 칸**은 Input 안에 「부서 > 이름 외 N명」, 아래에 Chip 1줄 + 「N명 더보기」(누르면 모달)를 둡니다 ([input.md](design-system/components/controls/input.md) 「구성원 검색 Input」). **[관찰]**
 - **Notification** ([notification.md](design-system/components/feedback/notification.md)): 관련 영역 바로 위. 상태별 Status를 씁니다 — 변경 감지·확인 요청은 `warning`, 반영 완료는 `complete`. **[관찰]**
   - 아이콘 + 안내 문구만 있는 **단일 배너**로 씁니다. 배너 안에 버튼 · 체크박스 · 여러 건의 변경 목록을 넣지 않고(Monthly 감지의 「변경 전 → 후」 한 줄은 Figma 원본대로 허용), `Notification/Stack`은 쓰지 않습니다. 반영 · 유지 같은 행동은 배너 밖 버튼 → Modal(2버튼)로 처리합니다.
   - `complete` 아이콘은 라이브러리 원본 `Icon/Mono/Line/Alert/Check`(`Green/600`)를 씁니다. 체크 아이콘을 직접 그리지 않습니다.

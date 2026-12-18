@@ -22,6 +22,8 @@
 | HTML | `.Badge-Changed` = 4/8 · `radius-full` · 배경 `--blue-50` · 글자 · 아이콘 `--blue-600` · C1-Medium. 라이브러리 Badge blue 배경은 원본이 변수 미연결(#E0EDFF)이라 가장 가까운 `--blue-50`을 씀 |
 | 화면 | 수행RM 설정 › 권한 및 메일 설정 (Figma 18:490398) |
 
+- **Chip — 구성원 선택 결과**: 1명 지정 칸은 Chip 없이 Input 안에 값, 여러 명 지정 칸은 Input 안 「부서 > 이름 외 N명」 + 아래 Chip 1줄 + 「N명 더보기」(→ 모달). 자세한 규칙은 [input.md](../controls/input.md) 「구성원 검색 Input」 (2026-12-18). **[관찰]**
+
 ## 3. HTML
 
 `[확인 필요: 퍼블리싱 클래스 규칙 확정]` — DESIGN.md 확인 필요 표 「HTML 클래스 규칙」
