@@ -1,6 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>/* 컨펌 낱장 연결 · 탭 이동 깜빡임 방지 (aipmoNav) — 이동 직후 첫 화면은 등장 애니메이션 · 전환 없이 그리고 Chat 상태를 이어 받음 */
+window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stringify({chat: !!document.querySelector('.chat') && !document.querySelector('.chat-off')})); } catch (e) {} };
+(() => {
+  let nav = null; try { nav = JSON.parse(sessionStorage.getItem('aipmoNav') || 'null'); sessionStorage.removeItem('aipmoNav'); } catch (e) {}
+  const st = document.createElement('style');
+  st.textContent = '@view-transition{navigation:auto}html{background:var(--bg-common-normal)}' + (nav ? 'html.nav-in *,html.nav-in *::before,html.nav-in *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' : '');
+  document.head.appendChild(st);
+  if (!nav) return;
+  const r = document.documentElement; r.classList.add('nav-in');
+  addEventListener('DOMContentLoaded', () => { if (nav.chat && window.AiPMOLayout) window.AiPMOLayout.setChat(true); });
+  addEventListener('load', () => setTimeout(() => r.classList.remove('nav-in'), 600));
+})();
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218</title>
@@ -3248,14 +3262,14 @@ window.__HOME_TPL = "<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=
 <script>
 /* 컨펌 파일 간 설정 탭 이동 (261218) — 같은 폴더의 컨펌 파일로 연결. 화면 디자인은 바꾸지 않음 */
 (() => {
-  const MAP = {'단계・점검항목 설정': "[수행RM]설정_단계・점검항목 설정_confirm_261218.html", 'PM Monthly / 직책자 Dashboard 설정': "[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218.html", '대표 사업기회 선정 및 통합': "[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html"};
+  const MAP = {'권한 및 메일 설정': "[수행RM]설정_권한 및 메일 설정_confirm_261218.html", '단계・점검항목 설정': "[수행RM]설정_단계・점검항목 설정_confirm_261218.html", 'PM Monthly / 직책자 Dashboard 설정': "[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_261218.html", '대표 사업기회 선정 및 통합': "[수행RM]설정_대표 사업기회 선정 및 통합_confirm_261218.html"};
   const SEL = '.Tab[aria-label="설정 탭"] [role="tab"], .ptabs > span';
   const st = document.createElement('style'); st.textContent = '.ptabs > span{cursor:pointer}'; document.head.appendChild(st);
   document.addEventListener('click', e => {
     const t = e.target.closest(SEL); if (!t) return;
     const href = MAP[t.textContent.trim()]; if (!href) return;
     if (t.classList.contains('is-on') || t.classList.contains('on')) return;
-    e.preventDefault(); e.stopImmediatePropagation(); location.href = encodeURI(href);
+    e.preventDefault(); e.stopImmediatePropagation(); aipmoNavMark(); location.href = encodeURI(href);
   }, true);
 })();
 </script>

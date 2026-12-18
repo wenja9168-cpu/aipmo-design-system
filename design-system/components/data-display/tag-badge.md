@@ -11,6 +11,17 @@
 
 `[확인 필요]`
 
+### [관찰] Badge/Changed — 「변경됨」 (2026-12-18 등록)
+
+| 항목 | 내용 |
+|---|---|
+| Figma | Design Library `Badge/Changed` [13903:104342](https://www.figma.com/design/QdSoU2FW4XqAOUNUerpOLv/?node-id=13903-104342) · key `b713337d3faf09bd61f466f01cf8278289f4070e` |
+| 구성 | `Badge` small · solid · blue 인스턴스 + Prefix `Icon/Mono/Filled/Complete`(8) + 문구 「변경됨」 (Detach 없음) |
+| 언제 | 1명만 지정하는 담당자 칸(PM · 수신처 등)에서 저장된 값과 다른 사람으로 바꿨을 때, 바뀐 값 옆에 1개만 붙인다. 완료 메시지(「A→B으로 변경되었습니다.」)와 함께 쓴다 |
+| 쓰지 않는 곳 | 여러 명을 지정하는 칸(추가 · 삭제는 칩으로 보임) · 테이블 셀 상태 표시(Tag/Status 사용) |
+| HTML | `.Badge-Changed` = 4/8 · `radius-full` · 배경 `--blue-50` · 글자 · 아이콘 `--blue-600` · C1-Medium. 라이브러리 Badge blue 배경은 원본이 변수 미연결(#E0EDFF)이라 가장 가까운 `--blue-50`을 씀 |
+| 화면 | 수행RM 설정 › 권한 및 메일 설정 (Figma 18:490398) |
+
 ## 3. HTML
 
 `[확인 필요: 퍼블리싱 클래스 규칙 확정]` — DESIGN.md 확인 필요 표 「HTML 클래스 규칙」

@@ -1,0 +1,54 @@
+"""같은 날짜 컨펌 폴더의 수행RM 설정 화면(낱장 파일)끼리 설정 탭 · 뒤로 이동을 연결하고,
+파일 사이를 옮길 때 깜빡이지 않게 한다 (docs/WORK_RULES.md §8).
+
+    python3 scripts/link_confirm.py 261218
+
+- 설정 탭 MAP: 폴더에 있는 컨펌 파일만 넣는다 (권한 및 메일 · 단계・점검항목 · PM Monthly · 대표 사업기회).
+- 깜빡임 방지(aipmoNav): 이동 직전 Chat 열림 상태를 sessionStorage에 남기고, 도착한 파일은
+  첫 화면을 등장 애니메이션 · 전환(transition) 없이 그린 뒤 Chat 상태를 그대로 이어 받는다.
+  html 배경을 화면 배경색으로 칠해 로딩 중 흰 화면이 번쩍이지 않게 한다.
+- 화면 디자인은 바꾸지 않는다. 저장 화면(screens/)에 넣을 때는 finalize_screen.py가 함께 뺀다.
+- ~/Downloads/AiPMO_컨펌_YYMMDD/ 가 있으면 같은 파일을 복사한다.
+"""
+import glob, json, os, shutil, sys
+
+YMD = (sys.argv[1:] or [__import__("datetime").date.today().strftime("%y%m%d")])[0]
+D = f"confirm/{YMD}/[수행RM]"
+TABS = [("권한 및 메일 설정", f"[수행RM]설정_권한 및 메일 설정_confirm_{YMD}.html"),
+        ("단계・점검항목 설정", f"[수행RM]설정_단계・점검항목 설정_confirm_{YMD}.html"),
+        ("PM Monthly / 직책자 Dashboard 설정", f"[수행RM]설정_PM Monthly · 직책자 Dashboard 설정_confirm_{YMD}.html"),
+        ("대표 사업기회 선정 및 통합", f"[수행RM]설정_대표 사업기회 선정 및 통합_confirm_{YMD}.html")]
+HEAD = """<script>/* 컨펌 낱장 연결 · 탭 이동 깜빡임 방지 (aipmoNav) — 이동 직후 첫 화면은 등장 애니메이션 · 전환 없이 그리고 Chat 상태를 이어 받음 */
+window.aipmoNavMark = () => { try { sessionStorage.setItem('aipmoNav', JSON.stringify({chat: !!document.querySelector('.chat') && !document.querySelector('.chat-off')})); } catch (e) {} };
+(() => {
+  let nav = null; try { nav = JSON.parse(sessionStorage.getItem('aipmoNav') || 'null'); sessionStorage.removeItem('aipmoNav'); } catch (e) {}
+  const st = document.createElement('style');
+  st.textContent = '@view-transition{navigation:auto}html{background:var(--bg-common-normal)}' + (nav ? 'html.nav-in *,html.nav-in *::before,html.nav-in *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}' : '');
+  document.head.appendChild(st);
+  if (!nav) return;
+  const r = document.documentElement; r.classList.add('nav-in');
+  addEventListener('DOMContentLoaded', () => { if (nav.chat && window.AiPMOLayout) window.AiPMOLayout.setChat(true); });
+  addEventListener('load', () => setTimeout(() => r.classList.remove('nav-in'), 600));
+})();
+</script>
+"""
+NAV_A = "location.href = encodeURI("
+files = [f for f in glob.glob(os.path.join(glob.escape(D), "*_confirm_*.html")) if "통합 프로토타입" not in f]
+have = {os.path.basename(f) for f in files}
+MAP = "const MAP = {" + ", ".join(f"'{t}': {json.dumps(n, ensure_ascii=False)}" for t, n in TABS if n in have) + "};"
+dl = os.path.expanduser(f"~/Downloads/AiPMO_컨펌_{YMD}")
+for f in sorted(files):
+    s = open(f, encoding="utf-8").read()
+    a = s.index("/* 컨펌 파일 간 설정 탭 이동"); b = s.index("</script>", a)
+    blk = s[a:b]
+    i = blk.index("const MAP = {"); j = blk.index("};", i) + 2
+    blk = blk[:i] + MAP + blk[j:]
+    blk = blk.replace("aipmoNavMark(); " + NAV_A, NAV_A).replace(NAV_A, "aipmoNavMark(); " + NAV_A)
+    s = s[:a] + blk + s[b:]
+    if "(aipmoNav)" not in s:
+        h = s.index("<head>") + len("<head>")
+        s = s[:h] + "\n" + HEAD + s[h:]
+    open(f, "w", encoding="utf-8").write(s)
+    if os.path.isdir(dl):
+        shutil.copyfile(f, os.path.join(dl, os.path.basename(f)))
+    print("연결", os.path.basename(f), "· 탭", blk.count("': "), "· 이동", blk.count("aipmoNavMark();"))
