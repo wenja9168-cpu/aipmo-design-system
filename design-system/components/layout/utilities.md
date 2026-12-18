@@ -10,6 +10,7 @@
 ## 2. 규칙
 
 `[확인 필요]`
+- Result Container(세로 스크롤): 높이가 길어지면 스크롤은 되지만 **우측 스크롤바는 보이지 않게** 한다 — `.ResultContainer{scrollbar-width:none}` · `.ResultContainer::-webkit-scrollbar{display:none}` (2026-12-18). Chat · 테이블 · 팝업 스크롤바는 기존 규칙 그대로. **[관찰]**
 
 ## 3. HTML
 

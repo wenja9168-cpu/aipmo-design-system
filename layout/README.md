@@ -109,7 +109,7 @@
 - Chat 입력(Chat/Inputfield · Figma 1989:567455): 패딩 16·16·8·16, 입력칸 아래 Badge/AI/Text 「AI가 작성한 내용은 채팅으로 수정할 수 있습니다.」 (AI 아이콘 8 · Caption/C3 Medium · Primary/400, 왼쪽 12).
 - Chat 스크롤(Scroll · Figma 1989:567455): 막대 4 · Neutral/150 · 완전 둥글게, 트랙 라인 없음, Chat 오른쪽 끝에서 8 안쪽 (WebKit/Chromium 스크롤바 스타일).
 - 컨테이너 반경: Result Container(Header/Tab 상단 포함) · Chat Container 바깥 반경은 `--scale-radius-container` — 1920 24 · 1536 16 · 1300 16. 해상도가 줄면 컨테이너가 작아져 같은 24R이 더 둥글게 보이므로 모양을 맞추려고 줄임 (2026-12-12, Figma 변수 미등록 → DESIGN_LIBRARY §5).
-- Result Container 스크롤: Chat 스크롤과 같은 스타일 (막대 4 · Neutral/150 · 완전 둥글게, 오른쪽 끝에서 8 안쪽). 트랙(드래그 영역)의 라인 · Fill 컬러 없음 (2026-12-12).
+- Result Container 스크롤: 높이가 길어지면 스크롤은 되지만 **우측 스크롤바는 보이지 않게** 한다 (`scrollbar-width:none` · `::-webkit-scrollbar{display:none}`, 2026-12-18 사용자 결정). 이전(2026-12-12)에는 Chat 스크롤과 같은 막대 4 · Neutral/150을 보였다.
 - 예외값 추가: Chat 버튼 Active=false 그림자 rgba 2개 — 대응 토큰 없음(제안 대상). Figma Chat 오른쪽 여백 10 vs 템플릿 8(app padding) — 미반영.
 
 ## 단일 파일 (인라인)
