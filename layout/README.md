@@ -81,6 +81,8 @@
 - Stepper(large, Design Library 12887:246016): HTML 구성. 단계를 누르면 그 단계가 펼쳐지고(진행중) 나머지는 접힘 — 너비·위치·색이 0.28s로 전환. 모양은 Figma 형상 SVG path(inside stroke 1), 글자는 텍스트, 진행중 옆 아이콘은 Icon/Mono/Line/Promis(단계색 300). `?stepper=sales|bid|contract|exec` (기본 exec, 수행 단독 제외), 화면에서는 `AiPMOLayout.setStepper('bid')`. `stepper/*.svg`는 비교용 원본(템플릿에서 쓰지 않음).
 - 그 밖에: `AiPMOLayout.setLayout('full'|'sticky')`, `AiPMOLayout.setChat(true|false)`, `AiPMOLayout.setHeaderTab('on'|'off')`, `?tab=0~3`, `?htab=on|off`.
 - 템플릿 기본 Stepper가 `exec`이므로 **기본 열기 화면은 Header/Tab 미노출**이다. Header/Tab 케이스는 `?stepper=sales|bid|contract` 또는 `?htab=on`으로 연다.
+- 헤더 우측 컨트롤(Stepper · FloatingGuide 아이콘 버튼 · Chat 펼치기 버튼)은 **같은 높이**로 맞춘다 — 1920 36 / 1536 · 1300 32. 버튼은 정사각형(36×36 · 32×32)이고 안 아이콘 크기는 그대로. 템플릿 변수 `--scale-header-control`이 해상도에 따라 자동으로 바꾼다 (2026-12-18).
+- FloatingGuide 아이콘 버튼은 **수행(exec) 단계가 활성화되어 있으면 미노출**한다. 템플릿 `setStepper`가 단계에 따라 자동으로 숨기고 보인다 (2026-12-18).
 
 ### Header/Tab 미노출 케이스 — Stepper 단계 = 수행 (2026-12-11 지정)
 - **수행 단계(수행RM) 시안은 모두 Header/Tab을 표시하지 않는다.** Stepper는 `exec`(수행)로 둔다.
