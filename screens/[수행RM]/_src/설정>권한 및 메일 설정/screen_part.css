@@ -236,3 +236,27 @@ svg{shape-rendering:geometricPrecision}
 .Pick__ckall:focus-visible,.Chip__ck:focus-visible,.Button--outline-assistive-xsmall:focus-visible{outline:none;box-shadow:var(--shadow-focus)}
 .Pick__none{margin:var(--spacing-4) 0 0;font-size:var(--font-size-c1);line-height:var(--line-height-c1);color:var(--fg-label-assistive03)}
 .Tbl .Check-Wrap,.Tbl .Radio{vertical-align:middle}
+
+/* 화면 Input: 전체가 모달 호출 영역 */
+#tabPerm .Input{cursor:pointer}
+#tabPerm .Input__field{cursor:pointer}
+
+/* 선택된 구성원 — 담당자 여러 명 지정 시 (Figma 1556:740344 1줄 · 1556:740282 더보기 후 고정 높이 스크롤)
+   타이틀 B4-Semibold Neutral/800 + 「(총 N명)」 B4-Medium Neutral/500 (N Primary/500) · 우측 Button text-link assistive small 「전체 삭제」
+   카드 Neutral/10 · Neutral/100 stroke · 8R · padding 8 · 칩 wrap gap 2/4 · 더보기 칩 Primary/50(stroke 없음) + Add 10 */
+.Sel{display:flex;flex-direction:column;gap:var(--spacing-6)}
+.Sel[hidden]{display:none}
+.Sel__bar{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-8)}
+.Sel__tit{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-b4);line-height:var(--line-height-b4);font-weight:600;color:var(--neutral-800);white-space:nowrap}
+.Sel__tot{font-weight:500;color:var(--neutral-500)}
+.Sel__tot b{font-weight:500;color:var(--primary-500)}
+.Button--text-link-assistive-small{position:relative;display:inline-flex;align-items:center;flex:none;padding:0;border:0;background:none;cursor:pointer;
+  font-size:var(--font-size-c1);line-height:var(--line-height-c1);font-weight:500;color:var(--neutral-700);white-space:nowrap}
+.Button--text-link-assistive-small::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--stroke-width);background:var(--neutral-700)}
+.Button--text-link-assistive-small:focus-visible,.Sel__more:focus-visible{outline:none;box-shadow:var(--shadow-focus);border-radius:var(--radius-4)}
+.Sel__card{padding:calc(var(--spacing-8) - var(--stroke-width));border:var(--stroke-width) solid var(--neutral-100);border-radius:var(--radius-8);background:var(--neutral-10)}
+.Sel.is-open .Sel__card{max-height:calc(var(--size-80) + var(--size-18));overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--neutral-250) transparent}
+.Sel__chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--spacing-2) var(--spacing-4)}
+.Sel__chips .Chip[hidden]{display:none}
+.Sel__more{border-color:var(--primary-50);cursor:pointer;font:inherit}
+.Sel__more svg{display:block;flex:none;width:var(--size-10);height:var(--size-10);color:var(--primary-500)}
