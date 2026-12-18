@@ -2286,7 +2286,7 @@ function renderToolbar() {
   setBtn(&#x27;#btnAmt&#x27;, {dis: PM || ed, tip: ed ? &#x27;편집 중에는 사용할 수 없습니다&#x27; : &#x27;&#x27;});
   setBtn(&#x27;#btnDel&#x27;, {dis: PM || ed, tip: PM ? &#x27;사업기회 삭제는 PMO만 할 수 있습니다&#x27; : &#x27;편집 중에는 사용할 수 없습니다&#x27;});
   setBtn(&#x27;#btnEdit&#x27;, {show: !ed, dis: PM});
-  setBtn(&#x27;#btnRemerge&#x27;, {dis: PM || ed || PEND.length === 0, tip: ed ? &#x27;편집 중에는 통합할 수 없습니다. 저장 또는 편집 취소 후 가능합니다&#x27; : &#x27;반영할 변경사항이 없습니다&#x27;});
+  setBtn(&#x27;#btnRemerge&#x27;, {show: !ed, dis: PM || PEND.length === 0, tip: &#x27;반영할 변경사항이 없습니다&#x27;});   // 편집 중 숨김 (261218 사용자 결정): 설계 ⑥은 비활성 표시 → 한 영역 Primary 1개([저장]) · 편집 중 사용 불가
   // 편집 툴바(디자인 2071:701)는 그대로 두고, 설계서 ⑥에서 비활성인 버튼은 비활성 · [편집 취소]는 디자인 추가 필요
   setBtn(&#x27;#btnEdAdd&#x27;, {show: false}); setBtn(&#x27;#btnRowAdd&#x27;, {show: false}); setBtn(&#x27;#btnRowDel&#x27;, {show: false});   // 설계서에 없는 [행 추가]·[행 삭제] · 중복 [사업기회 추가] 미노출
   setBtn(&#x27;#btnSave&#x27;);

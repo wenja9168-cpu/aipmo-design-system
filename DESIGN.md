@@ -106,6 +106,7 @@ AiPMO는 PM · PMO · RM이 여러 사업기회의 금액 · 일정 · 리스크
   - 한 영역에 Primary 1개. 확정은 Submit, 되돌릴 수 없는 행동은 Danger, 동등한 선택지는 Alternative, 보조는 Assistive/Text.
   - 조회 성격(이력 보기 등)은 Text 버튼으로 낮춥니다. **[관찰]**
   - 선택한 행이 있어야 하는 행동(편집 · 삭제)은 선택 시에만 노출하거나 활성화합니다. **[관찰]**
+  - 편집 모드에서 쓸 수 없는 Primary 처리 버튼(재통합 등)은 비활성으로 두지 않고 숨겨, 한 영역의 Primary를 [저장] 하나로 유지합니다 (2026-12-18 · 대표 사업기회). **[관찰]**
   - Radius는 Size로 정해집니다: large · medium `8R` · small `6R` · xsmall `4R`. 같은 영역의 버튼은 같은 Size로 맞춥니다.
 - **DataTable** ([data-table.md](design-system/components/data-display/data-table.md))
   - 다중 선택은 CheckBox, 단일 선택은 Radio. **한 테이블에 둘을 함께 쓰지 않습니다.**
